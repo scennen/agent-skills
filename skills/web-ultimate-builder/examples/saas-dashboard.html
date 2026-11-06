@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Ultimate Builder — Режим Operate (SaaS Dashboard)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              DEFAULT: '#0B0F17',
+              card: '#111622',
+              border: 'rgba(255, 255, 255, 0.08)',
+              hover: 'rgba(255, 255, 255, 0.04)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Закон 4: Тактильный отклик кнопок */
+    .btn-tactile {
+      transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease-out;
+    }
+    .btn-tactile:active {
+      transform: scale(0.97);
+    }
+
+    /* Модальное окно по горячей клавише: 0ms анимации (Закон частоты действий) */
+    .instant-modal {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    /* Формула вложенных скруглений: R_outer = R_inner + Padding */
+    .panel-outer {
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .panel-inner {
+      border-radius: 8px; /* 16px - 12px (pad) ~ 8px visual clamp */
+    }
+  </style>
+</head>
+<body class="bg-[#080B11] text-slate-100 min-h-screen font-sans antialiased flex flex-col md:flex-row">
+
+  <!-- Сайдбар (Сворачиваемый на мобильных) -->
+  <aside class="w-full md:w-64 border-r border-white/10 bg-[#0B0F17] flex flex-col justify-between p-4 shrink-0">
+    <div class="space-y-6">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm">
+          OP
+        </div>
+        <div>
+          <div class="font-bold text-sm tracking-tight">FinFlow Core</div>
+          <div class="text-[10px] text-slate-400 font-mono">РЕЖИМ OPERATE</div>
+        </div>
+      </div>
+
+      <nav class="space-y-1 text-xs">
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5 text-white font-medium border-l-2 border-emerald-500">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Транзакции</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Аналитика</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span>Настройки</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Переключатель 4 состояний UI для демонстрации -->
+    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5 space-y-2 text-xs">
+      <div class="text-[10px] font-mono uppercase text-slate-400">Состояния UI (Модуль 03):</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button onclick="setState('data')" class="btn-tactile px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-mono">Данные</button>
+        <button onclick="setState('skeleton')" class="btn-tactile px-2 py-1 rounded bg-white/5 hover:bg-white/20 text-[11px] font-mono">Скелетон</button>
+        <button onclick="setState('empty')" class="btn-tactile px-2 py-1 rounded bg-white/5 hover:bg-white/20 text-[11px] font-mono">Пусто</button>
+        <button onclick="setState('error')" class="btn-tactile px-2 py-1 rounded bg-white/5 hover:bg-white/20 text-[11px] font-mono">Ошибка</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Рабочая область -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Шапка рабочей области -->
+    <header class="h-16 border-b border-white/10 px-6 flex items-center justify-between bg-[#0B0F17]/60 backdrop-blur-md sticky top-0 z-20">
+      <div class="flex items-center gap-4 flex-1 max-w-md">
+        <!-- Поиск Cmd+K -->
+        <button onclick="toggleCommandPalette()" class="btn-tactile w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-400 text-xs hover:border-white/20">
+          <span class="flex items-center gap-2">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <span>Поиск или команда...</span>
+          </span>
+          <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-300">Ctrl K</kbd>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="btn-tactile px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span>Создать платеж</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Основной контент страницы -->
+    <main class="flex-1 p-6 space-y-6">
+      
+      <!-- Хлебные крошки и заголовок -->
+      <div class="space-y-1">
+        <div class="text-[11px] font-mono text-slate-400">Проекты / FinFlow Analytics / Шлюзы</div>
+        <h1 class="text-2xl font-bold text-white tracking-tight">Реестр входящих транзакций</h1>
+      </div>
+
+      <!-- Карточки метрик (Табличная геометрия) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-[#111622] border border-white/10 space-y-1">
+          <div class="text-xs text-slate-400">Общий объем за сутки</div>
+          <div class="text-2xl font-mono font-bold text-white tabular-nums">1 428 500 ₽</div>
+          <div class="text-[11px] text-emerald-400 font-mono">↑ +14.2% по сравнению со средой</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#111622] border border-white/10 space-y-1">
+          <div class="text-xs text-slate-400">Успешных операций</div>
+          <div class="text-2xl font-mono font-bold text-white tabular-nums">99.82%</div>
+          <div class="text-[11px] text-slate-400 font-mono">1 240 из 1 242 запросов</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#111622] border border-white/10 space-y-1">
+          <div class="text-xs text-slate-400">Средняя комиссия сети</div>
+          <div class="text-2xl font-mono font-bold text-white tabular-nums">0.85%</div>
+          <div class="text-[11px] text-emerald-400 font-mono">Оптимальный тариф активен</div>
+        </div>
+      </div>
+
+      <!-- Панель фильтров и действий -->
+      <div class="flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <input type="text" placeholder="Фильтр по клиенту или ID..." class="px-3 py-1.5 rounded-lg bg-[#111622] border border-white/10 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 w-64">
+          <select class="px-3 py-1.5 rounded-lg bg-[#111622] border border-white/10 text-slate-300 focus:outline-none">
+            <option>Все статусы</option>
+            <option>Только успешные</option>
+            <option>В обработке</option>
+          </select>
+        </div>
+        <button class="btn-tactile px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-slate-300">
+          Экспорт в CSV
+        </button>
+      </div>
+
+      <!-- Контейнер таблицы с 4 состояниями -->
+      <div id="table-container" class="rounded-xl border border-white/10 bg-[#111622] overflow-hidden">
+        
+        <!-- Состояние 1: Заполненные данные (Populated) -->
+        <div id="state-data" class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-white/[0.02] border-b border-white/5 text-slate-400 uppercase text-[10px]">
+              <tr>
+                <th class="p-3 w-8"><input type="checkbox" onchange="toggleSelectAll(this)" class="accent-emerald-500 cursor-pointer"></th>
+                <th class="p-3">Номер транзакции</th>
+                <th class="p-3">Клиент</th>
+                <th class="p-3">Статус</th>
+                <th class="p-3 text-right">Сумма (₽)</th>
+                <th class="p-3 text-right">Комиссия</th>
+                <th class="p-3 text-right">Действия</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-200">
+              <tr class="hover:bg-white/[0.02] group transition-colors">
+                <td class="p-3"><input type="checkbox" class="row-select accent-emerald-500" onchange="updateBulkBar()"></td>
+                <td class="p-3 text-white font-medium">TX-89410-RU</td>
+                <td class="p-3">ООО «Астра Технолоджи»</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">УСПЕХ</span></td>
+                <td class="p-3 text-right font-bold text-white tabular-nums">450 000.00</td>
+                <td class="p-3 text-right text-slate-400 tabular-nums">3 825.00</td>
+                <td class="p-3 text-right">
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
+                    <button class="hover:text-emerald-400">Чек</button>
+                    <button class="hover:text-red-400">Возврат</button>
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] group transition-colors">
+                <td class="p-3"><input type="checkbox" class="row-select accent-emerald-500" onchange="updateBulkBar()"></td>
+                <td class="p-3 text-white font-medium">TX-89411-RU</td>
+                <td class="p-3">ИП Смирнов А. В.</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">УСПЕХ</span></td>
+                <td class="p-3 text-right font-bold text-white tabular-nums">128 500.00</td>
+                <td class="p-3 text-right text-slate-400 tabular-nums">1 092.25</td>
+                <td class="p-3 text-right">
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
+                    <button class="hover:text-emerald-400">Чек</button>
+                    <button class="hover:text-red-400">Возврат</button>
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] group transition-colors">
+                <td class="p-3"><input type="checkbox" class="row-select accent-emerald-500" onchange="updateBulkBar()"></td>
+                <td class="p-3 text-white font-medium">TX-89412-RU</td>
+                <td class="p-3">АО «Северный Хаб»</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20">В ОБРАБОТКЕ</span></td>
+                <td class="p-3 text-right font-bold text-white tabular-nums">850 000.00</td>
+                <td class="p-3 text-right text-slate-400 tabular-nums">7 225.00</td>
+                <td class="p-3 text-right">
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-2">
+                    <button class="hover:text-emerald-400">Чек</button>
+                    <button class="hover:text-red-400">Возврат</button>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Состояние 2: Скелетон загрузки (Skeleton) -->
+        <div id="state-skeleton" class="hidden p-4 space-y-3">
+          <div class="h-4 bg-white/5 rounded animate-pulse w-full"></div>
+          <div class="h-8 bg-white/10 rounded animate-pulse w-full"></div>
+          <div class="h-8 bg-white/5 rounded animate-pulse w-full"></div>
+          <div class="h-8 bg-white/10 rounded animate-pulse w-full"></div>
+        </div>
+
+        <!-- Состояние 3: Пустой список (Empty State) -->
+        <div id="state-empty" class="hidden py-16 px-4 text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-slate-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div class="text-sm font-bold text-white">Транзакций пока нет</div>
+          <p class="text-xs text-slate-400 max-w-sm mx-auto">
+            Подключите платежный шлюз или создайте первую операцию вручную.
+          </p>
+          <button class="btn-tactile px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5">
+            Подключить шлюз
+          </button>
+        </div>
+
+        <!-- Состояние 4: Ошибка сети (Error State) -->
+        <div id="state-error" class="hidden py-12 px-4 text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto text-red-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div class="text-sm font-bold text-white">Не удалось загрузить данные реестра</div>
+          <p class="text-xs text-slate-400 max-w-sm mx-auto">
+            Сервер базы данных не ответил за 5 секунд. Мы сохранили параметры запроса.
+          </p>
+          <button onclick="setState('data')" class="btn-tactile px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium text-xs">
+            Повторить попытку
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Всплывающая плашка массовых действий (Bulk Bar) -->
+  <div id="bulk-bar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1A2234] border border-white/20 shadow-2xl rounded-xl px-5 py-3 z-50 flex items-center gap-4 text-xs font-mono">
+    <span class="text-white"><span id="selected-count" class="font-bold text-emerald-400">0</span> выбрано</span>
+    <div class="h-4 w-px bg-white/20"></div>
+    <button class="hover:text-emerald-400">Экспорт в Excel</button>
+    <button class="hover:text-red-400">Заблокировать</button>
+    <button onclick="clearSelection()" class="text-slate-400 hover:text-white">Отмена</button>
+  </div>
+
+  <!-- Командная строка Cmd+K (0ms анимация по правилу частоты) -->
+  <div id="cmd-k-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-start justify-center pt-20 p-4 instant-modal" onclick="closeCmdK(event)">
+    <div class="bg-[#111622] border border-white/10 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden instant-modal" onclick="event.stopPropagation()">
+      <div class="p-3 border-b border-white/10 flex items-center gap-2">
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="cmd-input" type="text" placeholder="Введите команду или поиск..." class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none">
+        <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-400">ESC</kbd>
+      </div>
+      <div class="p-2 text-xs font-mono space-y-1">
+        <div class="px-3 py-1.5 text-[10px] uppercase text-slate-500 font-bold">Быстрые действия</div>
+        <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 flex items-center justify-between">
+          <span>Создать новый платежный шлюз</span>
+          <span class="text-[10px] text-slate-500">G N</span>
+        </button>
+        <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 flex items-center justify-between">
+          <span>Сформировать выписку за месяц</span>
+          <span class="text-[10px] text-slate-500">G E</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Переключение 4 состояний
+    function setState(state) {
+      document.getElementById('state-data').classList.add('hidden');
+      document.getElementById('state-skeleton').classList.add('hidden');
+      document.getElementById('state-empty').classList.add('hidden');
+      document.getElementById('state-error').classList.add('hidden');
+      document.getElementById(`state-${state}`).classList.remove('hidden');
+    }
+
+    // Выбор чекбоксов и плашка массовых действий
+    function toggleSelectAll(master) {
+      const checkboxes = document.querySelectorAll('.row-select');
+      checkboxes.forEach(cb => cb.checked = master.checked);
+      updateBulkBar();
+    }
+
+    function updateBulkBar() {
+      const selected = document.querySelectorAll('.row-select:checked').length;
+      const bar = document.getElementById('bulk-bar');
+      const count = document.getElementById('selected-count');
+      if (selected > 0) {
+        count.innerText = selected;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function clearSelection() {
+      document.querySelectorAll('.row-select').forEach(cb => cb.checked = false);
+      const master = document.querySelector('thead input[type="checkbox"]');
+      if (master) master.checked = false;
+      updateBulkBar();
+    }
+
+    // Cmd+K Командная строка (мгновенное открытие без анимаций)
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCommandPalette();
+      }
+      if (e.key === 'Escape') {
+        document.getElementById('cmd-k-modal').classList.add('hidden');
+      }
+    });
+
+    function toggleCommandPalette() {
+      const modal = document.getElementById('cmd-k-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(() => document.getElementById('cmd-input').focus(), 10);
+      }
+    }
+
+    function closeCmdK(e) {
+      document.getElementById('cmd-k-modal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
+
