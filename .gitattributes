@@ -1,0 +1,9 @@
+# Единый текстовый режим для структурированных данных
+*.csv text
+*.md text
+*.mjs text
+*.css text
+*.html text
+*.yml text
+*.yaml text
+*.json text

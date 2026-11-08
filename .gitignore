@@ -2,3 +2,7 @@
 .env*
 temp-*/
 *.log
+
+# Служебные файлы macOS
+.DS_Store
+**/.DS_Store

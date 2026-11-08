@@ -1,0 +1,25 @@
+name: skills-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: Тесты и валидация коллекции
+    runs-on: ubuntu-latest
+    steps:
+      - name: Загрузка репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Тест целостности мастер-скилла
+        run: npm test
+
+      - name: Валидация всей коллекции
+        run: npm run validate
