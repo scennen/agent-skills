@@ -182,6 +182,7 @@ const DOMAIN_MAP = {
 const args = process.argv.slice(2);
 const query = args.find(arg => !arg.startsWith('--')) || '';
 const isDesignSystem = args.includes('--design-system');
+const wantTokens = args.includes('--tokens');
 const domainIdx = args.indexOf('--domain');
 const domain = domainIdx !== -1 ? args[domainIdx + 1] : null;
 const dataDirIdx = args.indexOf('--data-dir');
@@ -197,11 +198,13 @@ if (!query) {
   console.log(`
 Использование:
   node search.mjs "<запрос>" --design-system
+  node search.mjs "<запрос>" --tokens
   node search.mjs "<запрос>" --domain <style|color|typography|icon|font|chart|ux|motion|landing|app|product|react|reasoning>
-  node search.mjs "<запрос>" --data-dir <путь к каталогу data/> [--domain ...]
+  node search.mjs "<запрос>" --data-dir <путь к каталогу data/> [--domain ...|--tokens]
 
 Примеры:
   node search.mjs "fintech dashboard" --design-system
+  node search.mjs "b2b service saas" --tokens
   node search.mjs "idea tracking execution" --domain icon
   node search.mjs "handwriting display font" --domain font
 `);
@@ -211,6 +214,60 @@ if (!query) {
 console.log(`\n======================================================`);
 console.log(`🔎 ДИЗАЙН-ИНТЕЛЛЕКТ: "${query}"`);
 console.log(`======================================================\n`);
+
+if (wantTokens) {
+  // Мост Фаза 1 → Фаза 3: палитра и типографика сразу в CSS-токенах (модуль 01).
+  const fallback = { heading: 'sans-serif', body: 'sans-serif' };
+  const fam = (row, keys, fallbackStack) => {
+    for (const key of keys) {
+      const v = row?.[key];
+      if (v) return `"${v.replace(/"/g, "'")}", ${fallbackStack}`;
+    }
+    return fallbackStack;
+  };
+  const color = searchCatalog(DATA_DIR, 'colors.csv', query, 1)[0];
+  if (!color || !color['Primary']) {
+    console.error(`⚠️ Палитра не найдена для "${query}" — токены не сгенерированы.`);
+    process.exit(1);
+  }
+  const typoRow = searchCatalog(DATA_DIR, 'typography.csv', query, 1)[0];
+  const category = (typoRow?.['Category'] || typoRow?.['Pair Category'] || '').toLowerCase();
+  const headingStack = /serif/.test(category) && !/sans/.test(category) ? 'serif' : 'sans-serif';
+  const mono = /mono/.test(category);
+  const css = [
+    ':root {',
+    `  /* Цветовая формула 60-30-10: уроки из ${color['Product Type'] || 'каталога'} (см. модуль 01) */`,
+    `  --color-background: ${color['Background'] || 'inherit'};`,
+    `  --color-foreground: ${color['Foreground'] || 'inherit'};`,
+    `  --color-primary: ${color['Primary']};`,
+    `  --color-on-primary: ${color['On Primary'] || color['Primary']};`,
+    `  --color-secondary: ${color['Secondary'] || color['Primary']};`,
+    `  --color-on-secondary: ${color['On Secondary'] || color['On Primary'] || 'inherit'};`,
+    `  --color-accent: ${color['Accent']};`,
+    `  --color-on-accent: ${color['On Accent'] || 'inherit'};`,
+    `  --color-card: ${color['Card'] || color['Background'] || 'inherit'};`,
+    `  --color-border: ${color['Border'] || 'inherit'};`,
+    `  --color-ring: ${color['Ring'] || color['Primary']};`,
+    `  --font-heading: ${typoRow ? fam(typoRow, ['Heading Font', 'Primary Font'], headingStack) : `${mono ? 'ui-monospace' : fallback.heading}`};`,
+    `  --font-body: ${typoRow ? fam(typoRow, ['Body Font', 'Secondary Font'], 'sans-serif') : fallback.body};`,
+    '}',
+    '',
+    '/* Кнопки и ссылки обязаны расходовать токены, а не сырые HEX (модуль 01). */',
+    ".btn { background: var(--color-primary); color: var(--color-on-primary); }",
+    ".btn:active { transform: scale(0.97); transition: transform .15s, opacity .15s; }",
+    ':focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }'
+  ].join('\n');
+  console.log('🎨 ТОКЕНЫ ДИЗАЙН-СИСТЕМЫ (вставьте в design-tokens.css или <style>):\n');
+  console.log('```css');
+  console.log(css);
+  console.log('```');
+  if (typoRow) {
+    console.log(`\nПара шрифтов: ${typoRow['Heading Font'] || typoRow['Primary Font'] || '—'} + ${typoRow['Body Font'] || typoRow['Secondary Font'] || '—'}`);
+  } else {
+    console.error('⚠️ Типографика не сматчилась — подключены fallback-стеки.');
+  }
+  process.exit(0);
+}
 
 if (isDesignSystem) {
   console.log(`🎨 1. РЕКОМЕНДУЕМЫЙ СТИЛЬ ИНТЕРФЕЙСА:`);

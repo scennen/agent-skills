@@ -20,8 +20,12 @@
     { "group": "Модули базы знаний (references/)", "path": "references/13-performance-budget.md", "minSize": 1000 },
     { "group": "Модули базы знаний (references/)", "path": "references/14-self-verification-loop.md", "minSize": 1000 },
     { "group": "Модули базы знаний (references/)", "path": "references/15-i18n-and-rtl.md", "minSize": 1000 },
+    { "group": "Модули базы знаний (references/)", "path": "references/16-browser-qa.md", "minSize": 1000 },
+    { "group": "Модули базы знаний (references/)", "path": "references/17-measurement.md", "minSize": 1000 },
+    { "group": "Модули базы знаний (references/)", "path": "references/18-pricing-tables.md", "minSize": 1000 },
 
     { "group": "Каталоги данных и скрипты", "path": "scripts/search.mjs", "minSize": 1000 },
+    { "group": "Каталоги данных и скрипты", "path": "scripts/budget-check.mjs", "minSize": 1000 },
     { "group": "Каталоги данных и скрипты", "path": "templates/design-tokens.css", "minSize": 1000 },
     { "group": "Каталоги данных и скрипты", "path": "data/styles.csv", "minSize": 1000 },
     { "group": "Каталоги данных и скрипты", "path": "data/colors.csv", "minSize": 1000 },

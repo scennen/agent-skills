@@ -58,6 +58,12 @@
     .tool-card { border-radius: 20px; }
     .tool-card .tool-inner { border-radius: 12px; }
 
+    /* Кольца фокуса с клавиатуры (модуль 06) */
+    :focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .result-enter { animation: none; }
       .btn-tactile { transition: none; }
