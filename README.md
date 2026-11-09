@@ -20,6 +20,7 @@
 | **`grill-me`** | `1.1.0` | Жесткое интервью рыхлой идеи: раунды вопросов, профиль --quick, фиксация допущений в отдельный раздел, раунд сбора доказательств. | [`skills/grill-me/`](skills/grill-me/) |
 | **`intent-pipeline`** | `1.2.0` | Сквозной оркестратор проекта: 7 стадий, 3 профиля исполнения (quick, standard, full), исполняемые ворота артефактов gate.mjs. | [`skills/intent-pipeline/`](skills/intent-pipeline/) |
 | **`operate-app`** | `1.0.0` | SaaS и дашборды: эргономика плотных таблиц, моноширинные числа, Cmd+K, 6 состояний UI, синхронизация URL search params и хоткеи. | [`skills/operate-app/`](skills/operate-app/) |
+| **`backend-craft`** | `1.0.0` | Архитектура данных и бэкенда: идемпотентность мутаций, курсорная пагинация, RFC 7807, транзакции SELECT FOR UPDATE, каталоги схем PostgreSQL. | [`skills/backend-craft/`](skills/backend-craft/) |
 
 ---
 
@@ -33,11 +34,12 @@ agent-skills/
 ├── CONTRIBUTING.md               # Регламент вклада
 ├── .github/workflows/ci.yml      # CI: тест мастера + валидация коллекции
 ├── package.json                  # Команды: npm test, npm run validate, npm run ci
-└── skills/                       # 10 скиллов коллекции
+└── skills/                       # 11 скиллов коллекции
     ├── web-ultimate-builder/     # Мастер-пайплайн (модели, примеры, тест)
     ├── grill-me/                 # Интервью рыхлой идеи (первая стадия любой работы)
     ├── intent-pipeline/          # Пайплайн: интервью → спека → срезы → сборка → измерение
     ├── operate-app/              # SaaS, дашборды, CRM и плотные рабочие интерфейсы
+    ├── backend-craft/            # Архитектура данных, транзакции, RFC 7807 и схемы БД
     ├── design-intelligence/      # Дизайн-исследования и каталоги
     ├── frontend-craft/           # Инженерная планка кода
     ├── motion-tactile/           # Движение и тактильность

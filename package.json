@@ -1,9 +1,9 @@
 {
   "name": "agent-skills",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
-  "description": "Коллекция модульных скиллов (навыков) для AI-кодинг-агентов: дизайн, код, движение, лендинги, аудит и мета-инструменты.",
+  "description": "Коллекция модульных скиллов (навыков) для AI-кодинг-агентов: дизайн, код, движение, лендинги, бэкенд, аудит и мета-инструменты.",
   "license": "MIT",
   "engines": {
     "node": ">=18"
@@ -16,6 +16,8 @@
     "gate": "node skills/intent-pipeline/scripts/gate.mjs",
     "verify": "node skills/skill-forge/scripts/verify.mjs",
     "eval": "node skills/skill-forge/scripts/eval-skill.mjs",
+    "prose": "node skills/skill-forge/scripts/prose-check.mjs",
+    "live-dom": "node skills/skill-forge/scripts/live-dom-audit.mjs",
     "ci": "node skills/skill-forge/scripts/verify.mjs",
     "search": "node skills/design-intelligence/scripts/search.mjs",
     "new-skill": "node skills/skill-forge/scripts/new-skill.mjs",

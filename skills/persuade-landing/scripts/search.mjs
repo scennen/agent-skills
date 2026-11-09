@@ -226,7 +226,10 @@ const DOMAIN_MAP = {
   product: 'products.csv',
   products: 'products.csv',
   react: 'react-performance.csv',
-  reasoning: 'ui-reasoning.csv'
+  reasoning: 'ui-reasoning.csv',
+  backend: 'backend-patterns.csv',
+  schema: 'schema-archetypes.csv',
+  schemas: 'schema-archetypes.csv'
 };
 
 // Разбор аргументов

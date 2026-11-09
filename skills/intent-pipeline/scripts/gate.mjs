@@ -21,17 +21,17 @@ const planDirArg = process.argv[3];
 if (!stageArg || !planDirArg) {
   console.error(`
 Использование:
-  node gate.mjs <номер_стадии: 1..6> <директория_плана>
+  node gate.mjs <номер_стадии: 1..6 | slice> <директория_плана>
 
 Примеры:
   node gate.mjs 1 docs/plans/habit-tracker
-  node gate.mjs 3 docs/plans/habit-tracker
+  node gate.mjs slice docs/plans/habit-tracker
   node gate.mjs 4 docs/plans/habit-tracker
 `);
   process.exit(1);
 }
 
-const stage = parseInt(stageArg, 10);
+const stage = stageArg.toLowerCase() === 'slice' ? 'slice' : parseInt(stageArg, 10);
 const planDir = path.resolve(planDirArg);
 
 if (!fs.existsSync(planDir)) {
@@ -141,6 +141,36 @@ function checkGate(stg) {
       return false;
     }
     console.log('✅ Ворота 6 пройдены: Раздел Измерения и словарь событий зафиксированы.');
+    return true;
+  }
+
+  if (stg === 'slice') {
+    // Режим «День 2» (Brownfield Fast-Track): проверка инкрементального среза
+    const specPath = path.join(planDir, 'SPEC.md');
+    const ticketsPath = path.join(planDir, 'TICKETS.md');
+
+    if (!fs.existsSync(specPath) || !fs.existsSync(ticketsPath)) {
+      console.error('❌ Ворота Fast-Track провалены: В проекте отсутствуют SPEC.md или TICKETS.md.');
+      return false;
+    }
+
+    const tickets = fs.readFileSync(ticketsPath, 'utf-8');
+    if (!/[SLICE-[A-Z0-9]+]/i.test(tickets)) {
+      console.error('❌ Ворота Fast-Track провалены: В TICKETS.md не найден дельта-срез [SLICE-ID].');
+      return false;
+    }
+
+    const hasLayers = /Layer 1|Схема|Миграция/i.test(tickets) &&
+                      /Layer 2|API|Бэкенд/i.test(tickets) &&
+                      /Layer 3|UI|Фронтенд/i.test(tickets) &&
+                      /Layer 4|Тест|Верификация/i.test(tickets);
+
+    if (!hasLayers) {
+      console.error('❌ Ворота Fast-Track провалены: Срез не содержит 4 обязательных слоя (Схема, API, UI, Верификация).');
+      return false;
+    }
+
+    console.log('✅ Ворота Fast-Track (Режим «День 2») пройдены: Инкрементальный 4-слойный срез валиден.');
     return true;
   }
 

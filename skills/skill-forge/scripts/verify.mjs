@@ -48,6 +48,16 @@ const STEPS = [
     name: '5. Оценка триггерных промптов (True/False Positives)',
     script: 'skills/skill-forge/scripts/eval-skill.mjs',
     args: ['--all']
+  },
+  {
+    name: '6. Live DOM и геометрический аудит интерфейсов',
+    script: 'skills/skill-forge/scripts/live-dom-audit.mjs',
+    args: ['skills/web-ultimate-builder/examples/saas-dashboard.html']
+  },
+  {
+    name: '7. Линтер текстов по стандарту ASD-STE100',
+    script: 'skills/skill-forge/scripts/prose-check.mjs',
+    args: ['skills/backend-craft']
   }
 ];
 

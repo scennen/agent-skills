@@ -183,7 +183,49 @@ function checkFile(file) {
     }
   }
 
-  if (!isHtml) return;
+  const isComponent = /\.(tsx|jsx|vue|svelte|astro)$/i.test(file);
+
+  // ---Проверка JSX/TSX/Vue классов Tailwind (модули 05, 06) ---
+  if (isComponent) {
+    const classAttrRe = /\b(?:className|class)\s*=\s*(?:["']([^"']*)["']|\{[`"']([^`"']*?)[`"']\}|\{([^{}]+)\})/g;
+    let cm;
+    const ANIMATE_WHITELIST = new Set([
+      'animate-spin', 'animate-pulse', 'animate-ping', 'animate-bounce',
+      'animate-fade-in', 'animate-accordion-down', 'animate-accordion-up'
+    ]);
+
+    while ((cm = classAttrRe.exec(source)) !== null) {
+      const classStr = cm[1] || cm[2] || cm[3] || '';
+      const line = lineAt(source, cm.index);
+
+      if (/\btransition-all\b/.test(classStr)) {
+        fail(file, line, 'Запрещен класс "transition-all". Перечисляйте свойства явно (transition-colors, transition-transform).');
+      }
+
+      if (/\bblur-(?:2xl|3xl)\b|\bblur-\[\d+px\]/.test(classStr)) {
+        fail(file, line, 'Запрещены декоративные размытые пятна на фоне (blur-3xl/blur-[...]). Выбирайте цвета из палитры.');
+      }
+
+      const animMatches = classStr.match(/\banimate-[a-z0-9-]+\b/g) || [];
+      for (const a of animMatches) {
+        if (!ANIMATE_WHITELIST.has(a)) {
+          warn(file, line, `Класс анимации "${a}" вне белого списка. Проверьте 20 законов движения.`);
+        }
+      }
+    }
+
+    const btnComponentRe = /<(?:button|Button)\b([^>]*)/gi;
+    let bm;
+    while ((bm = btnComponentRe.exec(source)) !== null) {
+      const tagContent = bm[1];
+      const line = lineAt(source, bm.index);
+      if (!/active:scale|active:opacity|active:bg|:active/.test(tagContent)) {
+        warn(file, line, 'Кнопка в компоненте без тактильного отклика (:active / active:scale-[0.97]).');
+      }
+    }
+  }
+
+  if (!isHtml && !isComponent) return;
 
   // ---Изображения: фиксированные размеры (CLS = 0) и lazy (модуль 13) ---
   const imgRe = /<img\b[^>]*>/gi;

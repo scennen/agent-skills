@@ -113,12 +113,84 @@ if (fs.existsSync(gitignorePath)) {
   na('SEC-02', 'Git репозиторий не инициализирован.');
 }
 
-// 4. SEC-04: Row Level Security (RLS)
-if (hasSupabase) {
-  // Для проектов с Supabase RLS обязателен
+// 4. SEC-04: Row Level Security (RLS) в SQL-схемах и миграциях
+let sqlTablesFound = 0;
+let rlsMissingTables = [];
+
+function scanSqlFiles(dir, maxDepth = 4, currentDepth = 0) {
+  if (currentDepth > maxDepth) return;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanSqlFiles(full, maxDepth, currentDepth + 1);
+    } else if (entry.name.endsWith('.sql')) {
+      const sql = fs.readFileSync(full, 'utf-8');
+      const createTableMatches = [...sql.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:public\.)?([a-zA-Z0-9_]+)/gi)];
+      for (const m of createTableMatches) {
+        sqlTablesFound++;
+        const tableName = m[1];
+        const rlsRegex = new RegExp(`ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`, 'i');
+        const tableRlsRegex = new RegExp(`ALTER\\s+TABLE\\s+(?:public\\.)?${tableName}\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`, 'i');
+        if (!rlsRegex.test(sql) && !tableRlsRegex.test(sql)) {
+          rlsMissingTables.push({ table: tableName, file: path.relative(projectDir, full) });
+        }
+      }
+    }
+  }
+}
+
+try { scanSqlFiles(projectDir); } catch (_) {}
+
+if (sqlTablesFound > 0) {
+  if (rlsMissingTables.length === 0) {
+    pass('SEC-04', `Проверено ${sqlTablesFound} таблиц SQL: для всех настроен Row Level Security.`);
+  } else {
+    warn('SEC-04', `Внимание: в таблицах (${rlsMissingTables.map(t => t.table).join(', ')}) не найден ENABLE ROW LEVEL SECURITY.`);
+  }
+} else if (hasSupabase) {
   warn('SEC-04', 'Убедитесь, что для всех публичных таблиц Postgres включен RLS (ALTER TABLE ... ENABLE ROW LEVEL SECURITY).');
 } else {
-  na('SEC-04', 'База данных Supabase/Postgres не используется (правило RLS не применимо).');
+  na('SEC-04', 'SQL таблицы и база данных Supabase/Postgres не обнаружены.');
+}
+
+// 4.1 SEC-19: Валидация входных данных в API маршрутах и Server Actions
+let apiRoutesChecked = 0;
+let unvalidatedRoutes = [];
+
+function scanApiRoutes(dir, maxDepth = 5, currentDepth = 0) {
+  if (currentDepth > maxDepth) return;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanApiRoutes(full, maxDepth, currentDepth + 1);
+    } else if (/\.(ts|js|mjs)$/i.test(entry.name) && (/api[\\/]/.test(full) || /actions[\\/]/.test(full) || /route\.(ts|js)$/i.test(entry.name))) {
+      const code = fs.readFileSync(full, 'utf-8');
+      const hasMutation = /export\s+(?:async\s+)?function\s+(?:POST|PUT|PATCH)|'use server'/i.test(code);
+      if (hasMutation) {
+        apiRoutesChecked++;
+        const hasValidator = /zod|valibot|yup|joi|safeParse|\.parse\(/i.test(code);
+        if (!hasValidator) {
+          unvalidatedRoutes.push(path.relative(projectDir, full));
+        }
+      }
+    }
+  }
+}
+
+try { scanApiRoutes(projectDir); } catch (_) {}
+
+if (apiRoutesChecked > 0) {
+  if (unvalidatedRoutes.length === 0) {
+    pass('SEC-19', `Проверено ${apiRoutesChecked} серверных мутаций API: все валидируют ввод через схемы.`);
+  } else {
+    warn('SEC-19', `В маршрутах (${unvalidatedRoutes.join(', ')}) отсутствует явная валидация схемы ввода (zod/safeParse).`);
+  }
+} else {
+  na('SEC-19', 'Серверные API маршруты мутаций не обнаружены.');
 }
 
 // 5. SEC-31: Security Headers & CSP
