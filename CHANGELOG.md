@@ -4,6 +4,31 @@
 
 ---
 
+## [1.7.0] — 2026-11-09
+
+### Добавлено
+
+* **Два готовых стартера проектов (`starters/`):**
+  * `starters/static-starter`: статический стартер лендингов на HTML5 и Tailwind CSS с нулевыми ошибками `budget-check.mjs`.
+  * `starters/app-starter`: веб-приложение на React 18, TypeScript и Tailwind CSS с поддержкой реестра счетов и 4 состояний UI.
+* **3 золотых шаблона бэкенда (`skills/backend-craft/templates/`):**
+  * `order-payment-flow.ts`: оформление заказа с `Idempotency-Key`, блокировкой `FOR UPDATE`, серверным расчетом цен и HMAC-вебхуком.
+  * `presigned-file-upload.ts`: загрузка файлов в S3/R2 с лимитом размера и проверкой Magic Bytes (PNG, JPEG, WebP, PDF).
+  * `transactional-outbox.ts`: надежная доставка событий через таблицу `outbox_events` и отказоустойчивый фоновый воркер.
+* **10 эталонных брифов (`benchmarks/golden-briefs/`):**
+  * Полный набор стандартизированных брифов по 10 доменам (FinTech, DevTools, HealthTech, E-Commerce, Team SaaS, Bilingual Promo, API Docs, High-Volume Ledger, Enterprise RBAC, Brownfield Slice).
+* **Инструмент замера токенов (`benchmarks/measure-tokens.mjs`):**
+  * Замер реального потребления токенов LLM: модульная загрузка требует всего 3.2–3.5% контекстного окна 128k токенов.
+
+### Улучшено
+
+* **Иерархия оркестраторов:** четко разграничены роли `intent-pipeline` (Master Orchestrator, 7 стадий) и `web-ultimate-builder` (Execution Engine, стадии 5–6). Добавлена таблица соответствия стадий и фаз.
+* **Парсер JSX в `budget-check.mjs`:** добавлено извлечение тегов `extractJsxTag` с учетом выражений `{() => ...}` и стрелочных функций.
+* **Белый список переходов анимаций:** строгий запрет `transition: all` и layout-свойств совмещен с разрешением дешевых hover-переходов цвета и тени.
+* **Синхронизация стандартов агентов:** директивы `skills/web-ultimate-builder/AGENTS.md` синхронизированы с корневым `AGENTS.md`.
+
+---
+
 ## [1.6.0] — 2026-11-09
 
 ### Добавлено

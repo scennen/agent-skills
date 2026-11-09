@@ -55,7 +55,35 @@ function lineAt(source, index) {
   return line;
 }
 
-/** Обходит файлы .html и .css: одиночный файл или рекурсия каталога. */
+/** Извлекает тег с учетом выражений JSX {...} и вложенных скобок. */
+function extractJsxTag(source, startIndex) {
+  let inDouble = false;
+  let inSingle = false;
+  let inBacktick = false;
+  let braceDepth = 0;
+  for (let i = startIndex; i < source.length; i++) {
+    const ch = source[i];
+    if (inDouble) {
+      if (ch === '"' && source[i - 1] !== '\\') inDouble = false;
+    } else if (inSingle) {
+      if (ch === "'" && source[i - 1] !== '\\') inSingle = false;
+    } else if (inBacktick) {
+      if (ch === '`' && source[i - 1] !== '\\') inBacktick = false;
+    } else {
+      if (ch === '"') inDouble = true;
+      else if (ch === "'") inSingle = true;
+      else if (ch === '`') inBacktick = true;
+      else if (ch === '{') braceDepth++;
+      else if (ch === '}') braceDepth = Math.max(0, braceDepth - 1);
+      else if (ch === '>' && braceDepth === 0) {
+        return source.slice(startIndex, i + 1);
+      }
+    }
+  }
+  return source.slice(startIndex, startIndex + 500);
+}
+
+/** Обходит файлы: одиночный файл или рекурсия каталога (.html, .css, .tsx, .jsx, .vue, .svelte, .astro). */
 function collectFiles(target) {
   const out = [];
   if (fs.statSync(target).isDirectory()) {
@@ -64,9 +92,9 @@ function collectFiles(target) {
       if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
       const full = path.join(target, entry.name);
       if (entry.isDirectory()) out.push(...collectFiles(full));
-      else if (/\.(html|css)$/i.test(entry.name)) out.push(full);
+      else if (/\.(html|css|tsx|jsx|vue|svelte|astro)$/i.test(entry.name)) out.push(full);
     }
-  } else if (/\.(html|css)$/i.test(target)) {
+  } else if (/\.(html|css|tsx|jsx|vue|svelte|astro)$/i.test(target)) {
     out.push(target);
   }
   return out;
@@ -214,10 +242,11 @@ function checkFile(file) {
       }
     }
 
-    const btnComponentRe = /<(?:button|Button)\b([^>]*)/gi;
+    // Извлечение тегов кнопок с учетом фигурных скобок JSX и стрелочных функций onClick={() => ...}
+    const btnComponentRe = /<(?:button|Button)\b/gi;
     let bm;
     while ((bm = btnComponentRe.exec(source)) !== null) {
-      const tagContent = bm[1];
+      const tagContent = extractJsxTag(source, bm.index);
       const line = lineAt(source, bm.index);
       if (!/active:scale|active:opacity|active:bg|:active/.test(tagContent)) {
         warn(file, line, 'Кнопка в компоненте без тактильного отклика (:active / active:scale-[0.97]).');

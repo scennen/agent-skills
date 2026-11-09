@@ -1,0 +1,59 @@
+/**
+ * design-tokens.css (SaaS & Application Design System)
+ * Токены интерфейса высокой информационной плотности.
+ * Автоматически переключает плотность при сенсорном вводе через @media (pointer: coarse).
+ */
+
+@layer base {
+  :root {
+    --color-bg: oklch(0.985 0.002 247.5);
+    --color-surface: oklch(1 0 0);
+    --color-surface-subtle: oklch(0.965 0.005 247.5);
+    --color-surface-active: oklch(0.93 0.01 247.5);
+    --color-border: oklch(0.90 0.01 247.5);
+    --color-text-main: oklch(0.18 0.02 247.5);
+    --color-text-muted: oklch(0.48 0.02 247.5);
+
+    /* Акцентный цвет действий */
+    --color-accent: oklch(0.55 0.18 152);
+    --color-accent-hover: oklch(0.48 0.18 152);
+    --color-accent-contrast: oklch(0.99 0 0);
+
+    /* Семантические цвета статусов */
+    --color-status-success: oklch(0.55 0.18 152);
+    --color-status-warning: oklch(0.70 0.16 75);
+    --color-status-error: oklch(0.55 0.22 25);
+
+    /* Геометрия */
+    --radius-inner: 6px;
+    --radius-outer: calc(var(--radius-inner) + 6px); /* 12px */
+
+    /* Десктопная плотность по умолчанию (pointer: fine) */
+    --row-height: 36px;
+    --touch-target-min: 32px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: oklch(0.13 0.02 247.5);
+      --color-surface: oklch(0.17 0.02 247.5);
+      --color-surface-subtle: oklch(0.21 0.02 247.5);
+      --color-surface-active: oklch(0.26 0.02 247.5);
+      --color-border: oklch(0.26 0.02 247.5);
+      --color-text-main: oklch(0.98 0.005 247.5);
+      --color-text-muted: oklch(0.65 0.02 247.5);
+
+      --color-accent: oklch(0.65 0.18 152);
+      --color-accent-hover: oklch(0.72 0.18 152);
+      --color-accent-contrast: oklch(0.12 0.02 247.5);
+    }
+  }
+
+  /* Сенсорные экраны: обязательное увеличение тач-зоны до 44x44px */
+  @media (pointer: coarse) {
+    :root {
+      --row-height: 48px;
+      --touch-target-min: 44px;
+    }
+  }
+}

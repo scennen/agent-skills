@@ -1,0 +1,69 @@
+/**
+ * design-tokens.css
+ * Токены дизайн-системы на базе современного цветового пространства OKLCH.
+ * Поддерживает авто-адаптацию тач-зон через @media (pointer: coarse).
+ */
+
+@layer base {
+  :root {
+    /* Цветовая палитра: Neutral + Accent */
+    --color-bg: oklch(0.985 0.002 247.5);
+    --color-surface: oklch(1 0 0);
+    --color-surface-subtle: oklch(0.96 0.005 247.5);
+    --color-border: oklch(0.91 0.01 247.5);
+    --color-text-main: oklch(0.18 0.02 247.5);
+    --color-text-muted: oklch(0.48 0.02 247.5);
+
+    /* Акцентный цвет (Brand Action) */
+    --color-accent: oklch(0.55 0.18 152);
+    --color-accent-hover: oklch(0.48 0.18 152);
+    --color-accent-contrast: oklch(0.99 0 0);
+
+    /* Оптическая геометрия скруглений */
+    --radius-inner: 8px;
+    --radius-outer: calc(var(--radius-inner) + 8px); /* 16px */
+
+    /* Интерактивные зоны по умолчанию (мышь / fine pointer) */
+    --touch-target-min: 36px;
+    --touch-padding-y: 8px;
+  }
+
+  /* Темная тема через медиа-запрос или класс dark */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: oklch(0.14 0.02 247.5);
+      --color-surface: oklch(0.18 0.02 247.5);
+      --color-surface-subtle: oklch(0.22 0.02 247.5);
+      --color-border: oklch(0.28 0.02 247.5);
+      --color-text-main: oklch(0.98 0.005 247.5);
+      --color-text-muted: oklch(0.68 0.02 247.5);
+
+      --color-accent: oklch(0.65 0.18 152);
+      --color-accent-hover: oklch(0.72 0.18 152);
+      --color-accent-contrast: oklch(0.12 0.02 247.5);
+    }
+  }
+
+  /* Адаптивная плотность для сенсорных экранов: тач-зона строго >= 44x44px */
+  @media (pointer: coarse) {
+    :root {
+      --touch-target-min: 44px;
+      --touch-padding-y: 12px;
+    }
+  }
+
+  /* Фоллбэк для браузеров без поддержки oklch */
+  @supports not (color: oklch(0 0 0)) {
+    :root {
+      --color-bg: #f8fafc;
+      --color-surface: #ffffff;
+      --color-surface-subtle: #f1f5f9;
+      --color-border: #e2e8f0;
+      --color-text-main: #0f172a;
+      --color-text-muted: #64748b;
+      --color-accent: #059669;
+      --color-accent-hover: #047857;
+      --color-accent-contrast: #ffffff;
+    }
+  }
+}

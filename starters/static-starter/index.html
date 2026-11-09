@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эргономичный статический лендинг — Без шаблонов и AI-слопа</title>
+  <meta name="description" content="Готовый шаблон продающего лендинга на чистом HTML5 и Tailwind CSS. Доступность WCAG AA, адаптивность от 375px и тактильный отклик." />
+  <link rel="stylesheet" href="/src/design-tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: 'var(--color-bg)',
+            surface: 'var(--color-surface)',
+            'surface-subtle': 'var(--color-surface-subtle)',
+            border: 'var(--color-border)',
+            'text-main': 'var(--color-text-main)',
+            'text-muted': 'var(--color-text-muted)',
+            accent: {
+              DEFAULT: 'var(--color-accent)',
+              hover: 'var(--color-accent-hover)',
+              contrast: 'var(--color-accent-contrast)'
+            }
+          },
+          borderRadius: {
+            inner: 'var(--radius-inner)',
+            outer: 'var(--radius-outer)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    h1, h2, h3 { text-wrap: balance; }
+  </style>
+</head>
+<body class="bg-bg text-text-main antialiased selection:bg-accent selection:text-accent-contrast min-h-screen flex flex-col">
+  <!-- Шапка сайта -->
+  <header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-text-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner p-1">
+        <span class="w-7 h-7 rounded-inner bg-accent flex items-center justify-center text-accent-contrast font-bold text-sm">A</span>
+        <span>CraftStatic</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-text-muted" aria-label="Основная навигация">
+        <a href="#features" class="hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner px-2 py-1">Возможности</a>
+        <a href="#pricing" class="hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner px-2 py-1">Тарифы</a>
+        <a href="#faq" class="hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner px-2 py-1">Вопросы</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="search-btn" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-text-muted bg-surface-subtle border border-border rounded-inner hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span>Поиск</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] bg-surface rounded border border-border">Ctrl+K</kbd>
+        </button>
+
+        <a href="#pricing" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-4 py-2 text-sm font-medium rounded-inner bg-accent text-accent-contrast hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+          Начать работу
+        </a>
+
+        <button id="menu-toggle" aria-expanded="false" aria-label="Переключить меню" class="md:hidden flex items-center justify-center min-h-[44px] min-w-[44px] rounded-inner border border-border text-text-main hover:bg-surface-subtle active:scale-[0.97] transition-[transform,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное выпадающее меню -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-4 space-y-3">
+      <a href="#features" class="block min-h-[44px] py-2 text-sm font-medium text-text-main hover:text-accent">Возможности</a>
+      <a href="#pricing" class="block min-h-[44px] py-2 text-sm font-medium text-text-main hover:text-accent">Тарифы</a>
+      <a href="#faq" class="block min-h-[44px] py-2 text-sm font-medium text-text-main hover:text-accent">Вопросы</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Первый экран (Hero) -->
+    <section class="max-w-6xl mx-auto px-4 pt-16 pb-20 md:pt-24 md:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-mono uppercase tracking-wider rounded-full bg-surface-subtle border border-border text-text-muted">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            Статический стартер v1.0
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-text-main leading-tight">
+            Продающий интерфейс без AI-клише и шаблонных градиентов
+          </h1>
+
+          <p class="text-base sm:text-lg text-text-muted max-w-xl leading-relaxed">
+            Создавайте веб-страницы с идеальной типографикой, строгими тач-зонами 44x44px и чистым кодом без скрытого технического долга.
+          </p>
+
+          <form class="flex flex-col sm:flex-row gap-3 pt-2 max-w-md" onsubmit="event.preventDefault();">
+            <input
+              type="email"
+              placeholder="Введите рабочий email"
+              required
+              aria-label="Рабочий email для получения стартера"
+              class="flex-grow min-h-[44px] px-3.5 py-2 text-base rounded-inner border border-border bg-surface text-text-main placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            />
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-5 py-2 text-sm font-medium rounded-inner bg-accent text-accent-contrast hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Получить доступ
+            </button>
+          </form>
+        </div>
+
+        <!-- Демонстрация живого UI вместо статичной картинки -->
+        <div class="lg:col-span-5">
+          <div class="p-5 rounded-outer border border-border bg-surface shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <span class="text-xs font-mono uppercase text-text-muted">Живой UI-модуль</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-accent/10 text-accent font-medium">Активен</span>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3 rounded-inner bg-surface-subtle border border-border flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-medium">Тест бюджета размера</div>
+                  <div class="text-xs text-text-muted">Проверка по 15 критериям</div>
+                </div>
+                <span class="text-sm font-mono font-medium text-accent">0 ошибок</span>
+              </div>
+              <div class="p-3 rounded-inner bg-surface-subtle border border-border flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-medium">Тач-зоны мобильных устройств</div>
+                  <div class="text-xs text-text-muted">Сенсорная доступность</div>
+                </div>
+                <span class="text-sm font-mono font-medium text-accent">44x44px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сетка Bento Grid -->
+    <section id="features" class="max-w-6xl mx-auto px-4 py-16 border-t border-border">
+      <div class="space-y-3 mb-10 text-center max-w-xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text-main">Инженерная точность каждого блока</h2>
+        <p class="text-sm sm:text-base text-text-muted">Каждое решение подкреплено измеримым правилом, а не случайным вкусом генератора.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-outer border border-border bg-surface space-y-3">
+          <div class="w-10 h-10 rounded-inner bg-surface-subtle border border-border flex items-center justify-center font-bold text-accent">01</div>
+          <h3 class="text-lg font-medium text-text-main">Чистый CSS без jank</h3>
+          <p class="text-sm text-text-muted leading-relaxed">Полный запрет <code class="text-xs bg-surface-subtle px-1 py-0.5 rounded">transition: all</code> защищает от просадок кадров при анимациях интерфейса.</p>
+        </div>
+
+        <div class="p-6 rounded-outer border border-border bg-surface space-y-3">
+          <div class="w-10 h-10 rounded-inner bg-surface-subtle border border-border flex items-center justify-center font-bold text-accent">02</div>
+          <h3 class="text-lg font-medium text-text-main">Оптическая формула</h3>
+          <p class="text-sm text-text-muted leading-relaxed">Вложенные радиусы скругления рассчитаны по формуле <code class="text-xs bg-surface-subtle px-1 py-0.5 rounded">R_outer = R_inner + Padding</code>.</p>
+        </div>
+
+        <div class="p-6 rounded-outer border border-border bg-surface space-y-3">
+          <div class="w-10 h-10 rounded-inner bg-surface-subtle border border-border flex items-center justify-center font-bold text-accent">03</div>
+          <h3 class="text-lg font-medium text-text-main">Защита от iOS Zoom</h3>
+          <p class="text-sm text-text-muted leading-relaxed">Все поля ввода имеют кегль строго от 16px, предотвращая автоматическое масштабирование экрана в Safari.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тарифный план -->
+    <section id="pricing" class="max-w-6xl mx-auto px-4 py-16 border-t border-border">
+      <div class="space-y-3 mb-10 text-center max-w-xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text-main">Прозрачный расчет тарифов</h2>
+        <p class="text-sm sm:text-base text-text-muted">Цены указаны в рублях с автоматическим форматированием через стандартный Intl API.</p>
+      </div>
+
+      <div class="max-w-md mx-auto p-6 rounded-outer border border-accent bg-surface shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-semibold">Базовый комплект</span>
+          <span class="px-2.5 py-0.5 text-xs rounded-full bg-accent text-accent-contrast font-medium">Бессрочный</span>
+        </div>
+        <div class="text-3xl font-bold tracking-tight">
+          0 ₽ <span class="text-sm font-normal text-text-muted">/ открытый код</span>
+        </div>
+        <ul class="space-y-3 text-sm text-text-muted">
+          <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Полный доступ к токенам OKLCH</li>
+          <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Готовая семантическая разметка</li>
+          <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Проверка budget-check с кодом 0</li>
+        </ul>
+        <a href="#hero" class="block text-center min-h-[44px] min-w-[44px] py-2.5 text-sm font-medium rounded-inner bg-accent text-accent-contrast hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          Скачать репозиторий
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border bg-surface py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
+      <span>© 2026 CraftStatic. Все права защищены.</span>
+      <div class="flex gap-4">
+        <a href="/privacy" class="hover:text-text-main transition-colors">Политика конфиденциальности</a>
+        <a href="/terms" class="hover:text-text-main transition-colors">Условия использования</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/src/main.js"></script>
+</body>
+</html>

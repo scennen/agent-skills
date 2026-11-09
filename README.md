@@ -34,6 +34,12 @@ agent-skills/
 ├── CONTRIBUTING.md               # Регламент вклада
 ├── .github/workflows/ci.yml      # CI: тест мастера + валидация коллекции
 ├── package.json                  # Команды: npm test, npm run validate, npm run ci
+├── starters/                     # Готовые стартеры проектов
+│   ├── static-starter/           # Статический лендинг (HTML5 + Tailwind)
+│   └── app-starter/              # SaaS веб-приложение (React 18 + TS + Tailwind)
+├── benchmarks/                   # Бенчмарки и эталонные брифы
+│   ├── golden-briefs/            # 10 эталонных задач по ключевым доменам
+│   └── measure-tokens.mjs        # Замер экономии токенов контекста LLM
 └── skills/                       # 11 скиллов коллекции
     ├── web-ultimate-builder/     # Мастер-пайплайн (модели, примеры, тест)
     ├── grill-me/                 # Интервью рыхлой идеи (первая стадия любой работы)

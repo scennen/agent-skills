@@ -73,6 +73,15 @@ node scripts/search.mjs "billing subscription organization" --domain schema
 
 ---
 
+## 📦 Золотые шаблоны реализации (templates/)
+
+Скилл включает готовые эталонные реализации для типичных задач бэкенда:
+* [order-payment-flow.ts](templates/order-payment-flow.ts) — заказ с `Idempotency-Key`, блокировкой `FOR UPDATE`, серверным расчетом цен и проверкой вебхука Stripe.
+* [presigned-file-upload.ts](templates/presigned-file-upload.ts) — прямая загрузка в S3/R2 с валидацией размера и проверкой Magic Bytes (PNG, JPEG, WebP, PDF).
+* [transactional-outbox.ts](templates/transactional-outbox.ts) — атомарная запись событий в `outbox_events` и отказоустойчивый воркер отправки сообщений.
+
+---
+
 ## 🤝 Взаимодействие в экосистеме скиллов
 
 * `operate-app` — поставляет требования к курсорной пагинации, URL-параметрам и 6 состояниям экранов.
