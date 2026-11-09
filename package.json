@@ -19,6 +19,7 @@
     "prose": "node skills/skill-forge/scripts/prose-check.mjs",
     "live-dom": "node skills/skill-forge/scripts/live-dom-audit.mjs",
     "tokens": "node benchmarks/measure-tokens.mjs",
+    "backend-check": "node skills/backend-craft/scripts/backend-check.mjs",
     "ci": "node skills/skill-forge/scripts/verify.mjs",
     "search": "node skills/design-intelligence/scripts/search.mjs",
     "new-skill": "node skills/skill-forge/scripts/new-skill.mjs",

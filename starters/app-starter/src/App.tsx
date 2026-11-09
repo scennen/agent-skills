@@ -22,6 +22,24 @@ export default function App() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Закон Operate App: синхронизация поискового запроса и фильтров с URLSearchParams
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    if (q) setSearchQuery(q);
+  }, []);
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    const url = new URL(window.location.href);
+    if (val) {
+      url.searchParams.set('q', val);
+    } else {
+      url.searchParams.delete('q');
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
+
   // Кросс-платформенные горячие клавиши: Cmd+K / Ctrl+K и Cmd+B / Ctrl+B
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -317,7 +335,7 @@ export default function App() {
                 type="text"
                 placeholder="Поиск по номеру или контрагенту..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 className="w-full text-base bg-transparent border-none outline-none text-text-main placeholder:text-text-muted"
               />
               <kbd className="text-[10px] font-mono px-1.5 py-0.5 bg-surface-subtle border border-border rounded text-text-muted">

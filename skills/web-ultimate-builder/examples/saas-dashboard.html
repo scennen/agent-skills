@@ -322,6 +322,9 @@
       }
     }
 
+    // Синхронизация поиска и фильтров с URL (URLSearchParams)
+    const searchParams = new URLSearchParams(window.location.search);
+
     function clearSelection() {
       document.querySelectorAll('.row-select').forEach(cb => cb.checked = false);
       const master = document.querySelector('thead input[type="checkbox"]');

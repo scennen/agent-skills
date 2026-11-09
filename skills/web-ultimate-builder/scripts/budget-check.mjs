@@ -191,6 +191,103 @@ function checkTransitions(file, chunk) {
 
 const fileSourceCache = new Map();
 
+// ============================================================================
+// Проверки геометрии, текстов ASD-STE100, AI-штампов и синхронизации URL
+// ============================================================================
+
+const RADIUS_MAP = {
+  'rounded-none': 0, 'rounded-sm': 2, 'rounded': 4, 'rounded-md': 6,
+  'rounded-lg': 8, 'rounded-xl': 12, 'rounded-2xl': 16, 'rounded-3xl': 24
+};
+const PADDING_MAP = {
+  'p-1': 4, 'p-1.5': 6, 'p-2': 8, 'p-2.5': 10, 'p-3': 12, 'p-4': 16, 'p-5': 20, 'p-6': 24
+};
+
+function checkNestedRadii(content, filePath) {
+  const containerRegex = /class(?:Name)?=["']([^"']*?\b(rounded(?:-[a-z0-9]+)?)\b[^"']*?\b(p-\d+(?:\.\d+)?)\b|\b(p-\d+(?:\.\d+)?)\b[^"']*?\b(rounded(?:-[a-z0-9]+)?)\b)[^"']*["'][^>]*>\s*<[a-zA-Z0-9_-]+[^>]*class(?:Name)?=["'][^"']*?\b(rounded(?:-[a-z0-9]+)?)\b/g;
+
+  let match;
+  while ((match = containerRegex.exec(content)) !== null) {
+    const outerRadiusClass = match[2] || match[5];
+    const paddingClass = match[3] || match[4];
+    const innerRadiusClass = match[6];
+
+    const rOuter = RADIUS_MAP[outerRadiusClass];
+    const pad = PADDING_MAP[paddingClass];
+    const rInner = RADIUS_MAP[innerRadiusClass];
+
+    if (rOuter !== undefined && pad !== undefined && rInner !== undefined) {
+      if (rInner >= rOuter && rOuter > 0) {
+        fail(filePath, lineAt(content, match.index),
+          `[GEOMETRY] Нарушена формула скруглений (R_outer = R_inner + Padding). ` +
+          `Внешний ${outerRadiusClass} (${rOuter}px) при ${paddingClass} (${pad}px) содержит внутренний ${innerRadiusClass} (${rInner}px).`
+        );
+      }
+    }
+  }
+}
+
+const AI_SLOP_PHRASES = [
+  /революционизир/i, /в современном быстро меняющемся мире/i, /новый уровень/i,
+  /инновационн\w+ решени/i, /под ключ/i, /seamlessly/i, /revolutionize/i,
+  /unlock the power/i, /next-gen/i, /game-changing/i, /elevate your/i
+];
+
+const BANNED_CTA_TEXT = /^(\s*)(Начать|Отправить|Кнопка|Узнать больше|Get Started|Submit|Click Here|Learn More)(\s*)$/i;
+
+function checkProseAndCta(content, filePath) {
+  const buttonTextRegex = /<(?:button|Button|a)\b[^>]*>([^<]+)<\/(?:button|Button|a)>/g;
+  let btnMatch;
+  while ((btnMatch = buttonTextRegex.exec(content)) !== null) {
+    const text = btnMatch[1].trim();
+    if (BANNED_CTA_TEXT.test(text)) {
+      fail(filePath, lineAt(content, btnMatch.index),
+        `[COPY-CTA] Запрещенный абстрактный текст кнопки "${text}". Используйте формулу [Глагол + Объект/Выгода].`
+      );
+    }
+  }
+
+  const proseRegex = /<(?:p|h[1-6]|li)\b[^>]*>([^<{]+)<\/(?:p|h[1-6]|li)>/g;
+  let proseMatch;
+  while ((proseMatch = proseRegex.exec(content)) !== null) {
+    const rawText = proseMatch[1].replace(/\s+/g, ' ').trim();
+    if (!rawText) continue;
+
+    for (const pattern of AI_SLOP_PHRASES) {
+      if (pattern.test(rawText)) {
+        fail(filePath, lineAt(content, proseMatch.index),
+          `[COPY-SLOP] Обнаружен рекламный AI-штамп (${pattern}) в тексте: "${rawText.slice(0, 60)}..."`
+        );
+      }
+    }
+
+    const sentences = rawText.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    for (const sentence of sentences) {
+      const words = sentence.split(/\s+/).filter(w => w.length > 1);
+      if (words.length > 22) {
+        warn(filePath, lineAt(content, proseMatch.index),
+          `[ASD-STE100] Предложение содержит ${words.length} слов (максимум 20): "${sentence.slice(0, 70)}..."`
+        );
+      }
+    }
+  }
+}
+
+function checkUrlStateSync(content, filePath) {
+  const hasTable = /<(?:table|DataTable)\b/i.test(content);
+  const hasFilter = /<(?:input|SearchInput)\b[^>]*(?:type=["']search["']|placeholder=[^>]*поиск|filter|query)/i.test(content) ||
+                    /\b(?:searchQuery|filterStatus|searchTerm)\b/i.test(content);
+
+  if (hasTable && hasFilter) {
+    const hasUrlSync = /\b(?:URLSearchParams|useSearchParams|history\.replaceState|history\.pushState|searchParams|location\.search)\b/i.test(content);
+    if (!hasUrlSync) {
+      warn(filePath, 1,
+        `[STATE-SYNC] Таблица с фильтрацией/поиском обязана синхронизировать состояние с URL (URLSearchParams / useSearchParams).`
+      );
+    }
+  }
+}
+
 function checkFile(file) {
   const source = fs.readFileSync(file, 'utf-8');
   fileSourceCache.set(file, source);
@@ -255,6 +352,10 @@ function checkFile(file) {
   }
 
   if (!isHtml && !isComponent) return;
+
+  checkNestedRadii(source, file);
+  checkProseAndCta(source, file);
+  checkUrlStateSync(source, file);
 
   // ---Изображения: фиксированные размеры (CLS = 0) и lazy (модуль 13) ---
   const imgRe = /<img\b[^>]*>/gi;

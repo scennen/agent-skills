@@ -58,6 +58,11 @@ const STEPS = [
     name: '7. Линтер текстов по стандарту ASD-STE100',
     script: 'skills/skill-forge/scripts/prose-check.mjs',
     args: ['skills/backend-craft']
+  },
+  {
+    name: '8. Статический контроль бэкенда, схем БД и API',
+    script: 'skills/backend-craft/scripts/backend-check.mjs',
+    args: ['skills/backend-craft/templates']
   }
 ];
 

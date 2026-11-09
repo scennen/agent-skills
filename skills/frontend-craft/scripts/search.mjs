@@ -237,6 +237,7 @@ const args = process.argv.slice(2);
 const query = args.find(arg => !arg.startsWith('--')) || '';
 const isDesignSystem = args.includes('--design-system');
 const wantTokens = args.includes('--tokens');
+const wantSchema = args.includes('--schema') || args.includes('--sql');
 const domainIdx = args.indexOf('--domain');
 const domain = domainIdx !== -1 ? args[domainIdx + 1] : null;
 const dataDirIdx = args.indexOf('--data-dir');
@@ -253,7 +254,8 @@ if (!query) {
 Использование:
   node search.mjs "<запрос>" --design-system
   node search.mjs "<запрос>" --tokens
-  node search.mjs "<запрос>" --domain <style|color|typography|icon|font|chart|ux|motion|landing|app|product|react|reasoning>
+  node search.mjs "<запрос>" --schema
+  node search.mjs "<запрос>" --domain <style|color|typography|icon|font|chart|ux|motion|landing|app|product|react|reasoning|backend|schema>
   node search.mjs "<запрос>" --data-dir <путь к каталогу data/> [--domain ...|--tokens]
 
 Примеры:
@@ -334,6 +336,36 @@ if (wantTokens) {
     console.log(`\nПара шрифтов: ${typoRow['Heading Font'] || typoRow['Primary Font'] || '—'} + ${typoRow['Body Font'] || typoRow['Secondary Font'] || '—'}`);
   } else {
     console.error('⚠️ Типографика не сматчилась — подключены fallback-стеки.');
+  }
+  process.exit(0);
+}
+
+if (wantSchema) {
+  const schemaFile = 'schema-archetypes.csv';
+  const matches = searchCatalog(DATA_DIR, schemaFile, query, 1);
+  if (matches.length > 0) {
+    const row = matches[0];
+    const arch = row['archetype'] || row['SchemaName'] || 'Schema';
+    const dom = row['domain'] || row['Domain'] || '';
+    const tbls = row['tables'] || row['CoreTables'] || '';
+    const idxs = row['mandatory_indexes'] || row['Indexes'] || '';
+    const conc = row['concurrency_rule'] || row['ConcurrencyControl'] || '';
+    const rls = row['rls_policy'] || row['RLS_Policy'] || '';
+    const anti = row['anti_pattern'] || row['Notes'] || '';
+
+    console.log(`-- ======================================================`);
+    console.log(`-- Архитектурный шаблон схемы: ${arch} (${dom})`);
+    console.log(`-- Таблицы: ${tbls}`);
+    console.log(`-- Обязательные индексы: ${idxs}`);
+    console.log(`-- Конкурентный контроль: ${conc}`);
+    if (anti) console.log(`-- Антипаттерн (запрещено): ${anti}`);
+    console.log(`-- ======================================================\n`);
+    console.log(`ALTER TABLE <table_name> ENABLE ROW LEVEL SECURITY;\n`);
+    console.log(`CREATE POLICY "tenant_isolation" ON <table_name>`);
+    console.log(`  FOR ALL`);
+    console.log(`  ${rls};`);
+  } else {
+    console.log(`Схема не найдена по запросу "${query}" в ${schemaFile}.`);
   }
   process.exit(0);
 }
