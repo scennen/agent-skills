@@ -129,6 +129,15 @@ const STUB_PATTERNS = [
   { re: /\bItem 1\b/, label: 'фейковая нумерация "Item 1"' }
 ];
 
+
+function jaccardSimilarity(strA, strB) {
+  const setA = new Set(strA.toLowerCase().split(/\W+/).filter(w => w.length > 3));
+  const setB = new Set(strB.toLowerCase().split(/\W+/).filter(w => w.length > 3));
+  const intersection = new Set([...setA].filter(x => setB.has(x)));
+  const union = new Set([...setA, ...setB]);
+  return union.size === 0 ? 0 : intersection.size / union.size;
+}
+
 function findStubs(filePath) {
   const ext = path.extname(filePath).toLowerCase();
   if (!['.mjs', '.js', '.html', '.css', '.json', '.yml', '.yaml', '.md'].includes(ext)) return [];
@@ -169,6 +178,7 @@ function main() {
 
   // Реестр одноименных CSV: один и тот же каталог в разных скиллах шляется байт в байт.
   const csvCopies = new Map();
+  const skillDescriptions = new Map();
 
   for (const skill of skillDirs) {
     const dir = path.join(SKILLS_DIR, skill);
@@ -198,6 +208,25 @@ function main() {
       } else {
         ok(skill, 'frontmatter: описание фокусное и развернутое.');
       }
+      if (fm.name && fm.name.length > 64) {
+        fail(skill, 'frontmatter: name длиннее 64 символов.');
+      }
+      if (fm.description && fm.description.length > 1024) {
+        fail(skill, 'frontmatter: description длиннее 1024 символов.');
+      }
+
+      const triggersFile = path.join(ROOT_DIR, 'evals/triggers.json');
+      if (fs.existsSync(triggersFile)) {
+        try {
+          const tr = JSON.parse(fs.readFileSync(triggersFile, 'utf8'));
+          if (!tr[skill]) {
+            fail(skill, 'Скилл не имеет записи в evals/triggers.json (скилл без тестов триггеров).');
+          } else {
+            ok(skill, 'Зарегистрирован в evals/triggers.json.');
+          }
+        } catch (_) {}
+      }
+
     }
     // --- 2. README.md ---
     const readmePath = path.join(dir, 'README.md');
@@ -241,6 +270,25 @@ function main() {
           fail(skill, `data/${csvName}: ${badRows.length} строк(а) с числом полей ${badRows.map(r => r.__fieldCount).join(',')} вместо ${headers.length}.`);
         } else {
           ok(skill, `data/${csvName}: ${rows.length} строк, RFC4180, поля сходятся (${headers.length} колонок).`);
+        if (csvName === 'typography.csv') {
+          if (!headers.includes('cyrillic')) {
+            fail(skill, 'data/typography.csv: отсутствует обязательная колонка "cyrillic" (yes/no).');
+          } else {
+            const emptyCyr = rows.filter(r => !r.cyrillic || (r.cyrillic !== 'yes' && r.cyrillic !== 'no'));
+            if (emptyCyr.length > 0) fail(skill, `data/typography.csv: ${emptyCyr.length} строк с пустым или неверным значением cyrillic.`);
+            else ok(skill, 'data/typography.csv: колонка cyrillic заполнена корректно.');
+          }
+        }
+        if (csvName === 'backend-antipatterns.csv') {
+          if (!headers.includes('stacks')) {
+            fail(skill, 'data/backend-antipatterns.csv: отсутствует обязательная колонка "stacks".');
+          } else {
+            const emptyStacks = rows.filter(r => !r.stacks || r.stacks.trim().length === 0);
+            if (emptyStacks.length > 0) fail(skill, `data/backend-antipatterns.csv: ${emptyStacks.length} строк с пустой колонкой stacks.`);
+            else ok(skill, 'data/backend-antipatterns.csv: колонка stacks заполнена для всех строк.');
+          }
+        }
+
         }
       }
     }
@@ -326,6 +374,20 @@ function main() {
   }
 
   // --- 7. Сверка одноименных CSV между скиллами ---
+  
+  console.log('\n🔍 Анализ пересечения триггеров скиллов (Jaccard similarity):');
+  const skillList = [...skillDescriptions.keys()];
+  for (let i = 0; i < skillList.length; i++) {
+    for (let j = i + 1; j < skillList.length; j++) {
+      const s1 = skillList[i];
+      const s2 = skillList[j];
+      const sim = jaccardSimilarity(skillDescriptions.get(s1), skillDescriptions.get(s2));
+      if (sim > 0.35) {
+        warn(`${s1} + ${s2}`, `Возможное пересечение триггеров: Jaccard = ${sim.toFixed(2)} (> 0.35).`);
+      }
+    }
+  }
+
   console.log('\n🧾 Дубликаты данных между скиллами:');
   for (const [csvName, copies] of csvCopies) {
     if (copies.length < 2) continue;

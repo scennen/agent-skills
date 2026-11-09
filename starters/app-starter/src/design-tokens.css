@@ -6,6 +6,8 @@
 
 @layer base {
   :root {
+    --row-h: 32px;   /* desktop: плотные таблицы */
+    --hit:   32px;
     --color-bg: oklch(0.985 0.002 247.5);
     --color-surface: oklch(1 0 0);
     --color-surface-subtle: oklch(0.965 0.005 247.5);
@@ -15,7 +17,7 @@
     --color-text-muted: oklch(0.48 0.02 247.5);
 
     /* Акцентный цвет действий */
-    --color-accent: oklch(0.55 0.18 152);
+    --color-accent: oklch(0.50 0.18 152);
     --color-accent-hover: oklch(0.48 0.18 152);
     --color-accent-contrast: oklch(0.99 0 0);
 
@@ -52,8 +54,25 @@
   /* Сенсорные экраны: обязательное увеличение тач-зоны до 44x44px */
   @media (pointer: coarse) {
     :root {
+      --row-h: 48px;
+      --hit:   44px;  /* тач-зона по frontend-craft */
       --row-height: 48px;
       --touch-target-min: 44px;
     }
+  }
+}
+
+
+/* Интерактивные зоны и высота строк по токенам */
+.btn, .row-action { min-block-size: var(--hit); }
+tr { block-size: var(--row-h); }
+
+/* Уважение системных настроек доступности движения */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

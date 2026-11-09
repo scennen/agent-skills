@@ -73,16 +73,16 @@
   border-width: 2px;
 }
 
-/* Тактильный отклик на всех кнопках — закон №4 */
-button:not(:disabled),
-[role="button"]:not([aria-disabled="true"]),
-a[role="button"] {
+/* Тактильный отклик на основных кнопках — закон №4 */
+.btn-primary:not(:disabled),
+button.btn-primary:not(:disabled),
+[role="button"].btn-primary:not([aria-disabled="true"]) {
   transition: transform var(--duration-micro) var(--ease-snappy);
 }
 
-button:not(:disabled):active,
-[role="button"]:not([aria-disabled="true"]):active,
-a[role="button"]:active {
+.btn-primary:not(:disabled):active,
+button.btn-primary:not(:disabled):active,
+[role="button"].btn-primary:active {
   transform: scale(var(--press-scale));
 }
 
@@ -91,7 +91,7 @@ a[role="button"]:active {
 
 /* Уважение системных настроек движения (обязательный блок) */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

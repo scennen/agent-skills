@@ -40,6 +40,7 @@
        (ховеры, честные появления) держат transform и opacity. */
     .faq-panel {
       overflow: hidden;
+      /* budget-ignore: transition-layout -- FAQ-аккордеон с динамической высотой */
       transition: max-height 200ms var(--ease-snappy), opacity 200ms ease-out;
     }
     .faq-panel.closed {

@@ -47,10 +47,14 @@
 Слушайте физический `event.code`, чтобы русская раскладка не ломала сочетание (`event.key` выдает «л» вместо «k»):
 
 ```javascript
-window.addEventListener('keydown', (event) => {
-  // Поддержка Cmd на macOS и Ctrl на Windows/Linux
-  if ((event.metaKey || event.ctrlKey) && event.code === 'KeyK') {
-    event.preventDefault();
+// Подсказка горячей клавиши в UI: ⌘K для Mac, Ctrl K для Windows/Linux
+const isMac = typeof navigator !== 'undefined' && /Mac|iPod|iPhone|iPad/.test(navigator.platform);
+const shortcutHint = isMac ? '⌘K' : 'Ctrl K';
+
+window.addEventListener('keydown', (e) => {
+  // e.code не зависит от раскладки: на русской раскладке e.key даст «л»
+  if ((e.metaKey || e.ctrlKey) && e.code === 'KeyK') {
+    e.preventDefault();
     openCommandPalette();
   }
 });

@@ -27,7 +27,17 @@
 3. **План починки:** конкретное изменение при FAIL.
 
 ```bash
-# Пример фактической проверки секретов в клиентском коде
+# 1. Проверка утечек ключей в истории git
+gitleaks detect --source . --verbose
+# или: trufflehog git file://.
+
+# 2. Статический анализ уязвимостей в коде
+semgrep scan --config auto
+
+# 3. Аудит зависимостей
+npm audit --audit-level=high
+
+# 4. Проверка секретов в клиентском коде
 grep -RInE "apiKey|sk-|Bearer [A-Za-z0-9]" src/ --exclude-dir=node_modules
 ```
 

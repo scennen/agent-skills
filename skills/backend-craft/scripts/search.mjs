@@ -121,6 +121,40 @@ function escapeRegex(token) {
   return token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+
+function mulberry32(a) {
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function pickCandidates(ranked, seed = 'default-seed') {
+  const usedPath = path.resolve(process.cwd(), '.design/used.json');
+  let used = [];
+  if (fs.existsSync(usedPath)) {
+    try {
+      used = JSON.parse(fs.readFileSync(usedPath, 'utf8'));
+    } catch (_) {}
+  }
+  const fresh = ranked.filter(r => !used.includes(r['Style ID'] || r['No'] || r['Product Type'] || r['id']));
+  const pool = fresh.length > 0 ? fresh : ranked;
+  const safe = pool[0];
+  const safeCategory = safe?.['Style Category'] || safe?.['Category'] || safe?.['Product Type'] || '';
+  const bold = pool.find(r => (r['Style Category'] || r['Category'] || r['Product Type']) !== safeCategory) || pool[1] || safe;
+  const rest = pool.slice(0, 20).filter(r => r !== safe && r !== bold);
+  const rng = mulberry32([...seed].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
+  const wild = rest.length > 0 ? rest[Math.floor(rng() * rest.length)] : (pool[2] || bold);
+  return [
+    { role: 'safe', ...safe },
+    { role: 'bold', ...bold },
+    { role: 'wildcard', ...wild }
+  ];
+}
+
 function scoreRow(rowText, queryTokens) {
   let score = 0;
   for (const token of queryTokens) {
@@ -180,7 +214,10 @@ function searchCatalog(dataDir, filename, query, limit = 3) {
     return [];
   }
 
-  const rows = parseCSV(fs.readFileSync(filePath, 'utf-8'));
+  let rows = parseCSV(fs.readFileSync(filePath, 'utf-8'));
+  if (lang === 'ru' && (filename === 'typography.csv' || filename === 'google-fonts.csv')) {
+    rows = rows.filter(r => (r.cyrillic === 'yes' || supportsCyrillic(r['Heading Font'] || r['Family'])));
+  }
   const tokens = query.toLowerCase().split(/\s+/).filter(token => token.length > 2);
 
   let usedStyles = new Set();
@@ -204,6 +241,9 @@ function searchCatalog(dataDir, filename, query, limit = 3) {
     .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score);
 
+  if (isDiverse && scored.length > 0) {
+    return pickCandidates(scored.map(s => s.row), query);
+  }
   return scored.slice(0, limit).map(item => item.row);
 }
 
@@ -238,6 +278,9 @@ const query = args.find(arg => !arg.startsWith('--')) || '';
 const isDesignSystem = args.includes('--design-system');
 const wantTokens = args.includes('--tokens');
 const wantSchema = args.includes('--schema') || args.includes('--sql');
+const isDiverse = args.includes('--diverse');
+const langIdx = args.indexOf('--lang');
+const lang = langIdx !== -1 ? args[langIdx + 1] : null;
 const domainIdx = args.indexOf('--domain');
 const domain = domainIdx !== -1 ? args[domainIdx + 1] : null;
 const dataDirIdx = args.indexOf('--data-dir');

@@ -79,6 +79,7 @@ export default function App() {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-bg text-text-main">
       {/* Боковая панель (Sidebar) с поддержкой хоткея Cmd+B */}
+      {/* budget-ignore: transition-layout -- сайдбар переменной ширины w-64 / w-16 */}
       <aside
         className={`border-r border-border bg-surface transition-[width] duration-200 flex flex-col ${
           sidebarOpen ? 'w-64' : 'w-16'
@@ -336,7 +337,7 @@ export default function App() {
                 placeholder="Поиск по номеру или контрагенту..."
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                className="w-full text-base bg-transparent border-none outline-none text-text-main placeholder:text-text-muted"
+                className="w-full text-base bg-transparent border-none outline-none focus-visible:ring-1 focus-visible:ring-accent text-text-main placeholder:text-text-muted"
               />
               <kbd className="text-[10px] font-mono px-1.5 py-0.5 bg-surface-subtle border border-border rounded text-text-muted">
                 ESC

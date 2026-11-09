@@ -1,0 +1,13 @@
+id,area,severity,bad,good,why,detect,stacks
+BE-001,db,blocker,"OFFSET 50000 LIMIT 50","WHERE (created_at, id) < (:time, :id)","OFFSET сканирует и отбрасывает все предыдущие строки деградируя производительность с 2ms до 2000ms","regex","*"
+BE-002,db,blocker,"таблица public без RLS","ALTER TABLE ... ENABLE ROW LEVEL SECURITY + политика","публичные таблицы без RLS открывают данные на чтение и запись любому клиенту","sql","supabase,postgres"
+BE-003,concurrency,blocker,"UPDATE balance = balance - 100 без транзакции","SELECT ... FOR UPDATE или атомарный CHECK (balance >= 0)","состояние гонки при быстром двойном клике списывает баланс в отрицательное значение","regex","*"
+BE-004,authz,blocker,"findUnique({where:{id}})","findFirst({where:{id,userId:session.userId}})","IDOR: любой авторизованный пользователь может прочитать или изменить чужой объект по ID","regex+test","*"
+BE-005,idempotency,blocker,"мутация платежа без Idempotency-Key","проверка ключа в таблице processed_events","сетевой таймаут мобильного клиента и ретрай приводят к повторному списанию денег","regex","*"
+BE-006,queries,blocker,"чтение в цикле for (const x of list) await db...","пакетная выборка WHERE id = ANY(:ids) или DataLoader","лавина из N+1 сетевых запросов к базе данных исчерпывает пул соединений","regex","*"
+BE-007,pricing,blocker,"цена из тела клиентского запроса req.body.price","расчет цены строго на сервере из каталога БД","злоумышленник подменяет стоимость дорогого товара на 1 копейку","test","*"
+BE-008,types,blocker,"FLOAT или REAL для денежных сумм","NUMERIC(15,2) или целые числа BIGINT в копейках","ошибки представления чисел с плавающей точкой приводят к накоплению погрешности баланса","regex","*"
+BE-009,errors,warn,"res.status(400).send('Error')","RFC 7807 application/problem+json","неформатированные строки ломают клиентские парсеры и сопоставление с состояниями UI","regex","*"
+BE-010,jobs,warn,"долгие фоновые задачи внутри HTTP запроса","асинхронная очередь или паттерн Transactional Outbox","таймауты прокси 504 Gateway Timeout и падение при перезапуске сервера","regex","*"
+BE-011,db,warn,"внешний ключ без поддерживающего индекса","CREATE INDEX ON child_table(fk_column)","медленные JOIN запросы и полная блокировка таблицы при удалении строки в родителе","sql","postgres"
+BE-012,concurrency,warn,"прямой UPDATE без проверки версии сущности","WHERE id = :id AND version = :client_version","Lost Update: последний сохранивший пользователь перезаписывает правки предыдущего коллеги","regex","*"

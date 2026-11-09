@@ -1,6 +1,6 @@
 ---
 name: backend-craft
-version: 1.0.0
+version: 1.1.0
 description: >-
   Скилл архитектуры бэкенда и данных веб-сервисов. Обеспечивает идемпотентность
   мутаций, курсорную пагинацию для больших таблиц, транзакционность против гонок,
@@ -38,47 +38,56 @@ description: >-
 
 ---
 
-## 🚫 Анти-манифест бэкенда (The Backend Review Table)
+## 🚫 Анти-манифест бэкенда
 
-| Плохо (Junior LLM) | Профессионально (Staff Craft) | Причина |
-| :--- | :--- | :--- |
-| `OFFSET 50000 LIMIT 50` | `WHERE (created_at, id) < (:time, :id)` | `OFFSET` заставляет СУБД сканировать все предыдущие строки. Время ответа деградирует с 2ms до 2000ms. |
-| `UPDATE balance = balance - 100` без транзакции | `SELECT ... FOR UPDATE` или атомарный `CHECK` | Два быстрых клика списывают средства дважды при одном фактическом балансе. |
-| `res.status(400).send('Error')` | RFC 7807 `application/problem+json` | Неформатированные строки ломают парсеры клиентских форм и маппинг на состояния экрана. |
-| Чтение в цикле `for (const x of list) await db...` | Пакетный `WHERE id = ANY(:ids)` или DataLoader | Вызывает лавину из N+1 сетевых запросов к базе данных и исчерпывает пул соединений. |
-| Прямой `UPDATE` без сверки версии | Проверка `WHERE version = :client_version` | Последний сохранивший пользователь молча затирает изменения предыдущего коллеги (Lost Update). |
-| Оплата без `Idempotency-Key` | Проверка ключа в таблице `idempotency_keys` | Сетевой ретрай мобильного клиента проводит повторный платеж с банковской карты. |
-
----
-
-## 🧭 Навигатор по базе знаний
-
-* [01-idempotency-and-transactions.md](references/01-idempotency-and-transactions.md) — Идемпотентность мутаций, таблица ключей, блокировки `FOR UPDATE` и Transactional Outbox.
-* [02-pagination-and-n-plus-one.md](references/02-pagination-and-n-plus-one.md) — Keyset курсорная пагинация, пакетная выборка DataLoader и частичные индексы.
-* [03-error-contracts-and-rfc7807.md](references/03-error-contracts-and-rfc7807.md) — Стандарт RFC 7807 Problem Details и его связь с 6 состояниями UI.
-* [04-optimistic-concurrency.md](references/04-optimistic-concurrency.md) — Оптимистичные блокировки `version = version + 1`, статусы `409 Conflict` и Optimistic UI.
-* [05-saas-schema-blueprints.md](references/05-saas-schema-blueprints.md) — Готовые схемы PostgreSQL: организации, RBAC, биллинг, неизменяемый аудит-лог.
-
----
-
-## 🔍 Инструменты поиска архитектурных паттернов
-
-```bash
-# Поиск готовых архитектурных паттернов бэкенда
-node scripts/search.mjs "idempotency key transaction" --domain backend
-
-# Поиск эталонных схем баз данных под задачу
-node scripts/search.mjs "billing subscription organization" --domain schema
-```
+1. ❌ Глубокая пагинация через `OFFSET` (`OFFSET 50000 LIMIT 50`).
+   * **Вместо этого:** Используйте Keyset-пагинацию `WHERE (created_at, id) < (:time, :id)`.
+   * **Почему:** `OFFSET` заставляет СУБД сканировать все предыдущие строки. Время ответа деградирует с 2ms до 2000ms.
+2. ❌ Публичные таблицы PostgreSQL / Supabase без Row Level Security.
+   * **Вместо этого:** Выполняйте `ALTER TABLE tbl ENABLE ROW LEVEL SECURITY` и задавайте политики доступа.
+   * **Почему:** Таблицы без RLS открывают данные на прямое чтение и модификацию любому клиенту через API.
+3. ❌ Модификация финансового баланса без изоляции транзакций.
+   * **Вместо этого:** Используйте `SELECT ... FOR UPDATE` или атомарный `CHECK (balance >= 0)`.
+   * **Почему:** Состояние гонки при быстром двойном клике списывает средства дважды и уводит баланс в минус.
+4. ❌ Поиск объектов только по ID без проверки владельца (`findUnique({ where: { id } })`).
+   * **Вместо этого:** Ищите с условием организации или владельца: `findFirst({ where: { id, userId: session.userId } })`.
+   * **Почему:** IDOR уязвимость позволяет любому авторизованному пользователю прочитать или изменить чужой документ.
+5. ❌ Мутации списания и оплаты без ключа идемпотентности.
+   * **Вместо этого:** Проверяйте заголовок `Idempotency-Key` в таблице `processed_events`.
+   * **Почему:** Сетевой таймаут мобильного клиента и повторный запрос приводят к двойному списанию денег с карты.
+6. ❌ Запросы к базе данных внутри циклов (`for (const item of items) await db...`).
+   * **Вместо этого:** Используйте пакетную выборку `WHERE id = ANY(:ids)` или паттерн DataLoader.
+   * **Почему:** Лавина из N+1 сетевых запросов к СУБД исчерпывает пул соединений и перегружает сервер.
+7. ❌ Доверие цене товара из тела клиентского запроса (`req.body.price`).
+   * **Вместо этого:** Рассчитывайте стоимость заказа строго на сервере по каталогу в базе данных.
+   * **Почему:** Злоумышленник может перехватить запрос и подставить цену в 1 копейку.
+8. ❌ Использование типов `FLOAT` или `REAL` для финансовых сумм.
+   * **Вместо этого:** Используйте `NUMERIC(15, 2)` или целочисленный `BIGINT` в копейках/центах.
+   * **Почему:** Ошибки представления чисел с плавающей точкой приводят к накоплению погрешностей в финансовых балансах.
 
 ---
 
-## 📦 Золотые шаблоны реализации (templates/)
+## 🧭 Навигатор по базе знаний (references/)
 
-Скилл включает готовые эталонные реализации для типичных задач бэкенда:
-* [order-payment-flow.ts](templates/order-payment-flow.ts) — заказ с `Idempotency-Key`, блокировкой `FOR UPDATE`, серверным расчетом цен и проверкой вебхука Stripe.
-* [presigned-file-upload.ts](templates/presigned-file-upload.ts) — прямая загрузка в S3/R2 с валидацией размера и проверкой Magic Bytes (PNG, JPEG, WebP, PDF).
-* [transactional-outbox.ts](templates/transactional-outbox.ts) — атомарная запись событий в `outbox_events` и отказоустойчивый воркер отправки сообщений.
+* [01-data-model.md](references/01-data-model.md) — Моделирование данных, индексы на FK, обратимость миграций и RLS.
+* [02-transactions-races.md](references/02-transactions-races.md) — Защита баланса, `SELECT ... FOR UPDATE`, проверки `CHECK` и оптимистичные блокировки `version`.
+* [03-idempotency.md](references/03-idempotency.md) — Идемпотентность мутаций, таблица `processed_events` и безопасные вебхуки.
+* [04-authz-idor.md](references/04-authz-idor.md) — Защита от IDOR, многоарендная изоляция (Multi-tenancy) и серверные проверки прав.
+* [05-queries.md](references/05-queries.md) — Keyset курсорная пагинация, устранение N+1 и лимиты запросов.
+* [06-jobs-timeouts.md](references/06-jobs-timeouts.md) — Фоновые воркеры, `FOR UPDATE SKIP LOCKED` и Transactional Outbox.
+
+---
+
+## 🔍 Каталоги данных и шаблоны
+
+* [data/backend-antipatterns.csv](data/backend-antipatterns.csv) — Реестр антипаттернов бэкенда с детекцией и серьезностью.
+* [data/backend-patterns.csv](data/backend-patterns.csv) — Готовые проверенные архитектурные паттерны.
+* [data/schema-archetypes.csv](data/schema-archetypes.csv) — Шаблоны схем БД с индексами и политиками RLS.
+* [scripts/db-audit.sql](scripts/db-audit.sql) — SQL-скрипт предрелизного аудита таблиц без RLS и внешних ключей без индексов.
+* [templates/price-tampering.test.ts](templates/price-tampering.test.ts) — Интеграционный тест защиты от клиентской подмены цен.
+* [templates/order-payment-flow.ts](templates/order-payment-flow.ts) — Эталонный заказ с `Idempotency-Key` и блокировкой `FOR UPDATE`.
+* [templates/presigned-file-upload.ts](templates/presigned-file-upload.ts) — Прямая загрузка в S3/R2 с проверкой сигнатур Magic Bytes.
+* [templates/transactional-outbox.ts](templates/transactional-outbox.ts) — Надежная отправка событий через Transactional Outbox.
 
 ---
 
