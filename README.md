@@ -10,15 +10,16 @@
 
 | Скилл | Версия | Описание | Директория |
 | :--- | :---: | :--- | :--- |
-| **`web-ultimate-builder`** | `2.2.0` | Мастер-скилл: полный пайплайн осознанной сборки лендингов, SaaS-сервисов, дашбордов и веб-приложений без шаблонного AI-слапа. 18 модулей знаний, 13 CSV-каталогов, 4 живых примера, исполняемый бюджет-контроль. | [`skills/web-ultimate-builder/`](skills/web-ultimate-builder/) |
-| **`design-intelligence`** | `1.0.0` | Визуальные исследования: архетипы стиля, палитры OKLCH, типографика, иконки, 1934 Google Fonts через офлайн-поисковик. | [`skills/design-intelligence/`](skills/design-intelligence/) |
-| **`frontend-craft`** | `1.0.0` | Планка качества кода: формы, состояния UI, бюджеты производительности, доступность, цикл самопроверки. | [`skills/frontend-craft/`](skills/frontend-craft/) |
-| **`motion-tactile`** | `1.0.0` | Физика микровзаимодействий: 20 законов движения, каталог 17 категорий анимаций, CSS-токены движения. | [`skills/motion-tactile/`](skills/motion-tactile/) |
-| **`persuade-landing`** | `1.0.0` | Продающие страницы: 34 паттерна структуры лендинга, движок текста, SEO-мета и CTA. | [`skills/persuade-landing/`](skills/persuade-landing/) |
-| **`security-audit`** | `1.0.0` | Предрелизный аудит: 27 проверяемых правил безопасности, двойной аудит и отчет Before/After. | [`skills/security-audit/`](skills/security-audit/) |
-| **`skill-forge`** | `1.0.0` | Мета-скилл: генератор каркаса скиллов, валидатор коллекции, регламенты экономии токенов. | [`skills/skill-forge/`](skills/skill-forge/) |
-| **`grill-me`** | `1.0.0` | Жесткое интервью рыхлой идеи: раунды вопросов с рекомендациями, поддержка незнающего пользователя, выход в прототип. | [`skills/grill-me/`](skills/grill-me/) |
-| **`intent-pipeline`** | `1.0.0` | Пайплайн «сначала вопросы, потом работа»: интервью → бриф → прототип → спека → срезы → сборка. | [`skills/intent-pipeline/`](skills/intent-pipeline/) |
+| **`web-ultimate-builder`** | `2.2.0` | Мастер-скилл: полный пайплайн осознанной сборки лендингов, SaaS-сервисов, дашбордов и веб-приложений без шаблонного AI-слапа. 19 модулей знаний, 13 CSV-каталогов, 5 живых примеров, исполняемый бюджет-контроль. | [`skills/web-ultimate-builder/`](skills/web-ultimate-builder/) |
+| **`design-intelligence`** | `1.0.0` | Визуальные исследования: архетипы стиля (триада Безопасный/Смелый/Неожиданный), память стилей, палитры OKLCH с расчетом контраста WCAG AA, типографика с флагом кириллицы, 1934 Google Fonts через офлайн-поисковик. | [`skills/design-intelligence/`](skills/design-intelligence/) |
+| **`frontend-craft`** | `1.0.0` | Планка качества кода: формы, состояния UI, бюджеты производительности, доступность, математическая сходимость данных, цикл самопроверки. | [`skills/frontend-craft/`](skills/frontend-craft/) |
+| **`motion-tactile`** | `1.1.0` | Физика микровзаимодействий: 20 законов движения, каталог 17 категорий анимаций, CSS-токены движения, prefers-reduced-motion и тач-зоны. | [`skills/motion-tactile/`](skills/motion-tactile/) |
+| **`persuade-landing`** | `1.1.0` | Продающие страницы: 34 паттерна структуры лендинга, 4 формулы офферов, пиксельные нормы сниппетов, мета-теги TG/VK и запрет фейковых отзывов. | [`skills/persuade-landing/`](skills/persuade-landing/) |
+| **`security-audit`** | `1.1.0` | Предрелизный аудит: 34 проверяемых правила безопасности, консольный сканер с exit 1, автодетектирование стека проекта. | [`skills/security-audit/`](skills/security-audit/) |
+| **`skill-forge`** | `1.0.0` | Мета-скилл: генератор каркаса скиллов, валидатор коллекции, синхронизатор дубликатов, оценщик точности триггеров и единый верификатор. | [`skills/skill-forge/`](skills/skill-forge/) |
+| **`grill-me`** | `1.1.0` | Жесткое интервью рыхлой идеи: раунды вопросов, профиль --quick, фиксация допущений в отдельный раздел, раунд сбора доказательств. | [`skills/grill-me/`](skills/grill-me/) |
+| **`intent-pipeline`** | `1.2.0` | Сквозной оркестратор проекта: 7 стадий, 3 профиля исполнения (quick, standard, full), исполняемые ворота артефактов gate.mjs. | [`skills/intent-pipeline/`](skills/intent-pipeline/) |
+| **`operate-app`** | `1.0.0` | SaaS и дашборды: эргономика плотных таблиц, моноширинные числа, Cmd+K, 6 состояний UI, синхронизация URL search params и хоткеи. | [`skills/operate-app/`](skills/operate-app/) |
 
 ---
 
@@ -32,10 +33,11 @@ agent-skills/
 ├── CONTRIBUTING.md               # Регламент вклада
 ├── .github/workflows/ci.yml      # CI: тест мастера + валидация коллекции
 ├── package.json                  # Команды: npm test, npm run validate, npm run ci
-└── skills/                       # 9 скиллов коллекции
+└── skills/                       # 10 скиллов коллекции
     ├── web-ultimate-builder/     # Мастер-пайплайн (модели, примеры, тест)
     ├── grill-me/                 # Интервью рыхлой идеи (первая стадия любой работы)
-    ├── intent-pipeline/          # Пайплайн: интервью → спека → срезы → сборка
+    ├── intent-pipeline/          # Пайплайн: интервью → спека → срезы → сборка → измерение
+    ├── operate-app/              # SaaS, дашборды, CRM и плотные рабочие интерфейсы
     ├── design-intelligence/      # Дизайн-исследования и каталоги
     ├── frontend-craft/           # Инженерная планка кода
     ├── motion-tactile/           # Движение и тактильность
@@ -78,7 +80,8 @@ cp -r skills/web-ultimate-builder ~/.gemini/config/skills/web-ultimate-builder
 ```bash
 node skills/web-ultimate-builder/scripts/test-skill.mjs   # тест мастер-скилла
 node skills/skill-forge/scripts/validate.mjs              # валидация всей коллекции
-npm run ci                                                # оба шага (как в CI)
+npm run verify                                            # полный пайплайн качества и безопасности (5 шагов)
+npm run ci                                                # запуск в CI
 ```
 
 ---

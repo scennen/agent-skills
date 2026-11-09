@@ -138,6 +138,41 @@ function scoreRow(rowText, queryTokens) {
   return score;
 }
 
+
+/** Вычисляет приблизительную относительную яркость HEX цвета для оценки WCAG */
+function hexLuminance(hex) {
+  if (!hex || typeof hex !== 'string') return 0.5;
+  const clean = hex.replace('#', '').trim();
+  if (clean.length !== 6 && clean.length !== 3) return 0.5;
+  const r = parseInt(clean.length === 3 ? clean[0] + clean[0] : clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.length === 3 ? clean[1] + clean[1] : clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.length === 3 ? clean[2] + clean[2] : clean.slice(4, 6), 16) / 255;
+  const srgb = [r, g, b].map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
+}
+
+function contrastRatio(hex1, hex2) {
+  const l1 = hexLuminance(hex1);
+  const l2 = hexLuminance(hex2);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+/** Проверяет поддержку кириллицы для семейства шрифтов */
+const KNOWN_CYRILLIC_FONTS = new Set([
+  'inter', 'roboto', 'open sans', 'montserrat', 'pt serif', 'pt sans',
+  'lora', 'merriweather', 'playfair display', 'rubik', 'fira sans',
+  'ibm plex sans', 'ibm plex serif', 'jetbrains mono', 'fira code',
+  'source sans pro', 'oswald', 'raleway', 'noto sans', 'noto serif',
+  'manrope', 'golos text', 'onest', 'unbounded', 'geologica'
+]);
+
+function supportsCyrillic(fontName) {
+  if (!fontName) return false;
+  return KNOWN_CYRILLIC_FONTS.has(fontName.toLowerCase().trim());
+}
+
 function searchCatalog(dataDir, filename, query, limit = 3) {
   const filePath = path.join(dataDir, filename);
   if (!fs.existsSync(filePath)) {
@@ -148,8 +183,24 @@ function searchCatalog(dataDir, filename, query, limit = 3) {
   const rows = parseCSV(fs.readFileSync(filePath, 'utf-8'));
   const tokens = query.toLowerCase().split(/\s+/).filter(token => token.length > 2);
 
+  let usedStyles = new Set();
+  if (filename === 'styles.csv') {
+    const usedPath = path.resolve(process.cwd(), 'used-styles.json');
+    if (fs.existsSync(usedPath)) {
+      try {
+        const list = JSON.parse(fs.readFileSync(usedPath, 'utf-8'));
+        if (Array.isArray(list)) usedStyles = new Set(list.map(s => String(s).toLowerCase().trim()));
+      } catch (_) {}
+    }
+  }
+
   const scored = rows
-    .map(row => ({ row, score: scoreRow(Object.values(row).join(' ').toLowerCase(), tokens) }))
+    .map(row => {
+      let score = scoreRow(Object.values(row).join(' ').toLowerCase(), tokens);
+      const name = (row['Style Category'] || row['Style ID'] || '').toLowerCase().trim();
+      if (usedStyles.has(name)) score = Math.max(1, score - 15);
+      return { row, score };
+    })
     .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score);
 
@@ -257,10 +308,25 @@ if (wantTokens) {
     ".btn:active { transform: scale(0.97); transition: transform .15s, opacity .15s; }",
     ':focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }'
   ].join('\n');
+
+  const bg = color['Background'] || '#ffffff';
+  const fg = color['Foreground'] || '#000000';
+  const ratio = contrastRatio(bg, fg);
+  const wcagStatus = ratio >= 4.5 ? '✅ WCAG AA соблюден' : '⚠️ WCAG AA нарушен (контраст < 4.5:1)';
   console.log('🎨 ТОКЕНЫ ДИЗАЙН-СИСТЕМЫ (вставьте в design-tokens.css или <style>):\n');
   console.log('```css');
   console.log(css);
+  console.log('');
+  console.log('/* Резервный fallback для браузеров без поддержки OKLCH */');
+  console.log('@supports not (color: oklch(0 0 0)) {');
+  console.log('  :root {');
+  console.log(`    --color-primary: ${color['Primary'] || '#2563eb'}; /* sRGB/HEX fallback */`);
+  console.log(`    --color-background: ${color['Background'] || '#ffffff'};`);
+  console.log(`    --color-foreground: ${color['Foreground'] || '#0f172a'};`);
+  console.log('  }');
+  console.log('}');
   console.log('```');
+  console.log(`\n📊 Экспертиза контраста текста: ${ratio.toFixed(2)}:1 (${wcagStatus})`);
   if (typoRow) {
     console.log(`\nПара шрифтов: ${typoRow['Heading Font'] || typoRow['Primary Font'] || '—'} + ${typoRow['Body Font'] || typoRow['Secondary Font'] || '—'}`);
   } else {
@@ -270,15 +336,26 @@ if (wantTokens) {
 }
 
 if (isDesignSystem) {
-  console.log(`🎨 1. РЕКОМЕНДУЕМЫЙ СТИЛЬ ИНТЕРФЕЙСА:`);
-  const styles = searchCatalog(DATA_DIR, 'styles.csv', query, 1);
+  console.log(`🎨 1. КАНДИДАТЫ ДИЗАЙН-АРХЕТИПА (3 направления: Безопасный / Смелый / Неожиданный):`);
+  const styles = searchCatalog(DATA_DIR, 'styles.csv', query, 5);
   if (styles.length > 0) {
-    const style = styles[0];
-    console.log(`   • Стиль: ${style['Style Category'] || style['Style ID']}`);
-    console.log(`   • Черты: ${style['Keywords']}`);
-    console.log(`   • Анимации: ${style['Effects & Animation']}`);
-    console.log(`   • Идеально для: ${style['Best For']}`);
-    console.log(`   • Не использовать для: ${style['Do Not Use For']}`);
+    const safe = styles[0];
+    const bold = styles.find(s => /editorial|brutalis|bold|high-contrast|dark/i.test(s['Keywords'] || '')) || styles[1] || safe;
+    const wildcard = styles.find(s => s !== safe && s !== bold) || styles[2] || styles[0];
+
+    console.log(`   🛡️ [1. Безопасный / Проверенный]: ${safe['Style Category'] || safe['Style ID']}`);
+    console.log(`      Черты: ${safe['Keywords']} | Анимации: ${safe['Effects & Animation']}`);
+
+    if (bold !== safe) {
+      console.log(`   ⚡ [2. Смелый / Выразительный]: ${bold['Style Category'] || bold['Style ID']}`);
+      console.log(`      Черты: ${bold['Keywords']} | Идеально: ${bold['Best For']}`);
+    }
+
+    if (wildcard && wildcard !== safe && wildcard !== bold) {
+      console.log(`   🎲 [3. Неожиданный / Характерный]: ${wildcard['Style Category'] || wildcard['Style ID']}`);
+      console.log(`      Черты: ${wildcard['Keywords']}`);
+    }
+    console.log(`   💡 Зафиксируйте выбор в used-styles.json для предотвращения повторов в будущих проектах.`);
   } else {
     console.log(`   Ничего не найдено в styles.csv.`);
   }
@@ -301,8 +378,12 @@ if (isDesignSystem) {
   console.log(`\n🔤 3. ТИПОГРАФИЧЕСКАЯ СИСТЕМА:`);
   const typo = searchCatalog(DATA_DIR, 'typography.csv', query, 1);
   if (typo.length > 0) {
-    console.log(`   • Заголовок (Display): ${typo[0]['Heading Font'] || typo[0]['Primary Font'] || Object.values(typo[0])[1]}`);
-    console.log(`   • Текст (Body): ${typo[0]['Body Font'] || typo[0]['Secondary Font'] || Object.values(typo[0])[2]}`);
+    const headFont = typo[0]['Heading Font'] || typo[0]['Primary Font'] || Object.values(typo[0])[1];
+    const bodyFont = typo[0]['Body Font'] || typo[0]['Secondary Font'] || Object.values(typo[0])[2];
+    const cyrHead = supportsCyrillic(headFont) ? '✅ Кириллица есть' : '⚠️ Только латиница';
+    const cyrBody = supportsCyrillic(bodyFont) ? '✅ Кириллица есть' : '⚠️ Только латиница';
+    console.log(`   • Заголовок (Display): ${headFont} [${cyrHead}]`);
+    console.log(`   • Текст (Body): ${bodyFont} [${cyrBody}]`);
     console.log(`   • Назначение: ${typo[0]['Best For'] || typo[0]['Use Case'] || ''}`);
   } else {
     console.log(`   Ничего не найдено в typography.csv.`);

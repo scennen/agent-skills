@@ -23,6 +23,7 @@
     { "group": "Модули базы знаний (references/)", "path": "references/16-browser-qa.md", "minSize": 1000 },
     { "group": "Модули базы знаний (references/)", "path": "references/17-measurement.md", "minSize": 1000 },
     { "group": "Модули базы знаний (references/)", "path": "references/18-pricing-tables.md", "minSize": 1000 },
+    { "group": "Модули базы знаний (references/)", "path": "references/19-assets-guide.md", "minSize": 1000 },
 
     { "group": "Каталоги данных и скрипты", "path": "scripts/search.mjs", "minSize": 1000 },
     { "group": "Каталоги данных и скрипты", "path": "scripts/budget-check.mjs", "minSize": 1000 },

@@ -102,7 +102,14 @@ function cssDeclarations(css) {
   return result;
 }
 
-const COMPOSITABLE = new Set(['transform', 'opacity', 'none']);
+const COMPOSITABLE = new Set([
+  'transform', 'opacity', 'none',
+  'color', 'background-color', 'background', 'border-color',
+  'outline-color', 'box-shadow', 'fill', 'stroke'
+]);
+const LAYOUT_PROPERTIES = new Set([
+  'width', 'height', 'top', 'right', 'bottom', 'left', 'margin', 'padding', 'flex-basis'
+]);
 const NON_PROPERTY = /(^\d*\.?\d+m?s$)|^(ease|linear|steps|cubic-bezier|initial|inherit|revert|unset|none)/i;
 /** Достает из значения transition список именно свойств, а не длительностей и easing-функций. */
 function transitionProps(value) {
@@ -139,12 +146,17 @@ function checkTransitions(file, chunk) {
     const absLine = lineAt(src, chunk.start + d.index);
     const props = transitionProps(d.value);
     if (props.includes('all')) {
-      fail(file, absLine, 'transition: all — анимируйте только transform и opacity.');
+      fail(file, absLine, 'transition: all — перечисляйте свойства явно. Layout-свойства не анимируются.');
       continue;
     }
-    const meaningful = props.filter(p => !COMPOSITABLE.has(p) && !p.startsWith('var('));
-    if (meaningful.length > 0 && STRICT) {
-      warn(file, absLine, `transition без композитинга: ${meaningful.join(', ')}.`);
+    const layout = props.filter(p => LAYOUT_PROPERTIES.has(p));
+    if (layout.length > 0) {
+      fail(file, absLine, `Анимация layout-свойств (${layout.join(', ')}) вызывает reflow. Анимируйте transform/opacity или свойства цвета.`);
+      continue;
+    }
+    const uncomposited = props.filter(p => !COMPOSITABLE.has(p) && !p.startsWith('var('));
+    if (uncomposited.length > 0 && STRICT) {
+      warn(file, absLine, `transition некомпозитных свойств: ${uncomposited.join(', ')}.`);
     }
   }
 }
@@ -230,6 +242,20 @@ function checkFile(file) {
   const hasActive = /:active[\s{,.[]|active:scale|active:opacity|:active\s*\{/i.test(source);
   if (hasButtons && !hasActive) {
     warn(file, 1, 'Кнопки без :active отклика — добавьте active:scale-[0.97].');
+  }
+
+  // ---Кастомный цвет ссылок: запрет дефолтного синего #0000ee (модуль 01) ---
+  const defaultBlueRe = /color\s*:\s*(#0000ee|#00f\b|blue\b)/gi;
+  let blueMatch;
+  while ((blueMatch = defaultBlueRe.exec(source)) !== null) {
+    fail(file, lineAt(source, blueMatch.index), 'Запрещен дефолтный синий цвет ссылок (#0000ee / blue). Используйте цветовую палитру проекта.');
+  }
+
+  // ---Балансировка заголовков: text-wrap: balance (модуль 01) ---
+  const hasHeadings = /<h[1-4]\b/i.test(source);
+  const hasBalance = /text-wrap\s*:\s*balance|text-balance/i.test(source);
+  if (hasHeadings && !hasBalance && STRICT) {
+    warn(file, 1, 'Заголовкам H1-H4 рекомендуется задать text-wrap: balance для устранения висячих слов.');
   }
 
   // ---Пустые якоря href="#" (модуль 06: семантика) ---

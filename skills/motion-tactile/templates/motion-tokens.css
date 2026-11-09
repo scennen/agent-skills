@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Motion Tactile: токены движения (v1.0)
+   Motion Tactile: токены движения (v1.1)
    Готовые CSS-переменные кинематики: длительности, кривые, тактильный отклик.
    Правила: анимируются только transform и opacity; выход быстрее входа (~0.8х).
    ========================================================================== */
@@ -36,6 +36,41 @@
   /* Появление — закон №10: не из нуля */
   --enter-scale-from: 0.95;
   --enter-offset-from: 8px;
+
+  /* Пружинящая кривая линейного сглаживания CSS linear() */
+  --ease-spring-button: linear(
+    0,
+    0.55 10%,
+    1.12 30%,
+    0.98 55%,
+    1.01 75%,
+    1
+  );
+}
+
+/* Плавный скролл с защитой доступности */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Кастомный скроллбар 16px */
+::-webkit-scrollbar {
+  width: 16px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-width: 2px;
 }
 
 /* Тактильный отклик на всех кнопках — закон №4 */

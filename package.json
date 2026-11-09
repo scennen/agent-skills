@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "1.3.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "description": "Коллекция модульных скиллов (навыков) для AI-кодинг-агентов: дизайн, код, движение, лендинги, аудит и мета-инструменты.",
@@ -12,8 +12,13 @@
     "test": "node skills/web-ultimate-builder/scripts/test-skill.mjs",
     "validate": "node skills/skill-forge/scripts/validate.mjs",
     "budget": "node skills/web-ultimate-builder/scripts/budget-check.mjs skills/web-ultimate-builder/examples",
-    "ci": "npm run test && npm run validate && npm run budget",
+    "security": "node skills/security-audit/scripts/check.mjs",
+    "gate": "node skills/intent-pipeline/scripts/gate.mjs",
+    "verify": "node skills/skill-forge/scripts/verify.mjs",
+    "eval": "node skills/skill-forge/scripts/eval-skill.mjs",
+    "ci": "node skills/skill-forge/scripts/verify.mjs",
     "search": "node skills/design-intelligence/scripts/search.mjs",
-    "new-skill": "node skills/skill-forge/scripts/new-skill.mjs"
+    "new-skill": "node skills/skill-forge/scripts/new-skill.mjs",
+    "sync-data": "node skills/skill-forge/scripts/sync-data.mjs"
   }
 }

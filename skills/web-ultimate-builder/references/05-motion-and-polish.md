@@ -147,3 +147,89 @@ const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.6, 1, 1, 0.4]
 }
 ```
 В Tailwind CSS всегда используйте модификатор: `motion-safe:transition-transform motion-reduce:transition-none`.
+
+---
+
+## 🚀 9. Анимации попапов и тостов через `@starting-style`
+
+Современный CSS позволяет анимировать появление элементов из `display: none` без JavaScript:
+
+```css
+.popup-dialog, .toast-notification, .context-menu {
+  transition: opacity 0.3s ease-out, scale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  scale: 1;
+}
+
+@starting-style {
+  .popup-dialog, .toast-notification, .context-menu {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+```
+
+---
+
+## 🧲 10. Пружинящая кинематика кнопок через `linear(...)`
+
+Для создания физического пружинящего отклика без внешних библиотек используйте генератор пружины CSS `linear()`:
+
+```css
+.btn-spring-feedback {
+  transition: scale 0.6s linear(
+    0,
+    0.55 10%,
+    1.12 30%,
+    0.98 55%,
+    1.01 75%,
+    1
+  );
+}
+```
+
+---
+
+## 📜 11. Плавная навигация (Smooth Scroll)
+
+Включайте плавный скролл строго с учетом настроек доступности пользователя:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+```
+
+---
+
+## 🖱️ 12. Кастомный курсор и скроллбар
+
+1. **Кастомный курсор:**
+   * Включайте кастомный курсор только на устройствах с точной мышью (`@media (pointer: fine)`).
+   * Если пользователь заходит с сенсорного экрана (`@media (pointer: coarse)`), полностью отключайте курсор.
+   * Предусматривайте визуальное изменение курсора при наведении на интерактивные элементы.
+2. **Кастомный скроллбар:**
+   * Задавайте ширину полосы прокрутки около 16px.
+   * Увеличивайте интерактивную область ползунка при наведении курсора:
+
+```css
+::-webkit-scrollbar {
+  width: 16px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-width: 2px;
+}
+```
+

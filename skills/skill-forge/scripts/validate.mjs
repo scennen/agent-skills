@@ -329,7 +329,7 @@ function main() {
   console.log('\n🧾 Дубликаты данных между скиллами:');
   for (const [csvName, copies] of csvCopies) {
     if (copies.length < 2) continue;
-    const variants = new Set(copies.map(entry => entry.content));
+    const variants = new Set(copies.map(entry => entry.content.replace(/\r\n/g, '\n')));
     if (variants.size > 1) {
       fail(copies.map(entry => entry.skill).join(' + '), `data/${csvName}: копии разошлись — приведите их к одной версии.`);
     } else {
