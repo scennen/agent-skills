@@ -47,6 +47,12 @@ export const GOLDEN_CASES = [
     expectStdout: ['Ворота пройдены']
   },
   {
+    name: 'test-craft: load-check --selftest проходит смоук',
+    args: ['skills/test-craft/scripts/load-check.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['SELFTEST ok']
+  },
+  {
     name: 'dep-hygiene: нулевая по зависимостям коллекция — без замечаний',
     args: ['skills/dep-hygiene/scripts/dep-audit.mjs', '.'],
     expectExit: 0,
