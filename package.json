@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "private": true,
   "type": "module",
   "description": "Коллекция модульных скиллов (навыков) для AI-кодинг-агентов: дизайн, код, движение, лендинги, бэкенд, аудит и мета-инструменты.",
@@ -14,7 +14,7 @@
     "verify:browser": "node skills/web-ultimate-builder/scripts/verify-browser/verify-browser.mjs",
     "verify": "node skills/skill-forge/scripts/verify.mjs",
     "test:scripts": "node scripts/test-fixtures.mjs",
-    "ci": "npm run validate && npm run test:scripts",
+    "ci": "npm run validate && npm run test:scripts && npm run test:golden",
     "release": "node skills/web-ultimate-builder/scripts/budget-check.mjs starters/static-starter --release --strict && npm run verify",
     "test": "node skills/web-ultimate-builder/scripts/test-skill.mjs",
     "budget": "node skills/web-ultimate-builder/scripts/budget-check.mjs skills/web-ultimate-builder/examples",
@@ -30,6 +30,11 @@
     "new-skill": "node skills/skill-forge/scripts/new-skill.mjs",
     "sync-data": "node skills/skill-forge/scripts/sync-data.mjs",
     "passport": "node skills/intent-pipeline/scripts/passport.mjs .",
+    "test:scan": "node skills/test-craft/scripts/test-scan.mjs .",
+    "test:golden": "node evals/golden.mjs",
+    "drift": "node skills/doc-sync/scripts/doc-drift.mjs .",
+    "release:check": "node skills/release-conductor/scripts/release-check.mjs .",
+    "dep:audit": "node skills/dep-hygiene/scripts/dep-audit.mjs .",
     "janitor": "node skills/code-janitor/scripts/dead-scan.mjs",
     "lint-prompt": "node skills/prompt-compiler/scripts/lint-prompt.mjs"
   }

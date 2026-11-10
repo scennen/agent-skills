@@ -1,0 +1,55 @@
+/**
+ * Behavioral golden-кейсы коллекции agent-skills.
+ * Каждый кейс: имя, команда (node ...), ожидаемый exit-код, подстроки в stdout.
+ * Порог не смягчаем и фикстуры чужих скиллов не правим.
+ */
+export const GOLDEN_CASES = [
+  {
+    name: 'test-craft: скан ловит тесты без ассертов и .only',
+    args: ['skills/test-craft/scripts/test-scan.mjs', 'evals/golden/fixtures/bad-tests', '--strict'],
+    expectExit: 1,
+    expectStdout: ['нет ассертов', '.skip / .only / .todo']
+  },
+  {
+    name: 'test-craft: чистый тест-файл проходит',
+    args: ['skills/test-craft/scripts/test-scan.mjs', 'evals/golden/fixtures/good-tests', '--strict'],
+    expectExit: 0,
+    expectStdout: ['Явных признаков']
+  },
+  {
+    name: 'prompt-compiler: пример coffee-landing проходит линтер',
+    args: ['skills/prompt-compiler/scripts/lint-prompt.mjs', 'skills/prompt-compiler/examples/coffee-landing.md'],
+    expectExit: 0,
+    expectStdout: []
+  },
+  {
+    name: 'prompt-compiler: промпт без секций и с плейсхолдером отклонён',
+    args: ['skills/prompt-compiler/scripts/lint-prompt.mjs', 'evals/golden/fixtures/bad-prompt.md'],
+    expectExit: 1,
+    expectStdout: []
+  },
+  {
+    name: 'code-janitor: мёртвый файл orphan.mjs найден как сирота',
+    args: ['skills/code-janitor/scripts/dead-scan.mjs', 'evals/golden/fixtures/orphan-project', '--json'],
+    expectExit: 0,
+    expectStdout: ['orphan.mjs']
+  },
+  {
+    name: 'doc-sync: репозиторий коллекции не в дрейфе',
+    args: ['skills/doc-sync/scripts/doc-drift.mjs', '.'],
+    expectExit: 0,
+    expectStdout: ['Дрейфа не найдено']
+  },
+  {
+    name: 'release-conductor: ворота релиза коллекции проходят',
+    args: ['skills/release-conductor/scripts/release-check.mjs', '.'],
+    expectExit: 0,
+    expectStdout: ['Ворота пройдены']
+  },
+  {
+    name: 'dep-hygiene: нулевая по зависимостям коллекция — без замечаний',
+    args: ['skills/dep-hygiene/scripts/dep-audit.mjs', '.'],
+    expectExit: 0,
+    expectStdout: ['Замечаний нет']
+  }
+];
