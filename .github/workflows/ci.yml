@@ -23,3 +23,9 @@ jobs:
 
       - name: Валидация всей коллекции
         run: npm run validate
+
+      - name: Behavioral golden-evals
+        run: npm run test:golden
+
+      - name: Дрейф документации
+        run: npm run drift

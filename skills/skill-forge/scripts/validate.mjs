@@ -238,6 +238,47 @@ function main() {
       else ok(skill, 'README.md присутствует и развернут.');
     }
 
+    // --- 2.5 Скрипты: без жёстких внешних зависимостей (zero-install) ---
+    // Статические import/export-from на пакет вне node: и относительных путей — ошибка.
+    // Динамический import() с graceful fallback (sharp, playwright) — допустим: инструмент опционален по требованию.
+    // require() — предупреждение (в ESM-коллекции почти не используется).
+    const scriptsDir = path.join(dir, 'scripts');
+    if (fs.existsSync(scriptsDir)) {
+      let scriptFiles = 0;
+      const collectScripts = (d) => {
+        for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+          const full = path.join(d, entry.name);
+          if (entry.isDirectory()) {
+            // Подкаталог с собственным package.json — изолированный пакет (напр. verify-browser), вне правила
+            if (fs.existsSync(path.join(full, 'package.json'))) return;
+            collectScripts(full);
+            continue;
+          }
+          if (!/\.(mjs|cjs|js)$/.test(entry.name)) continue;
+          scriptFiles++;
+          const src = fs.readFileSync(full, 'utf8');
+          const rel2 = path.relative(dir, full);
+          const staticSpecs = [
+            ...src.matchAll(/(?:^|\n)\s*import(?:[\s\S]*?from)?\s*['"]([^'"]+)['"]/g),
+            ...src.matchAll(/(?:^|\n)\s*export[\s\S]*?from\s*['"]([^'"]+)['"]/g)
+          ];
+          const requireSpecs = [...src.matchAll(new RegExp('req' + 'uire' + '\\s*\\(\\s*[\'"]([^\'"]+)[\'"]\\s*\\)', 'g'))];
+          for (const m of staticSpecs) {
+            const spec = m[1];
+            const okSpec = spec.startsWith('node:') || spec.startsWith('.') || spec.startsWith('/') || spec.startsWith('data:');
+            if (!okSpec) fail(skill, `${rel2}: статический внешний импорт "${spec}" — сделайте инструмент zero-install (optional dynamic import)`);
+          }
+          for (const m of requireSpecs) {
+            const spec = m[1];
+            const okSpec = spec.startsWith('node:') || spec.startsWith('.') || spec.startsWith('/');
+            if (!okSpec) warn(skill, `${rel2}: вызов require с "${spec}" — коллекция ESM и zero-install`);
+          }
+        }
+      };
+      try { collectScripts(scriptsDir); } catch (error) { warn(skill, `Скрипты не просканированы: ${error.message}`); }
+      if (scriptFiles > 0) ok(skill, `Скрипты (zero-install) проверены: ${scriptFiles} файл(ов)`);
+    }
+
     // --- 3. CSV-каталоги ---
     const dataDir = path.join(dir, 'data');
     if (fs.existsSync(dataDir)) {
