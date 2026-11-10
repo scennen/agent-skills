@@ -65,6 +65,7 @@ const gates = {
     const t = read('SPEC.md');
     need(t, 'нет SPEC.md');
     if (!t) return;
+    if (!/^##\s*MVP/im.test(t)) console.log('⚠ SPEC.md без раздела «## MVP» — MVP-контур не зафиксирован (мягкое предупреждение, не блокирует)');
     const stories = t.split(/^###\s+(?=US-)/m).slice(1);
     need(stories.length > 0, 'нет историй (### US-1 …)');
     stories.forEach((s, i) => need(/- \[[ x]\]/.test(s), `US-${i + 1}: нет критериев приёмки (- [ ])`));

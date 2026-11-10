@@ -12,6 +12,10 @@
  *  6. Локальные ссылки из SKILL.md и README.md ведут на существующие файлы.
  *  7. Сканирование заглушек: TODO, FIXME, lorem ipsum, фейковые данные.
  *     Markdown сканируется тоже: код-блоки и цитаты регламентов вычитаются.
+ *  8. Бюджет каталога: суммарный объём description всех скиллов ≤ 15000 символов
+ *     (описания — постоянный налог контекста агента).
+ *  9. Канон AGENTS.md и копия skills/web-ultimate-builder/AGENTS.md совпадают байт-в-байт.
+ *  Опционально: поле frontmatter loadWhen — формат `stage:0..6` / `phase:<slug>` через запятую.
  */
 
 import fs from 'node:fs';
@@ -27,6 +31,8 @@ const CANONICAL_SEARCH = path.join(SKILLS_DIR, 'skill-forge/scripts/lib/search.m
 
 let errors = 0;
 let warnings = 0;
+let catalogDescTotal = 0;
+let catalogDescCount = 0;
 
 function fail(skill, message) {
   console.error(`  ❌ [${skill}] ${message}`);
@@ -207,6 +213,17 @@ function main() {
         fail(skill, 'frontmatter: описание (description) короче 40 символов.');
       } else {
         ok(skill, 'frontmatter: описание фокусное и развернутое.');
+        catalogDescTotal += fm.description.length;
+        catalogDescCount++;
+      }
+      if (fm.loadWhen) {
+        const parts = fm.loadWhen.split(',').map(s => s.trim()).filter(Boolean);
+        const bad = parts.filter(part => !/^(stage:[0-6]|phase:[a-z0-9][a-z0-9-]*)$/.test(part));
+        if (parts.length === 0 || bad.length > 0) {
+          fail(skill, `loadWhen: неверные условия «${bad.join('», «')}» — формат: loadWhen: stage:5, phase:build (stage:0..6, phase:<slug>)`);
+        } else {
+          ok(skill, `loadWhen: ${parts.length} условие(й) проверены.`);
+        }
       }
       if (fm.name && fm.name.length > 64) {
         fail(skill, 'frontmatter: name длиннее 64 символов.');
@@ -416,6 +433,29 @@ function main() {
 
   // --- 7. Сверка одноименных CSV между скиллами ---
   
+  // --- 8. Бюджет каталога descriptions (постоянная цена контекста) ---
+  const CATALOG_BUDGET = 15000;
+  console.log('\n📚 Бюджет каталога descriptions:');
+  if (catalogDescTotal > CATALOG_BUDGET) {
+    fail('коллекция', `Суммарный объём описаний ${catalogDescCount} скиллов: ${catalogDescTotal} символов > бюджета ${CATALOG_BUDGET} — ужмите descriptions, не расширяйте каталог молча.`);
+  } else {
+    ok('коллекция', `Описания ${catalogDescCount} скиллов: ${catalogDescTotal} / ${CATALOG_BUDGET} символов.`);
+  }
+
+  // --- 9. AGENTS.md: канон и копия байт-в-байт ---
+  const rootAgentsPath = path.join(ROOT_DIR, 'AGENTS.md');
+  const builderAgentsPath = path.join(SKILLS_DIR, 'web-ultimate-builder', 'AGENTS.md');
+  if (fs.existsSync(rootAgentsPath) && fs.existsSync(builderAgentsPath)) {
+    const sameAgents = fs.readFileSync(rootAgentsPath).equals(fs.readFileSync(builderAgentsPath));
+    if (sameAgents) {
+      ok('коллекция', 'AGENTS.md: копия в web-ultimate-builder совпадает с каноном байт-в-байт.');
+    } else {
+      fail('коллекция', 'skills/web-ultimate-builder/AGENTS.md разошлась с ./AGENTS.md — приведите к одной версии (канон: ./AGENTS.md).');
+    }
+  } else {
+    warn('коллекция', 'AGENTS.md: канон ./AGENTS.md или копия в web-ultimate-builder не найдены.');
+  }
+
   console.log('\n🔍 Анализ пересечения триггеров скиллов (Jaccard similarity):');
   const skillList = [...skillDescriptions.keys()];
   for (let i = 0; i < skillList.length; i++) {

@@ -1,6 +1,6 @@
 ---
 name: web-ultimate-builder
-version: 2.2.1
+version: 2.3.0
 description: >-
   Ультимативный скилл для осознанного создания премиальных лендингов, веб-сервисов,
   SaaS-интерфейсов и интерактивных веб-приложений. Синтезирует лучшие мировые практики
@@ -15,6 +15,23 @@ description: >-
 * **Производительность и верстка:** CLS = 0 (фиксированные aspect-ratio у всех медиа), LCP < 2.5s, семантический HTML5.
 * **Доступность WCAG AA:** контраст текста от 4.5:1, доступные подписи у всех иконок, поддержка клавиатуры за 0ms.
 * **Завершенность кода:** 0 заглушек `// TODO`, 0 фейковых чисел, все 4 состояния компонентов (Loading, Empty, Error, Success).
+
+---
+
+## ⏱️ Что грузить на фазе
+
+SKILL.md держит сводку и анти-манифест; модули подгружаются по требованию, а не все разом (~4 тыс. токенов за фазу вместо 26).
+
+| Фаза (5-Phase Pipeline) | Грузим дополнительно к этому файлу |
+| :--- | :--- |
+| 0 Бриф и решения | этот файл: Анти-Манифест, 5-Phase Pipeline |
+| 1 Стиль и данные | [01-archetypes-and-style.md](references/01-archetypes-and-style.md) · [10-searchable-design-intelligence.md](references/10-searchable-design-intelligence.md) |
+| 2 Каркас | [02-landing-pages.md](references/02-landing-pages.md) (лендинг) · [03-web-services-ux.md](references/03-web-services-ux.md) (сервис) · [06-code-quality-and-stack.md](references/06-code-quality-and-stack.md) · [12-forms-and-input.md](references/12-forms-and-input.md) · [18-pricing-tables.md](references/18-pricing-tables.md) |
+| 3 Сборка | [04-copywriting-engine.md](references/04-copywriting-engine.md) · [05-motion-and-polish.md](references/05-motion-and-polish.md) · [13-performance-budget.md](references/13-performance-budget.md) · [11-seo-and-meta.md](references/11-seo-and-meta.md) · [15-i18n-and-rtl.md](references/15-i18n-and-rtl.md) · [19-assets-guide.md](references/19-assets-guide.md) |
+| 4 Полировка и запуск | [07-audit-checklist.md](references/07-audit-checklist.md) · [08-refine-playbooks.md](references/08-refine-playbooks.md) · [09-security-and-prelaunch.md](references/09-security-and-prelaunch.md) · [16-browser-qa.md](references/16-browser-qa.md) (или скилл `verify-browser`) · [14-self-verification-loop.md](references/14-self-verification-loop.md) |
+| 5 Измерение | [17-measurement.md](references/17-measurement.md) (канонический словарь `object_action`) |
+
+Полный каталог — ниже («Каталог справочников скилла»). Модуль подключается, когда задача упирается в его зону; чтение всех 19 на старте — ошибка маршрутизации.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: test-craft
-version: 1.0.0
+version: 1.1.0
 description: >-
   Скилл тестирования сервисов, кода и дизайна. От инвентаря тестов к зелёной
   CI: матрица рисков (деньги, авторизация, данные — первыми), пирамида по типу
@@ -10,8 +10,12 @@ description: >-
   (тесты без ассертов, .skip и .only, sleep-ожидания, snapshot-абьюз, пустые
   catch), ворота перед мержем (CI зелёный, покрытие не падает на изменённых
   файлах). Читает PASSPORT.md из intent-pipeline: R2-зоны под тесты первыми.
-  Активируется при задачах: «протестируй сервис», «покрыть тестами», «почему
-  тесты не ловят баги», «проверь качество тестов», «test strategy».
+  Плюс регрессионное (regression pack), нагрузочное
+  (смоук через scripts/load-check.mjs и профили нагрузки) и протокол баг-фикса
+  (repro → fix → регрессионный тест → verify). Активируется при задачах:
+  «протестируй сервис», «покрыть тестами», «почему тесты не ловят баги»,
+  «проверь качество тестов», «test strategy», «регрессия», «нагрузочный тест»,
+  «исправить баг».
 ---
 
 # Test Craft: можно ли доверять тому, что проект работает?
@@ -58,6 +62,17 @@ description: >-
 | 7 | **Отчёт:** `TEST-REPORT.md` — что покрыто, что карантинено, что остаётся риском | [templates/test-report.md](templates/test-report.md) |
 
 ---
+
+## 🧭 Виды тестирования (навигатор)
+
+| Вид | Где и как |
+| :--- | :--- |
+| Функциональное | Юнит/компонентные/интеграция/e2e — этот скилл, модули 01–04 |
+| Регрессионное | Regression pack + ratchet покрытия — [references/05-regression-testing.md](references/05-regression-testing.md) |
+| Нагрузочное | Профили load/stress/spike/soak; смоук zero-dep `scripts/load-check.mjs` — [references/06-load-and-performance.md](references/06-load-and-performance.md) |
+| UI-тестирование | Браузер/a11y/CLS/LCP — `web-ultimate-builder` (`verify-browser`), не дублируем |
+| Проверка безопасности | `security-audit` (34 правила) — до релиза |
+| Исправление багов | repro → fix → регрессионный тест → verify — [references/07-bug-fixing.md](references/07-bug-fixing.md), [templates/bug-report.md](templates/bug-report.md) |
 
 ## 🔺 Пирамида по типу продукта (кратко)
 

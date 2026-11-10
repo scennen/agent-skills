@@ -20,7 +20,11 @@
 * `references/02-test-quality.md` — антипаттерны тестов и что именно детектит сканер.
 * `references/03-risk-matrix.md` — порядок: деньги → авторизация → данные; вероятность × ущерб.
 * `references/04-gates-and-ci.md` — ворота перед мержем и CI-контур.
-* `templates/test-plan.md`, `templates/test-report.md` — артефакты плана и отчёта.
+* `references/05-regression-testing.md` — регрессия: regression pack и ratchet покрытия.
+* `references/06-load-and-performance.md` — нагрузка: профили load/stress/spike/soak, метрики, R2-безопасность прогона.
+* `references/07-bug-fixing.md` — протокол баг-фикса: repro → fix → регрессионный тест → verify.
+* `scripts/load-check.mjs` — zero-dep нагрузочный зонд (RPS, p50/p95/p99) с отказом на чужом проде без `--allow-prod`.
+* `templates/test-plan.md`, `templates/test-report.md`, `templates/bug-report.md` — артефакты.
 * `examples/billing-saas-plan.md` — вымышленный полный план для подписочного API.
 
 ## Роль в цикле разработки
