@@ -12,6 +12,7 @@
  *  4. Состояние кода: число исходников, тестов и маркеров незавершённой работы.
  *
  * Вывод: идентичность (тип и стек), стадия (empty|idea|prototype|mvp|production|brownfield),
+ * охват (landing|application), режим исполнения (greenfield|brownfield),
  * риски (R2-зоны), рекомендуемый профиль и блокирующие условия для авто-режима.
  *
  * Использование:
@@ -143,6 +144,19 @@ const plansDir = path.join(ROOT, 'docs/plans');
 let plansCount = 0;
 if (existsSync(plansDir)) plansCount = readdirSync(plansDir, { withFileTypes: true }).filter((d) => d.isDirectory()).length;
 
+// --- Охват (масштаб) и режим работы ---
+const apiDirs = [['app/api', 'app/api'], ['pages/api', 'pages/api'], ['src/app/api', 'src/app/api'], ['src/pages/api', 'src/pages/api'], ['server', 'server']].filter(([d]) => has(d)).length;
+const ormDeps = [...deps].filter((d) => /^(prisma|drizzle-orm|sequelize|typeorm|mongoose|better-sqlite3|pg|mysql2|mongodb)$/.test(d));
+const backendSignals = [
+  hasDep('express', 'fastify', '@nestjs/core', 'koa', 'hono', '@hapi/hapi'),
+  ormDeps.length > 0,
+  migrations > 0,
+  auth.length > 0,
+  payments.length > 0,
+  apiDirs > 0
+].filter(Boolean).length;
+const scale = backendSignals > 0 ? 'application' : 'landing';
+
 // --- Идентичность проекта ---
 let identity = 'unknown';
 if (pkg && !frameworks.length && (pkg.main || pkg.module || pkg.exports) && !pkg.bin) identity = 'library';
@@ -169,6 +183,18 @@ else if (prodSignals >= 3) {
 }
 else if (gitSignals.commits < 5 && plansCount === 0) { stage = 'idea'; confidence = 'medium'; }
 else { stage = 'mvp'; confidence = 'medium'; }
+
+const mode = ['untracked', 'empty', 'idea', 'prototype'].includes(stage) ? 'greenfield' : 'brownfield';
+const modeInfo = mode === 'greenfield'
+  ? { name: 'greenfield', rule: 'с нуля: один срез = одна остановка — после каждого среза показать результат (что сделано, что проверено, что дальше) и ждать «ок»; марафон без остановок запрещён' }
+  : { name: 'brownfield', rule: 'в существующем проекте: сначала разведка (read-only), выясненные решения зафиксировать в паспорте; при непонятном — вопрос вместо догадки; код пишется в стиле существующих решений, новые зависимости и паттерны — только с явного согласия' };
+
+// Конвенции, обнаруженные в репозитории (то, чему должен следовать новый код)
+const CONVENTION_FILES = ['AGENTS.md', 'CLAUDE.md', '.editorconfig', 'eslint.config.js', 'eslint.config.mjs', '.eslintrc', '.eslintrc.json', 'biome.json', 'biome.jsonc', '.prettierrc', '.prettierrc.json', 'prettier.config.js', 'prettier.config.mjs', 'tsconfig.json', 'vitest.config.ts', 'vitest.config.js', 'jest.config.js', '.nvmrc'];
+const conventions = CONVENTION_FILES.filter(has);
+if (hasDep('tailwindcss') || has('tailwind.config.js') || has('tailwind.config.ts')) conventions.push('Tailwind CSS');
+if (hasDep('styled-components') || hasDep('@emotion/react')) conventions.push('CSS-in-JS (emotion/styled-components)');
+if (has('src/components') || has('components')) conventions.push('components/ (компонентная структура)');
 
 // --- Риски (R2-зоны) ---
 const risks = [];
@@ -205,6 +231,9 @@ const passport = {
   generated: new Date().toISOString(),
   identity: { type: identity, frameworks, hasCI, hasDocker, hasDeploy, migrations, plans: plansCount },
   stage: { name: stage, confidence, ageDays, prodSignals, commits: gitSignals.commits, contributors: gitSignals.contributors, tags: gitSignals.tags },
+  scale,
+  mode: modeInfo,
+  conventions,
   code: { sourceFiles: srcFiles.length, testFiles: testFiles.length, testRatio: Number(testRatio.toFixed(3)), unfinishedMarkers: unfinishedCount, docs: mdFiles.length },
   risks,
   recommendation: verdict,
@@ -221,6 +250,13 @@ const PASSPORT_MD = `# Паспорт проекта: ${rel(ROOT) || '.'}
 - Тип: ${identity}
 - Фреймворки: ${frameworks.join(', ') || 'не определены'}
 - CI: ${hasCI ? 'да' : 'нет'} · Docker: ${hasDocker ? 'да' : 'нет'} · Деплой-конфиг: ${hasDeploy ? 'да' : 'нет'} · Миграции: ${migrations}
+
+## Охват и режим
+
+- Охват: **${scale === 'landing' ? 'лендинг / статичный проект' : 'приложение / сервис'}**${scale === 'landing' ? ' (бэкенд, БД и платежи не обнаружены)' : ' (есть бэкенд/БД/платежи/авторизация)'}
+- Режим: **${mode}**
+- Правило работы: ${modeInfo.rule}
+${mode === 'brownfield' ? `- Существующие решения, которым обязан следовать новый код: ${conventions.join(', ') || 'явные конвенции не обнаружены — спросить у владельца до первой правки'}` : ''}
 
 ## Стадия
 
@@ -246,7 +282,7 @@ ${warnings.length ? '**Предупреждения:**\n' + warnings.map((w) => 
 ## Сырые сигналы
 
 \`\`\`json
-${JSON.stringify({ identity: passport.identity, stage: passport.stage, code: passport.code }, null, 2)}
+${JSON.stringify({ identity: passport.identity, stage: passport.stage, scale: passport.scale, mode: passport.mode.name, conventions: passport.conventions, code: passport.code }, null, 2)}
 \`\`\`
 `;
 
@@ -261,6 +297,8 @@ if (asJson) {
   console.log('🪪 Intent Pipeline: паспорт проекта\n');
   console.log(`Корень: ${ROOT}`);
   console.log(`Идентичность: ${identity}${frameworks.length ? ' (' + frameworks.join(', ') + ')' : ''}`);
+  console.log(`Охват: ${scale === 'landing' ? 'лендинг / статичный проект' : 'приложение / сервис'}`);
+  console.log(`Режим: ${mode} — ${modeInfo.rule}`);
   console.log(`Стадия: ${stage} (уверенность: ${confidence}, прод-сигналов: ${prodSignals})`);
   console.log(`Код: ${srcFiles.length} исходников, ${testFiles.length} тестов, ${unfinishedCount} маркеров незавершённой работы`);
   console.log(`Рекомендация: профиль ${verdict.profile} · автономия ${verdict.autonomy}`);

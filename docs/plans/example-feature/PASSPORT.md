@@ -11,6 +11,13 @@
 - Фреймворки: React, Next.js
 - CI: да · Docker: нет · Деплой-конфиг: да · Миграции: 3
 
+## Охват и режим
+
+- Охват: **приложение / сервис** (обнаружены миграции БД, деплой-конфиг)
+- Режим: **brownfield** (стадия mvp — проект уже существует)
+- Правило работы: сначала read-only разведка, выясненные решения зафиксировать в паспорте; при непонятном — вопрос вместо догадки; код в стиле существующих решений, новые зависимости — только с явного согласия
+- Существующие решения, которым обязан следовать новый код: AGENTS.md, Tailwind CSS, src/components/
+
 ## Стадия
 
 - Стадия: **mvp** (уверенность: medium)
@@ -36,6 +43,9 @@
 ```json
 {
   "identity": { "type": "web-app", "frameworks": ["Next.js", "React"], "hasCI": true, "hasDocker": false, "hasDeploy": true, "migrations": 3, "plans": 1 },
+  "scale": "application",
+  "mode": "brownfield",
+  "conventions": ["AGENTS.md", "Tailwind CSS", "src/components/"],
   "stage": { "name": "mvp", "confidence": "medium", "ageDays": 210, "prodSignals": 1, "commits": 184, "contributors": 3, "tags": 0 },
   "code": { "sourceFiles": 96, "testFiles": 7, "testRatio": 0.073, "unfinishedMarkers": 12, "docs": 34 }
 }
