@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "1.8.0",
+  "version": "1.12.0",
   "private": true,
   "type": "module",
   "description": "Коллекция модульных скиллов (навыков) для AI-кодинг-агентов: дизайн, код, движение, лендинги, бэкенд, аудит и мета-инструменты.",
@@ -28,6 +28,9 @@
     "contrast": "node scripts/contrast.mjs",
     "search": "node skills/design-intelligence/scripts/search.mjs",
     "new-skill": "node skills/skill-forge/scripts/new-skill.mjs",
-    "sync-data": "node skills/skill-forge/scripts/sync-data.mjs"
+    "sync-data": "node skills/skill-forge/scripts/sync-data.mjs",
+    "passport": "node skills/intent-pipeline/scripts/passport.mjs .",
+    "janitor": "node skills/code-janitor/scripts/dead-scan.mjs",
+    "lint-prompt": "node skills/prompt-compiler/scripts/lint-prompt.mjs"
   }
 }

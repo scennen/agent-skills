@@ -1,6 +1,6 @@
 ---
 name: backend-craft
-version: 1.1.0
+version: 1.2.0
 description: >-
   Скилл архитектуры бэкенда и данных веб-сервисов. Обеспечивает идемпотентность
   мутаций, курсорную пагинацию для больших таблиц, транзакционность против гонок,
@@ -69,12 +69,19 @@ description: >-
 
 ## 🧭 Навигатор по базе знаний (references/)
 
+Сжатые законы (01–06) — краткая выжимка правил. Полные модули (07–11) — тот же материал с эталонным SQL, DDL и примерами:
+
 * [01-data-model.md](references/01-data-model.md) — Моделирование данных, индексы на FK, обратимость миграций и RLS.
 * [02-transactions-races.md](references/02-transactions-races.md) — Защита баланса, `SELECT ... FOR UPDATE`, проверки `CHECK` и оптимистичные блокировки `version`.
 * [03-idempotency.md](references/03-idempotency.md) — Идемпотентность мутаций, таблица `processed_events` и безопасные вебхуки.
 * [04-authz-idor.md](references/04-authz-idor.md) — Защита от IDOR, многоарендная изоляция (Multi-tenancy) и серверные проверки прав.
 * [05-queries.md](references/05-queries.md) — Keyset курсорная пагинация, устранение N+1 и лимиты запросов.
 * [06-jobs-timeouts.md](references/06-jobs-timeouts.md) — Фоновые воркеры, `FOR UPDATE SKIP LOCKED` и Transactional Outbox.
+* [07-idempotency-and-transactions.md](references/07-idempotency-and-transactions.md) — Полный модуль: DDL `idempotency_keys`, атомарная фиксация ключа, `SELECT ... FOR UPDATE` и Outbox.
+* [08-pagination-and-n-plus-one.md](references/08-pagination-and-n-plus-one.md) — Полный модуль: эталонный SQL keyset-пагинации, кодирование курсора Base64, DataLoader.
+* [09-error-contracts-and-rfc7807.md](references/09-error-contracts-and-rfc7807.md) — Полный модуль: поля `application/problem+json`, пример ответа 422, таблица маппинга в 6 состояний UI.
+* [10-optimistic-concurrency.md](references/10-optimistic-concurrency.md) — Полный модуль: версионирование записей, `409 Conflict` и согласование с Optimistic UI.
+* [11-saas-schema-blueprints.md](references/11-saas-schema-blueprints.md) — Эталонные схемы PostgreSQL для SaaS: RBAC, биллинг и аудит, с индексами и политиками RLS.
 
 ---
 
