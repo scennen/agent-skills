@@ -14,24 +14,30 @@
 | **`design-intelligence`** | `1.0.0` | Визуальные исследования: архетипы стиля (триада Безопасный/Смелый/Неожиданный), память стилей, палитры OKLCH с расчетом контраста WCAG AA, типографика с флагом кириллицы, 1934 Google Fonts через офлайн-поисковик. | [`skills/design-intelligence/`](skills/design-intelligence/) |
 | **`frontend-craft`** | `1.0.0` | Планка качества кода: формы, состояния UI, бюджеты производительности, доступность, математическая сходимость данных, цикл самопроверки. | [`skills/frontend-craft/`](skills/frontend-craft/) |
 | **`motion-tactile`** | `1.1.0` | Физика микровзаимодействий: 20 законов движения, каталог 17 категорий анимаций, CSS-токены движения, prefers-reduced-motion и тач-зоны. | [`skills/motion-tactile/`](skills/motion-tactile/) |
-| **`persuade-landing`** | `1.1.0` | Продающие страницы: 34 паттерна структуры лендинга, 4 формулы офферов, пиксельные нормы сниппетов, мета-теги TG/VK и запрет фейковых отзывов. | [`skills/persuade-landing/`](skills/persuade-landing/) |
+| **`persuade-landing`** | `1.2.0` | Продающие страницы: 34 паттерна структуры лендинга, 4 формулы офферов, пиксельные нормы сниппетов, мета-теги TG/VK и запрет фейковых отзывов. | [`skills/persuade-landing/`](skills/persuade-landing/) |
 | **`security-audit`** | `1.2.0` | Предрелизный аудит: 34 проверяемых правила безопасности, консольный сканер с exit 1, автодетектирование стека проекта. | [`skills/security-audit/`](skills/security-audit/) |
 | **`skill-forge`** | `1.2.0` | Мета-скилл: генератор каркаса скиллов, валидатор коллекции, синхронизатор дубликатов, оценщик точности триггеров и единый верификатор. | [`skills/skill-forge/`](skills/skill-forge/) |
 | **`grill-me`** | `1.1.0` | Жесткое интервью рыхлой идеи: раунды вопросов, профиль --quick, фиксация допущений в отдельный раздел, раунд сбора доказательств. | [`skills/grill-me/`](skills/grill-me/) |
-| **`intent-pipeline`** | `1.7.0` | Сквозной оркестратор проекта: 7 стадий (0 — паспорт репозитория: идентичность, стадия, охват, режим; блокирующие ворота), профили quick/standard/full/slice, ворота gate.mjs. | [`skills/intent-pipeline/`](skills/intent-pipeline/) |
+| **`intent-pipeline`** | `1.8.0` | Сквозной оркестратор проекта: 7 стадий (0 — паспорт репозитория: идентичность, стадия, охват, режим; блокирующие ворота), профили quick/standard/full/slice, ворота gate.mjs. | [`skills/intent-pipeline/`](skills/intent-pipeline/) |
 | **`operate-app`** | `1.0.0` | SaaS и дашборды: эргономика плотных таблиц, моноширинные числа, Cmd+K, 6 состояний UI, синхронизация URL search params и хоткеи. | [`skills/operate-app/`](skills/operate-app/) |
 | **`backend-craft`** | `1.2.0` | Архитектура данных и бэкенда: идемпотентность мутаций, курсорная пагинация, RFC 7807, транзакции SELECT FOR UPDATE, каталоги схем PostgreSQL. | [`skills/backend-craft/`](skills/backend-craft/) |
 | **`asset-pipeline`** | `1.0.0` | Подготовка медиа-ресурсов: адаптивные варианты AVIF и WebP (480/960/1600px) через sharp, манифест лицензий и атрибуции `assets/manifest.json`, контроль веса под бюджеты LCP. | [`skills/asset-pipeline/`](skills/asset-pipeline/) |
-| **`code-janitor`** | `1.0.1` | Периодическая уборка кодовой базы: мёртвый код, дублирование, избыточная сложность. Автоскан `dead-scan.mjs`, протокол безопасного удаления R0/R1/R2, 12 приёмов упрощения, отчёт до/после. | [`skills/code-janitor/`](skills/code-janitor/) |
+| **`code-janitor`** | `1.1.0` | Периодическая уборка кодовой базы: мёртвый код, дублирование, избыточная сложность. Автоскан `dead-scan.mjs`, протокол безопасного удаления R0/R1/R2, 12 приёмов упрощения, отчёт до/после. | [`skills/code-janitor/`](skills/code-janitor/) |
 | **`prompt-compiler`** | `1.0.0` | Из сырого запроса в боевой промпт: разбирает неоднозначность по 8 классам, задаёт до 4 блокирующих вопросов, компилирует промпт по шаблону из 12 секций с измеримыми критериями приёмки. Линтер `lint-prompt.mjs` в комплекте. | [`skills/prompt-compiler/`](skills/prompt-compiler/) |
-| **`test-craft`** | `1.1.0` | Тесты сервисов, кода и дизайна: матрица рисков, пирамиды по типу продукта, `test-scan.mjs` (качество тестов), regression pack, нагрузочный зонд `load-check.mjs`, протокол баг-фикса (repro → fix → регрессия → verify), ворота перед мержем. | [`skills/test-craft/`](skills/test-craft/) |
-| **`release-conductor`** | `1.0.0` | Релиз и CI/CD: ворота `release-check.mjs` (semver/CHANGELOG/дерево), превью-окружения, expand-contract миграции, release notes и план отката. | [`skills/release-conductor/`](skills/release-conductor/) |
+| **`test-craft`** | `1.3.0` | Тесты сервисов, кода и дизайна: матрица рисков, пирамиды по типу продукта, `test-scan.mjs` (качество тестов), regression pack, нагрузочный зонд `load-check.mjs`, протокол баг-фикса (repro → fix → регрессия → verify), TDD-цикл (red → green → refactor), ворота перед мержем. | [`skills/test-craft/`](skills/test-craft/) |
+| **`release-conductor`** | `1.1.0` | Релиз и CI/CD: ворота `release-check.mjs` (semver/CHANGELOG/дерево), превью-окружения, expand-contract миграции, release notes и план отката. | [`skills/release-conductor/`](skills/release-conductor/) |
 | **`observe-ops`** | `1.0.0` | Эксплуатация и наблюдаемость: SLO и error budget, логи/метрики/трейсы по ролям, алерты без шума, runbook'и и postmortem без blame. | [`skills/observe-ops/`](skills/observe-ops/) |
 | **`doc-sync`** | `1.0.0` | Актуальность документации: `doc-drift.mjs` ловит дрейф (каталог ↔ frontmatter, «# N скиллов», ссылки, CHANGELOG ↔ package.json), exit 1 при дрейфе. | [`skills/doc-sync/`](skills/doc-sync/) |
 | **`dep-hygiene`** | `1.0.0` | Гигиена зависимостей: `dep-audit.mjs` (lockfile, exact-пины, расщепление workspaces), свежесть и уязвимости, лицензии, дисциплина новых зависимостей. | [`skills/dep-hygiene/`](skills/dep-hygiene/) |
 | **`discovery-scout`** | `1.0.0` | Discovery до интервью: карточка исследования (аудитория, альтернативы, ценовые ориентиры), 6 сигналов жизнеспособности, DISCOVERY.md ≤ 1 экрана. | [`skills/discovery-scout/`](skills/discovery-scout/) |
 | **`hypothesis-forge`** | `1.0.0` | Гипотезы и проверка спроса до кода: JTBD-интервью, карточка ценности, эксперименты (fake door, waitlist, concierge, smoke-лендинг), kill/pivot/continue и MVP с критериями. HYPOTHESIS.md в `docs/plans/<slug>/`. | [`skills/hypothesis-forge/`](skills/hypothesis-forge/) |
 | **`product-analyst`** | `1.0.0` | Продуктовый аналитик: функциональные и нефункциональные требования (MoSCoW, трассировка), метрики успеха (воронка, retention, CAC/LTV/NPS), ТЗ с критериями приёмки, user stories INVEST, roadmap Now/Next/Later с kill/scale. | [`skills/product-analyst/`](skills/product-analyst/) |
+| **`code-review-craft`** | `1.0.0` | Командное код-ревью как гейт перед мержем: риск-зоны первыми (схема/auth/платежи/контракты), шкала Critical/Required/Optional/Nit, вердикты approve / request changes, `diff-risk-scan.mjs`. | [`skills/code-review-craft/`](skills/code-review-craft/) |
+| **`context-craft`** | `1.0.0` | Инжиниринг контекста агентных коллекций: progressive disclosure, SKILL.md ≤ 13 КБ, бюджет каталога описаний ≤ 15000 (`budget-check.mjs`), навигатор фаз, разрезание монолитов, eval-дисциплина. | [`skills/context-craft/`](skills/context-craft/) |
+| **`git-craft`** | `1.0.0` | Git-дисциплина команды: conventional commits, короткоживущие ветки, PR-гигиена (`pr-size.mjs`), безопасный revert/reflog/bisect, хуки как ворота качества. | [`skills/git-craft/`](skills/git-craft/) |
+| **`mcp-builder`** | `1.0.0` | Создание MCP-серверов (Model Context Protocol): stdio/streamable-HTTP, tools/resources/prompts, JSON Schema контракты, безопасность, zero-dep пример сервера с --selftest. | [`skills/mcp-builder/`](skills/mcp-builder/) |
+| **`document-craft`** | `1.0.0` | Документы без внешних зависимостей: .xlsx из CSV (формулы), .docx из строк, .pptx 16:9, .pdf (Latin-1; кириллица — честное ограничение). Zero-dep генераторы с --selftest. | [`skills/document-craft/`](skills/document-craft/) |
+| **`diagram-craft`** | `1.0.0` | Диаграммы как код (Mermaid): по вопросу читателя — тип (flowchart / sequence / erDiagram / stateDiagram / gantt), ≤ 15–20 узлов, подписанные рёбра, одно направление, связка с intent-pipeline и doc-sync. | [`skills/diagram-craft/`](skills/diagram-craft/) |
 
 ---
 
@@ -51,7 +57,7 @@ agent-skills/
 ├── benchmarks/                   # maintainer-only: бенчмарки и эталонные брифы
 │   ├── golden-briefs/            # 10 эталонных задач по ключевым доменам
 │   └── measure-tokens.mjs        # Замер экономии токенов контекста LLM
-└── skills/                       # 22 скилла коллекции
+└── skills/                       # 28 скиллов коллекции
     ├── web-ultimate-builder/     # Мастер-пайплайн (модели, примеры, тест)
     ├── grill-me/                 # Интервью рыхлой идеи (первая стадия любой работы)
     ├── intent-pipeline/          # Пайплайн: паспорт → интервью → спека → срезы → сборка → измерение
@@ -63,6 +69,11 @@ agent-skills/
     ├── frontend-craft/           # Инженерная планка кода
     ├── motion-tactile/           # Движение и тактильность
     ├── persuade-landing/         # Лендинги и тексты
+    ├── code-review-craft/        # Код-ревью как гейт перед мержем
+    ├── context-craft/            # Инжиниринг контекста агентных коллекций
+    ├── git-craft/                # Git-дисциплина: коммиты, PR, откат
+    ├── mcp-builder/              # MCP-серверы: инструменты для агентов
+    ├── document-craft/           # Документы xlsx/docx/pptx/pdf без зависимостей
     ├── security-audit/           # Безопасность перед релизом
     ├── skill-forge/              # Валидатор и генератор скиллов
     ├── prompt-compiler/          # Сырой запрос → боевой промпт из 12 секций + линтер
@@ -73,6 +84,7 @@ agent-skills/
     ├── dep-hygiene/              # Зависимости: инвентарь, лицензии, обновления
     ├── discovery-scout/          # Discovery: карточка исследования до интервью
     ├── hypothesis-forge/         # Гипотезы и спрос: JTBD, эксперименты, MVP
+    ├── diagram-craft/            # Диаграммы как код (Mermaid): тип под вопрос, ≤ 20 узлов
     └── product-analyst/          # Требования, метрики, ТЗ и roadmap
 ```
 
@@ -94,6 +106,9 @@ agent-skills/
 | Дизайн и контент | `design-intelligence` · `motion-tactile` · `persuade-landing` · `operate-app` |
 | Сборка | `frontend-craft` · `backend-craft` · `web-ultimate-builder` |
 | Ревью и уборка | `code-janitor` |
+| Код-ревью перед мержем | `code-review-craft` · git-дисциплина — `git-craft` |
+| Агентная инженерия | `context-craft` · `mcp-builder` |
+| Документы для людей | `document-craft` |
 | Тесты и QA | `test-craft` (функциональные, регрессия, нагрузка, баги) · UI — `verify-browser` · безопасность — `security-audit` |
 | Безопасность | `security-audit` |
 | Релиз | `release-conductor` |

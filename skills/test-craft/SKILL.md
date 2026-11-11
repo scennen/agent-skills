@@ -1,6 +1,6 @@
 ---
 name: test-craft
-version: 1.1.0
+version: 1.3.0
 description: >-
   Скилл тестирования сервисов, кода и дизайна. От инвентаря тестов к зелёной
   CI: матрица рисков (деньги, авторизация, данные — первыми), пирамида по типу
@@ -73,6 +73,8 @@ description: >-
 | UI-тестирование | Браузер/a11y/CLS/LCP — `web-ultimate-builder` (`verify-browser`), не дублируем |
 | Проверка безопасности | `security-audit` (34 правила) — до релиза |
 | Исправление багов | repro → fix → регрессионный тест → verify — [references/07-bug-fixing.md](references/07-bug-fixing.md), [templates/bug-report.md](templates/bug-report.md) |
+| TDD-цикл | Новый код по red → green → refactor; легаси — characterization-тесты — [references/08-tdd-loop.md](references/08-tdd-loop.md), [templates/tdd-task.md](templates/tdd-task.md) |
+| Договор качества | CONSTRAINTS.md с числами + `scripts/plan-watch.mjs` ловит ослабление планки в диффе — [references/09-constraints-contract.md](references/09-constraints-contract.md), [templates/constraints.md](templates/constraints.md) |
 
 ## 🔺 Пирамида по типу продукта (кратко)
 

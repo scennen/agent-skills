@@ -1,6 +1,6 @@
 ---
 name: release-conductor
-version: 1.0.0
+version: 1.1.0
 description: >-
   Скилл релизов и CI/CD. Ведёт от «код написан» к «релиз в проде без сюрпризов»:
   ворота до публикации (semver-дисциплина, CHANGELOG против версии, чистое

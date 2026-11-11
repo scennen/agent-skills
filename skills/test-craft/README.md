@@ -23,6 +23,9 @@
 * `references/05-regression-testing.md` — регрессия: regression pack и ratchet покрытия.
 * `references/06-load-and-performance.md` — нагрузка: профили load/stress/spike/soak, метрики, R2-безопасность прогона.
 * `references/07-bug-fixing.md` — протокол баг-фикса: repro → fix → регрессионный тест → verify.
+* `references/08-tdd-loop.md` — TDD-цикл red → green → refactor; characterization-тесты для легаси.
+* `references/09-constraints-contract.md` — договор качества CONSTRAINTS.md и watcher ослабления планки (`scripts/plan-watch.mjs`).
+* `templates/tdd-task.md` — чеклист итерации RED/GREEN/REFACTOR на одну задачу.
 * `scripts/load-check.mjs` — zero-dep нагрузочный зонд (RPS, p50/p95/p99) с отказом на чужом проде без `--allow-prod`.
 * `templates/test-plan.md`, `templates/test-report.md`, `templates/bug-report.md` — артефакты.
 * `examples/billing-saas-plan.md` — вымышленный полный план для подписочного API.

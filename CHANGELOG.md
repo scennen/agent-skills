@@ -4,6 +4,38 @@
 
 ---
 
+## [1.19.0] — 2026-11-10
+
+### Добавлено
+
+* **Пять новых скиллов**
+  * `code-review-craft` 1.0.0 — командное код-ревью как гейт: зоны риска (схема/auth/платежи/контракты/конкурентность/ошибки), шкала Critical/Required/Optional/Nit, вердикты approve/request changes, замечания `file:line`. `scripts/diff-risk-scan.mjs` классифицирует дифф по зонам (`--files`, `--base`, `--json`, `--selftest`).
+  * `context-craft` 1.0.0 — инженерия контекста агентных коллекций: Progressive Disclosure, бюджет каталога описаний ≤ 15000 (`scripts/budget-check.mjs`, гейт в валидаторе), навигатор фаз, разрезание монолита (case study: intent-pipeline 31.5 → 13.2 КБ), evals/гейты коллекции.
+  * `git-craft` 1.0.0 — conventional commits, trunk-based и PR-гигиена (`scripts/pr-size.mjs`, порог ~400 строк), безопасный revert/reflog/bisect, хуки (pre-commit/commit-msg/pre-push).
+  * `mcp-builder` 1.0.0 — MCP-серверы (Model Context Protocol): stdio и streamable-HTTP, tools/resources/prompts, JSON Schema-контракты, безопасность (allowlist путей/хостов, секреты env), упаковка (`bin`, `.mcp.json`). `examples/minimal-server.mjs` — рабочий zero-dep stdio-сервер с `--selftest` (рукопожатие + tools/list + tools/call).
+  * `document-craft` 1.0.0 — документы без внешних зависимостей: `build-xlsx.mjs` (CSV → .xlsx, формулы, Unicode), `build-docx.mjs`, `build-pptx.mjs` (16:9, «Заголовок|пункты»), `build-pdf.mjs` (A4, Latin-1; кириллица честно заменяется на «?» с предупреждением). Общий `scripts/lib/zip.mjs` (deflate), selftest у каждого генератора. Формат проверен независимыми парсерами (python zipfile/ElementTree).
+* **`test-craft` (1.1.0 → 1.2.0):** `references/08-tdd-loop.md` — цикл red → green → refactor, characterization-тесты для легаси, границы применимости; `templates/tdd-task.md`.
+* **`release-conductor` (1.0.0 → 1.1.0):** `references/01-ci-cd-gates.md` дополнен проектированием контура — fail fast, кэш по lockfile, матрицы «по контракту», OIDC-секреты, branch protection, карантин флаки, эталонный скелет GitHub Actions, метрики здоровья CI.
+* **`diagram-craft` 1.0.0 — новый скилл:** диаграммы как код (Mermaid/Graphviz): выбор типа по вопросу читателя (flowchart / sequence / erDiagram / stateDiagram / gantt), ≤ 15–20 узлов, подписанные рёбра, одно направление, ≤ 2 цвета; `scripts/diagram-skeleton.mjs` — zero-dep генератор скелетов (`--type`, `--title`, `--selftest`, 5 типов). Связка с intent-pipeline (стадии 3–4), doc-sync (свежесть). `references/`: выбор типа, паттерны Mermaid, стиль и качество, типовые провалы; пример sequence + ER для вымышленного подписочного биллинга.
+* **`code-janitor` (1.0.1 → 1.1.0): волна 1 — модуль «YAGNI-гейт до кода»:** `references/05-yagni-gate.md` — лестница «нужно ли вообще → есть в проекте → закрывает зависимость/stdlib → минимальное решение»; `templates/yagni-check.md` (чеклист до кода).
+* **`intent-pipeline` (1.7.0 → 1.8.0): волна 1 — модуль «Сомнение перед решением»:** `references/04-doubt-gate.md` — fresh-context опровержение решения ДО фиксации (стадии 3 и 5): решение в одну строку → допущения → вердикты survives/wounded/dead → wounded/dead в `grill-me`; заметки в `02-stages-detail.md` на стадиях 3 и 5.
+* **`test-craft` (1.2.0 → 1.3.0): волна 1 — модуль «Договор качества»:** `templates/constraints.md` (CONSTRAINTS.md — 3–5 порогов с владельцем + правила ослабления только через PR), `references/09-constraints-contract.md`, `scripts/plan-watch.mjs` — zero-dep детектор ослабления планки в диффе: SUPPRESS (@ts-ignore/eslint-disable/nolint), TEST-WEAKEN (.only/.skip/.todo), BAR-LOWERED (падение чисел в строках порогов), TEST-DELETED, ASSERT-STRIPPED; `--selftest`, `--json`, `--staged`, `--against <rev>`.
+* **`persuade-landing` (1.1.0 → 1.2.0): волна 1 — humanizer:** `references/01-humanizer-checklist.md` — каталог частотных AI-отпечатков с заменами («является», «стоит отметить», пустые зачины, правила трёх, фальшивый параллелизм и др.) и humanizer-чеклист из 10 пунктов перед публикацией; прогон после §2 «Движок текста» до §3 (SEO).
+
+### Изменено
+
+* Корневой `README.md`: каталог +6 строк с версиями, «# 28 скиллов коллекции», покрытие цикла (Код-ревью / Агентная инженерия / Документы / Диаграммы).
+* `evals/triggers.json`: 28 скиллов / **168 тестов** (+36). `evals/golden.mjs`: **14 кейсов** (+5 selftest новых инструментов).
+* Бюджет каталога descriptions: **проверено повторно** (28 скиллов, ≤ 15000).
+* `package.json`: версия 1.18.0 → 1.19.0.
+
+### Ограничения (честно)
+
+* `document-craft`: кириллица в PDF не поддерживается (Latin-1; для русского — DOCX → LibreOffice). DOCX без таблиц/картинок; XLSX без стилей; PPTX — два textbox на слайд. Это осознанный минимум для «данных → людям», не замена редакторам.
+* `git-craft` и `mcp-builder` не исполняют команды в чужих репозиториях (pr-size только читает `git numstat`).
+
+---
+
 ## [1.18.0] — 2026-11-10
 
 ### Добавлено

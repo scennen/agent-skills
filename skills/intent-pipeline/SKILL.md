@@ -1,6 +1,6 @@
 ---
 name: intent-pipeline
-version: 1.7.0
+version: 1.8.0
 description: >-
   Пайплайн сборки «сначала вопросы, потом работа». Семь стадий (0-6):
   паспорт проекта (автоанализ репозитория: идентичность, стадия зрелости,
@@ -31,7 +31,7 @@ SKILL.md держит сводку; детали — в `references/`. Груз�
 | :--- | :--- |
 | 0 Паспорт | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 0) · [03-gates.md](references/03-gates.md) · `scripts/passport.mjs`, `scripts/gate.mjs` |
 | 1–2 Интервью и прототип | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 1–2) · скилл `grill-me` |
-| 3–4 Спека и план | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 3–4) · [01-rhythm.md](references/01-rhythm.md) (MVP-правила) |
+| 3–4 Спека и план | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 3–4) · [01-rhythm.md](references/01-rhythm.md) (MVP-правила) · [04-doubt-gate.md](references/04-doubt-gate.md) (сомнение до фиксации решений) |
 | 5 Сборка | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 5) · [01-rhythm.md](references/01-rhythm.md) («День 2», LEDGER) |
 | 6 Измерение | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 6) · [01-rhythm.md](references/01-rhythm.md) (LEDGER) · `web-ultimate-builder/references/17-measurement.md` (словарь `object_action`) |
 
@@ -136,6 +136,7 @@ SKILL.md держит сводку; детали — в `references/`. Груз�
 * [01-rhythm.md](references/01-rhythm.md) — ритм работы: режим «День 2», MVP-контур, LEDGER.md, режимы исполнения и маршрутизации.
 * [02-stages-detail.md](references/02-stages-detail.md) — полные тексты стадий 0–6 с шаблонами BRIEF/SPEC/TICKETS и правилами ворот.
 * [03-gates.md](references/03-gates.md) — исполняемые ворота: команды `passport.mjs` и `gate.mjs` для каждой стадии.
+* [04-doubt-gate.md](references/04-doubt-gate.md) — сомнение перед решением: fresh-context опровержение допущений (стадии 3 и 5).
 
 ---
 
