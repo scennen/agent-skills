@@ -1,0 +1,12 @@
+{
+  "name": "verb_noun",
+  "description": "Что делает инструмент. Когда уместен. Что НЕ делает / когда вызывать нельзя.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "param": { "type": "string", "description": "Назначение, формат, ограничения", "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+    },
+    "required": ["param"],
+    "additionalProperties": false
+  }
+}

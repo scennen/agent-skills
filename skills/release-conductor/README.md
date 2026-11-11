@@ -15,7 +15,7 @@
 ## Что внутри
 
 * `scripts/release-check.mjs` — zero-dep ворота: semver, CHANGELOG против версии, чистота дерева и дубли тегов.
-* `references/01-ci-cd-gates.md` — превью-окружения и блокирующие шаги CI.
+* `references/01-ci-cd-gates.md` — CI/CD-контур: превью-окружения, проектирование пайплайна (fail fast, кэш по lockfile, OIDC-секреты, branch protection, карантин флаки), эталонный скелет GitHub Actions.
 * `references/02-migration-safety.md` — expand-contract миграции на живой схеме.
 * `references/03-release-notes-and-rollback.md` — шаблон notes и критерии отката.
 * `templates/release-notes.md` — канонический формат заметки о релизе.

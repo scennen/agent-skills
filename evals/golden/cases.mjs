@@ -53,6 +53,36 @@ export const GOLDEN_CASES = [
     expectStdout: ['SELFTEST ok']
   },
   {
+    name: 'code-review-craft: классификатор рисков диффа проходит selftest',
+    args: ['skills/code-review-craft/scripts/diff-risk-scan.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['DIFF-RISK-SCAN selftest: ok']
+  },
+  {
+    name: 'context-craft: замер бюджета каталога проходит selftest',
+    args: ['skills/context-craft/scripts/budget-check.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['BUDGET-CHECK selftest: ok']
+  },
+  {
+    name: 'git-craft: оценка размера PR проходит selftest',
+    args: ['skills/git-craft/scripts/pr-size.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['PR-SIZE selftest: ok']
+  },
+  {
+    name: 'mcp-builder: zero-dep stdio MCP-сервер проходит рукопожатие',
+    args: ['skills/mcp-builder/examples/minimal-server.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['MCP-SELFTEST ok']
+  },
+  {
+    name: 'document-craft: генератор xlsx проходит selftest',
+    args: ['skills/document-craft/scripts/build-xlsx.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['XLSX-SELFTEST ok']
+  },
+  {
     name: 'dep-hygiene: нулевая по зависимостям коллекция — без замечаний',
     args: ['skills/dep-hygiene/scripts/dep-audit.mjs', '.'],
     expectExit: 0,

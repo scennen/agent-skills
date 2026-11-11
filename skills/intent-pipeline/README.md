@@ -29,6 +29,8 @@ docs/plans/<slug>/
 
 `references/01-rhythm.md` — ритм («День 2», MVP, LEDGER) · `references/02-stages-detail.md` — стадии 0–6 дословно · `references/03-gates.md` — команды ворот. SKILL.md держит сводку и навигатор «Что грузить на фазе».
 
+`references/04-doubt-gate.md` — «Doubt Gate»: сомнение перед фиксацией дорогого решения (спека и необратимый шаг среза).
+
 ## Стадии в одну строку
 
 1. **Паспорт и маршрут:** автоанализ репозитория (`scripts/passport.mjs`) — идентичность, стадия зрелости, R2-риски, рекомендованный профиль; ворота `gate.mjs 0`, выход — PASSPORT.md и slug.

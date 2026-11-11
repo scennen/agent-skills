@@ -56,3 +56,7 @@ node scripts/search.mjs "idea tracking execution app" --domain product
 ## Регламенты
 
 Скилл соблюдает общие правила коллекции из корня `AGENTS.md`: ASD-STE100 в текстах (активный залог, предложение до 20 слов), планка Craft Floor и закон согласованности чисел.
+
+## Что внутри
+
+* `references/01-humanizer-checklist.md` — каталог AI-отпечатков и humanizer-чеклист перед публикацией.
