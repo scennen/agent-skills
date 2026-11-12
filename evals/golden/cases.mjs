@@ -83,6 +83,24 @@ export const GOLDEN_CASES = [
     expectStdout: ['XLSX-SELFTEST ok']
   },
   {
+    name: 'agent-skills-mcp: selftest (handshake, tools, gate, resources)',
+    args: ['mcp/agent-skills-mcp/src/server.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['AGENT-SKILLS-MCP selftest: ok']
+  },
+  {
+    name: 'skills-cli: --selftest (установка test-craft в tmp и проверка)',
+    args: ['scripts/skills-cli.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['SKILLS-CLI selftest: ok']
+  },
+  {
+    name: 'copy-out: все 28 скиллов автономны (ссылки внутри папки, selftest зелёные)',
+    args: ['evals/golden/copy-out.mjs'],
+    expectExit: 0,
+    expectStdout: ['COPY-OUT selftest: ok (28 скиллов автономны)']
+  },
+  {
     name: 'dep-hygiene: нулевая по зависимостям коллекция — без замечаний',
     args: ['skills/dep-hygiene/scripts/dep-audit.mjs', '.'],
     expectExit: 0,

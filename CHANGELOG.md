@@ -4,6 +4,57 @@
 
 ---
 
+## [1.22.0] — 2026-11-12
+
+### Добавлено
+
+* **Волна 3 — `mcp/agent-skills-mcp/`: MCP-сервер коллекции (stdio, JSON-RPC 2.0, zero-dep).** Инструменты: `list_skills` (каталог JSON), `load_skill` (SKILL.md ± references inline), `run_gate` (строгий allowlist zero-dep гейтов: plan-watch, test-scan, diff-risk-scan, budget-check, dep-audit; аргументы regex-валидируются, `root` абсолютный, без shell, вывод ≤ 16 КБ). Ресурсы `skill://<name>/SKILL.md|README.md|references/<file>.md`. `--selftest` (7 проверок против живого дочернего процесса). Подключение — в `mcp/agent-skills-mcp/README.md`; установка из репозитория, публикация в npm не выполнялась (`private: true`).
+* **Волна 4 — Cloudflare Code Mode:**
+  * `mcp-builder` (1.0.0 → 1.1.0): новый модуль `references/05-code-mode.md` — Code Mode как способ дотянуться до MCP (TS-типы из inputSchema → единственный code-инструмент → V8-изоляты Workers), два варианта (client-side `@cloudflare/codemode` / server-side `search()`+`execute()`), bindings вместо ключей, лимиты изолята, чеклист внедрения, анти-паттерны (в т.ч. «3-инструментный сервер — невыгодно»), Anthropic code-execution-аналог.
+  * `mcp/agent-skills-mcp/codemode/` — README (варианты A/B, деплой на Workers, честные ограничения) и `worker.example.ts` (помеченный пример связки Agents SDK + codemode, НЕ исполняется без зависимостей и workerd).
+* Golden: **17 кейсов** (+agent-skills-mcp selftest).
+
+### Изменено
+
+* `package.json`: версия 1.21.0 → 1.22.0.
+
+---
+
+## [1.21.0] — 2026-11-12
+
+### Добавлено
+
+* **`scripts/skills-cli.mjs` — установщик коллекции (волна 2):** `agent-skills list` (каталог с версиями), `install <skill...>|--all` с флагами `--ide gemini|claude|cursor|windsurf|codex|local`, `--target <dir>`, `--force` (авто-детект среды; без перезаписи без `--force`), `doctor <skill>` (ссылки + `--selftest` установленной копии), `--selftest`. Zero-dep, shebang, `--help` вывод встроен. Зарегистрирован в `package.json` как `bin.agent-skills`; добавлен golden-кейс (**16 кейсов**).
+* **Публикация:** `package.json` переименован в `@scennen/agent-skills` (имя `agent-skills` на npm занято), добавлены `bin` и `files` (scripts/, skills/, starters/, README/CHANGELOG/LICENSE/AGENTS.md). Пакет остаётся `private: true` — публикацию (`npm publish --access public`) выполняет мейнтейнер вручную.
+* **`.github/workflows/release.yml`:** по тегу `v*` — полная проверка (`npm run ci`), сборка `<skill>.tar.gz` на каждый скилл + `agent-skills-all.tar.gz` + `SHA256SUMS.txt`, GitHub Release с заметками из CHANGELOG. Запускается пушем тега — в этой версии workflow не исполнялся.
+* README: секция установщика в матрице ИИ-сред (CLI + npx + тарболлы).
+
+### Изменено
+
+* `package.json`: версия 1.20.0 → 1.21.0.
+
+---
+
+## [1.20.0] — 2026-11-12
+
+### Добавлено
+
+* **Автономность скиллов — волна 1 («скилл копируется папкой и работает»):**
+  * `evals/golden/copy-out.mjs` — golden-кейс: каждый из 28 скиллов копируется во временный каталог вне репозитория; проверяется, что (а) локальные markdown-ссылки разрешимы ВНУТРИ копии и не выходят за пределы папки, (б) скрипты с известным флагом `--selftest` дают exit 0 из копии. Поймал две неавтономности, обе исправлены.
+  * `intent-pipeline` (1.8.0 → 1.9.0) и `product-analyst` (1.0.0 → 1.1.0): `references/object-action.md` — самодостаточное определение словаря событий `object_action` (snake_case, факт не намерение, стабильность имён, без PII). Дальние ссылки в `web-ultimate-builder/references/17-measurement.md` убраны — скиллы больше не требуют соседства с коллекцией.
+  * `skill-forge` (1.2.0 → 1.3.0): валидатор получил правило «ссылка выходит за пределы скилла» (any .md в SKILL/README/references/examples) — exit 1.
+  * `web-ultimate-builder` (2.3.0 → 2.3.1): убрана абсолютная ссылка `file:///...` (остаток от машины автора) в `07-audit-checklist.md`.
+* **README.md: матрица установки по ИИ-средам** (Antigravity/Gemini CLI, Claude Code, Cursor, Windsurf, Codex/AGENTS.md, локальный `.agent/skills/`) и принцип автономности.
+* Пометка **maintainer-only** у `skill-forge` и `doc-sync` — в каталоге README и в их README.md: это инструменты гейтов самой коллекции, копировать в пользовательский проект их не нужно. Остальные 26 скиллов автономны.
+* `doc-sync` (1.0.0 → 1.0.1): регулярное выражение каталога README расширено — строки вида `| **skill** (…) |` тоже считаются строками скиллов.
+
+### Изменено
+
+* `evals/golden/cases.mjs`: **15 кейсов** (+copy-out). Все зелёные.
+* `package.json`: версия 1.19.0 → 1.20.0.
+
+---
+
 ## [1.19.0] — 2026-11-10
 
 ### Добавлено

@@ -398,7 +398,7 @@ function main() {
       }
     }
 
-    // --- 6. Локальные ссылки ---
+    // --- 6. Локальные ссылки + автономность (ссылки не выходят за пределы скилла) ---
     const mdFiles = [skillMdPath, ...(fs.existsSync(readmePath) ? [readmePath] : [])];
     for (const mdFile of mdFiles) {
       const content = fs.readFileSync(mdFile, 'utf-8');
@@ -409,6 +409,22 @@ function main() {
         }
       }
       if (links.length > 0) ok(skill, `Ссылки из ${path.basename(mdFile)}: ${links.length} локальных путей проверены.`);
+    }
+    // Автономность: любой .md скилла (SKILL/README/references/examples) не должен
+    // ссылаться на файлы ВНЕ своей папки — скилл копируется автономно (см. evals/golden/copy-out.mjs).
+    const skillRoot = path.resolve(dir);
+    const mdAll = [...mdFiles];
+    for (const sub of ['references', 'examples']) {
+      const sd = path.join(dir, sub);
+      if (!fs.existsSync(sd)) continue;
+      for (const f of fs.readdirSync(sd)) if (f.endsWith('.md')) mdAll.push(path.join(sd, f));
+    }
+    for (const mdFile of mdAll) {
+      for (const link of extractLocalLinks(fs.readFileSync(mdFile, 'utf-8'), path.dirname(mdFile))) {
+        if (!path.resolve(link).startsWith(skillRoot + path.sep)) {
+          fail(skill, `Ссылка выходит за пределы скилла в ${path.relative(dir, mdFile)}: ${path.relative(path.dirname(mdFile), link)}`);
+        }
+      }
     }
 
     // --- 7. Заглушки ---

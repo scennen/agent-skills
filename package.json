@@ -1,6 +1,6 @@
 {
-  "name": "agent-skills",
-  "version": "1.19.0",
+  "name": "@scennen/agent-skills",
+  "version": "1.22.0",
   "private": true,
   "type": "module",
   "description": "Коллекция модульных скиллов (навыков) для AI-кодинг-агентов: дизайн, код, движение, лендинги, бэкенд, аудит и мета-инструменты.",
@@ -37,5 +37,17 @@
     "dep:audit": "node skills/dep-hygiene/scripts/dep-audit.mjs .",
     "janitor": "node skills/code-janitor/scripts/dead-scan.mjs",
     "lint-prompt": "node skills/prompt-compiler/scripts/lint-prompt.mjs"
-  }
+  },
+  "bin": {
+    "agent-skills": "scripts/skills-cli.mjs"
+  },
+  "files": [
+    "scripts/",
+    "skills/",
+    "starters/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ]
 }
