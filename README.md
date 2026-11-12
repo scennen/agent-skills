@@ -35,7 +35,7 @@
 | **`code-review-craft`** | `1.0.0` | Командное код-ревью как гейт перед мержем: риск-зоны первыми (схема/auth/платежи/контракты), шкала Critical/Required/Optional/Nit, вердикты approve / request changes, `diff-risk-scan.mjs`. | [`skills/code-review-craft/`](skills/code-review-craft/) |
 | **`context-craft`** | `1.0.0` | Инжиниринг контекста агентных коллекций: progressive disclosure, SKILL.md ≤ 13 КБ, бюджет каталога описаний ≤ 15000 (`budget-check.mjs`), навигатор фаз, разрезание монолитов, eval-дисциплина. | [`skills/context-craft/`](skills/context-craft/) |
 | **`git-craft`** | `1.0.0` | Git-дисциплина команды: conventional commits, короткоживущие ветки, PR-гигиена (`pr-size.mjs`), безопасный revert/reflog/bisect, хуки как ворота качества. | [`skills/git-craft/`](skills/git-craft/) |
-| **`mcp-builder`** | `1.0.0` | Создание MCP-серверов (Model Context Protocol): stdio/streamable-HTTP, tools/resources/prompts, JSON Schema контракты, безопасность, zero-dep пример сервера с --selftest. | [`skills/mcp-builder/`](skills/mcp-builder/) |
+| **`mcp-builder`** | `1.1.0` | Создание MCP-серверов (Model Context Protocol): stdio/streamable-HTTP, tools/resources/prompts, JSON Schema контракты, безопасность, zero-dep пример сервера с --selftest. | [`skills/mcp-builder/`](skills/mcp-builder/) |
 | **`document-craft`** | `1.0.0` | Документы без внешних зависимостей: .xlsx из CSV (формулы), .docx из строк, .pptx 16:9, .pdf (Latin-1; кириллица — честное ограничение). Zero-dep генераторы с --selftest. | [`skills/document-craft/`](skills/document-craft/) |
 | **`diagram-craft`** | `1.0.0` | Диаграммы как код (Mermaid): по вопросу читателя — тип (flowchart / sequence / erDiagram / stateDiagram / gantt), ≤ 15–20 узлов, подписанные рёбра, одно направление, связка с intent-pipeline и doc-sync. | [`skills/diagram-craft/`](skills/diagram-craft/) |
 
@@ -58,6 +58,7 @@ agent-skills/
 ├── starters/                     # Готовые стартеры проектов
 │   ├── static-starter/           # Статический лендинг (HTML5 + Tailwind)
 │   └── app-starter/              # SaaS веб-приложение (React 18 + TS + Tailwind)
+├── mcp/                          # agent-skills-mcp: MCP-сервер коллекции + Code Mode доки
 ├── benchmarks/                   # maintainer-only: бенчмарки и эталонные брифы
 │   ├── golden-briefs/            # 10 эталонных задач по ключевым доменам
 │   └── measure-tokens.mjs        # Замер экономии токенов контекста LLM
@@ -111,7 +112,7 @@ agent-skills/
 | Сборка | `frontend-craft` · `backend-craft` · `web-ultimate-builder` |
 | Ревью и уборка | `code-janitor` |
 | Код-ревью перед мержем | `code-review-craft` · git-дисциплина — `git-craft` |
-| Агентная инженерия | `context-craft` · `mcp-builder` |
+| Агентная инженерия | `context-craft` · `mcp-builder` · `mcp/agent-skills-mcp` |
 | Документы для людей | `document-craft` |
 | Тесты и QA | `test-craft` (функциональные, регрессия, нагрузка, баги) · UI — `verify-browser` · безопасность — `security-audit` |
 | Безопасность | `security-audit` |

@@ -4,6 +4,22 @@
 
 ---
 
+## [1.22.0] — 2026-11-12
+
+### Добавлено
+
+* **Волна 3 — `mcp/agent-skills-mcp/`: MCP-сервер коллекции (stdio, JSON-RPC 2.0, zero-dep).** Инструменты: `list_skills` (каталог JSON), `load_skill` (SKILL.md ± references inline), `run_gate` (строгий allowlist zero-dep гейтов: plan-watch, test-scan, diff-risk-scan, budget-check, dep-audit; аргументы regex-валидируются, `root` абсолютный, без shell, вывод ≤ 16 КБ). Ресурсы `skill://<name>/SKILL.md|README.md|references/<file>.md`. `--selftest` (7 проверок против живого дочернего процесса). Подключение — в `mcp/agent-skills-mcp/README.md`; установка из репозитория, публикация в npm не выполнялась (`private: true`).
+* **Волна 4 — Cloudflare Code Mode:**
+  * `mcp-builder` (1.0.0 → 1.1.0): новый модуль `references/05-code-mode.md` — Code Mode как способ дотянуться до MCP (TS-типы из inputSchema → единственный code-инструмент → V8-изоляты Workers), два варианта (client-side `@cloudflare/codemode` / server-side `search()`+`execute()`), bindings вместо ключей, лимиты изолята, чеклист внедрения, анти-паттерны (в т.ч. «3-инструментный сервер — невыгодно»), Anthropic code-execution-аналог.
+  * `mcp/agent-skills-mcp/codemode/` — README (варианты A/B, деплой на Workers, честные ограничения) и `worker.example.ts` (помеченный пример связки Agents SDK + codemode, НЕ исполняется без зависимостей и workerd).
+* Golden: **17 кейсов** (+agent-skills-mcp selftest).
+
+### Изменено
+
+* `package.json`: версия 1.21.0 → 1.22.0.
+
+---
+
 ## [1.21.0] — 2026-11-12
 
 ### Добавлено

@@ -1,6 +1,6 @@
 ---
 name: mcp-builder
-version: 1.0.0
+version: 1.1.0
 description: >-
   Создание MCP-серверов (Model Context Protocol): stdio и streamable-HTTP
   транспорты, примитивы tools/resources/prompts, JSON-RPC-рукопожатие,
@@ -61,5 +61,6 @@ description: >-
 * [references/02-tool-design.md](references/02-tool-design.md) — дизайн инструментов: имена, description, inputSchema, ошибки.
 * [references/03-security.md](references/03-security.md) — угрозы MCP и контрмеры (инъекции, path traversal, секреты).
 * [references/04-packaging.md](references/04-packaging.md) — `.mcp.json`, `bin`, версии протокола, отладка.
+* [references/05-code-mode.md](references/05-code-mode.md) — Cloudflare Code Mode и code-execution-паттерн: TS-типы из схемы, изоляты Workers, bindings, лимиты, когда выгодно.
 * `templates/tool.json` — эталонное описание инструмента.
 * `examples/minimal-server.mjs` — zero-dep stdio MCP-сервер (echo, word_count) с `--selftest`.

@@ -83,6 +83,12 @@ export const GOLDEN_CASES = [
     expectStdout: ['XLSX-SELFTEST ok']
   },
   {
+    name: 'agent-skills-mcp: selftest (handshake, tools, gate, resources)',
+    args: ['mcp/agent-skills-mcp/src/server.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['AGENT-SKILLS-MCP selftest: ok']
+  },
+  {
     name: 'skills-cli: --selftest (установка test-craft в tmp и проверка)',
     args: ['scripts/skills-cli.mjs', '--selftest'],
     expectExit: 0,

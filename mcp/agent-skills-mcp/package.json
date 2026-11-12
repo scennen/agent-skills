@@ -1,0 +1,21 @@
+{
+  "name": "@scennen/agent-skills-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP-сервер коллекции agent-skills: каталог скиллов, загрузка SKILL.md/references, allowlist zero-dep гейтов. Zero-dep, stdio.",
+  "license": "MIT",
+  "bin": {
+    "agent-skills-mcp": "src/server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "selftest": "node src/server.mjs --selftest"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ]
+}

@@ -20,6 +20,7 @@
 * `references/02-tool-design.md` — имена `verb_noun`, description «когда вызывать», inputSchema, структурированные ошибки.
 * `references/03-security.md` — инъекции через контент, path traversal/SSRF, секреты env, лимиты вывода.
 * `references/04-packaging.md` — package.json `bin`, `.mcp.json`, версионирование, CI-прогон.
+* `references/05-code-mode.md` — Cloudflare Code Mode и code-execution-паттерн (типы из схемы, изоляты, bindings, лимиты, когда выгодно).
 * `templates/tool.json` — эталонное описание инструмента.
 
 ## Роль в цикле разработки
