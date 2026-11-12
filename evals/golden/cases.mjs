@@ -83,6 +83,12 @@ export const GOLDEN_CASES = [
     expectStdout: ['XLSX-SELFTEST ok']
   },
   {
+    name: 'copy-out: все 28 скиллов автономны (ссылки внутри папки, selftest зелёные)',
+    args: ['evals/golden/copy-out.mjs'],
+    expectExit: 0,
+    expectStdout: ['COPY-OUT selftest: ok (28 скиллов автономны)']
+  },
+  {
     name: 'dep-hygiene: нулевая по зависимостям коллекция — без замечаний',
     args: ['skills/dep-hygiene/scripts/dep-audit.mjs', '.'],
     expectExit: 0,

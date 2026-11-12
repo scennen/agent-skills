@@ -44,7 +44,7 @@ const readText = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : null);
 const readme = readText(readmePath);
 const catalog = new Map(); // name -> version из строки каталога
 if (readme) {
-  const row = /\|\s*\*\*`([a-z0-9-]+)`\*\*\s*\|\s*`([^`]+)`\s*\|/g;
+  const row = /\|\s*\*\*`([a-z0-9-]+)`\*\*[^|]*\|\s*`([^`]+)`\s*\|/g;
   let m;
   while ((m = row.exec(readme)) !== null) catalog.set(m[1], m[2]);
 } else {

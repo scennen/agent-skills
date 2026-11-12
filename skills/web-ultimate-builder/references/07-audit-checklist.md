@@ -38,7 +38,7 @@
 
 ## 🔐 ЧАСТЬ II: Безопасность перед релизом и харденинг
 
-> Подробные инструкции и примеры кода см. в [`references/09-security-and-prelaunch.md`](file:///c:/Users/User/Desktop/web-ultimate-skill/references/09-security-and-prelaunch.md)
+> Подробные инструкции и примеры кода см. в [`references/09-security-and-prelaunch.md`](09-security-and-prelaunch.md)
 
 ### 🔑 Безопасность ключей, БД и Git
 - [ ] **1. API-ключи скрыты:** Никаких секретов в клиентском коде, нет приватных ключей с префиксом `NEXT_PUBLIC_` / `VITE_`.

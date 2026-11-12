@@ -1,6 +1,6 @@
 ---
 name: intent-pipeline
-version: 1.8.0
+version: 1.9.0
 description: >-
   Пайплайн сборки «сначала вопросы, потом работа». Семь стадий (0-6):
   паспорт проекта (автоанализ репозитория: идентичность, стадия зрелости,
@@ -33,7 +33,7 @@ SKILL.md держит сводку; детали — в `references/`. Груз�
 | 1–2 Интервью и прототип | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 1–2) · скилл `grill-me` |
 | 3–4 Спека и план | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 3–4) · [01-rhythm.md](references/01-rhythm.md) (MVP-правила) · [04-doubt-gate.md](references/04-doubt-gate.md) (сомнение до фиксации решений) |
 | 5 Сборка | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 5) · [01-rhythm.md](references/01-rhythm.md) («День 2», LEDGER) |
-| 6 Измерение | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 6) · [01-rhythm.md](references/01-rhythm.md) (LEDGER) · `web-ultimate-builder/references/17-measurement.md` (словарь `object_action`) |
+| 6 Измерение | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 6) · [01-rhythm.md](references/01-rhythm.md) (LEDGER) · [object-action.md](references/object-action.md) (словарь `object_action`) |
 
 Анти-манифест, карта стадий и сводка — всегда в этом файле; остальное — по требованию.
 

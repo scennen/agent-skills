@@ -14,7 +14,7 @@
 - Каждая метрика привязана к решению: **Continue / Pivot / Scale / Kill**.
 - Метрика должна быть *рычагом*: её можно сдвинуть работой команды, а не удачей.
 - Ведущие (опережающие: активация за 7 дней) + запаздывающие (LTV) — всегда пара.
-- Словарь событий в нотации `object_action` (`plan_selected`, `payment_succeeded`) — каноническая схема: [web-ultimate-builder/references/17-measurement.md](../../web-ultimate-builder/references/17-measurement.md); иначе аналитика не сойдётся.
+- Словарь событий в нотации `object_action` (`plan_selected`, `payment_succeeded`) — формат и правила: [object-action.md](object-action.md). Иначе аналитика не сойдётся.
 
 ## Формулы (шпаргалка)
 
