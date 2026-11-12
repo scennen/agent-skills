@@ -83,6 +83,12 @@ export const GOLDEN_CASES = [
     expectStdout: ['XLSX-SELFTEST ok']
   },
   {
+    name: 'skills-cli: --selftest (установка test-craft в tmp и проверка)',
+    args: ['scripts/skills-cli.mjs', '--selftest'],
+    expectExit: 0,
+    expectStdout: ['SKILLS-CLI selftest: ok']
+  },
+  {
     name: 'copy-out: все 28 скиллов автономны (ссылки внутри папки, selftest зелёные)',
     args: ['evals/golden/copy-out.mjs'],
     expectExit: 0,

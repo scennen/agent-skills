@@ -4,6 +4,21 @@
 
 ---
 
+## [1.21.0] — 2026-11-12
+
+### Добавлено
+
+* **`scripts/skills-cli.mjs` — установщик коллекции (волна 2):** `agent-skills list` (каталог с версиями), `install <skill...>|--all` с флагами `--ide gemini|claude|cursor|windsurf|codex|local`, `--target <dir>`, `--force` (авто-детект среды; без перезаписи без `--force`), `doctor <skill>` (ссылки + `--selftest` установленной копии), `--selftest`. Zero-dep, shebang, `--help` вывод встроен. Зарегистрирован в `package.json` как `bin.agent-skills`; добавлен golden-кейс (**16 кейсов**).
+* **Публикация:** `package.json` переименован в `@scennen/agent-skills` (имя `agent-skills` на npm занято), добавлены `bin` и `files` (scripts/, skills/, starters/, README/CHANGELOG/LICENSE/AGENTS.md). Пакет остаётся `private: true` — публикацию (`npm publish --access public`) выполняет мейнтейнер вручную.
+* **`.github/workflows/release.yml`:** по тегу `v*` — полная проверка (`npm run ci`), сборка `<skill>.tar.gz` на каждый скилл + `agent-skills-all.tar.gz` + `SHA256SUMS.txt`, GitHub Release с заметками из CHANGELOG. Запускается пушем тега — в этой версии workflow не исполнялся.
+* README: секция установщика в матрице ИИ-сред (CLI + npx + тарболлы).
+
+### Изменено
+
+* `package.json`: версия 1.20.0 → 1.21.0.
+
+---
+
 ## [1.20.0] — 2026-11-12
 
 ### Добавлено

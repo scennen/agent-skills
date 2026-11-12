@@ -142,6 +142,24 @@ agent-skills/
 
 Скиллы автономны: папка скилла — самодостаточный артефакт (знания + zero-dep скрипты + данные). Копировать её можно целиком в любую ИИ-среду — внешние зависимости и сеть не требуются. Исключения — два инструмента мейнтейнеров коллекции (см. пометку «maintainer-only» в каталоге выше): они работают над самим agent-skills.
 
+**Установщик (CLI):**
+
+```bash
+# из клонированного репозитория
+node scripts/skills-cli.mjs list                                  # каталог 28 скиллов
+node scripts/skills-cli.mjs install web-ultimate-builder          # авто-детект среды (Gemini/Claude → иначе .agent/skills)
+node scripts/skills-cli.mjs install test-craft operate-app --ide cursor
+node scripts/skills-cli.mjs install --all --ide gemini --force
+node scripts/skills-cli.mjs doctor test-craft                     # проверить установленный скилл
+
+# из npm (после публикации пакета @scennen/agent-skills)
+npx @scennen/agent-skills install web-ultimate-builder
+```
+
+`install` копирует скилл в `~/.gemini/config/skills/` / `~/.claude/skills/` / `.cursor/rules/` / `.windsurf/rules/` / `.agent/skills/` (или `--target <dir>`), без перезаписи без `--force`. `doctor` проверяет ссылки и прогоняет `--selftest` установленной копии.
+
+**Тарболлы:** GitHub Releases (тег `v*`) собирают по одному `.tar.gz` на скилл + `agent-skills-all.tar.gz` + `SHA256SUMS.txt` (workflow `.github/workflows/release.yml`, запускается пушем тега мейнтейнером).
+
 ### 1. Установка в ИИ-среду (матрица)
 
 | Среда | Куда копировать папку скилла | Команда (macOS / Linux) |
