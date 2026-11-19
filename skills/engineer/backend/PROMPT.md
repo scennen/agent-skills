@@ -73,11 +73,17 @@ description: >-
 
 ## 🧭 Навигатор по базе знаний (references/)
 
+Сжатые законы (02–06) — краткая выжимка правил. Полные модули (07–10) — тот же материал с эталонным SQL, DDL и примерами.
+
 * [02-transactions-races.md](references/02-transactions-races.md) — Защита баланса, `SELECT ... FOR UPDATE`, проверки `CHECK` и оптимистичные блокировки `version`.
 * [03-idempotency.md](references/03-idempotency.md) — Идемпотентность мутаций, таблица `processed_events` и безопасные вебхуки.
 * [04-authz-idor.md](references/04-authz-idor.md) — Защита от IDOR, многоарендная изоляция (Multi-tenancy) и серверные проверки прав.
 * [05-queries.md](references/05-queries.md) — Keyset курсорная пагинация, устранение N+1 и лимиты запросов.
 * [06-jobs-timeouts.md](references/06-jobs-timeouts.md) — Фоновые воркеры, `FOR UPDATE SKIP LOCKED` и Transactional Outbox.
+* [07-idempotency-and-transactions.md](references/07-idempotency-and-transactions.md) — Полный модуль: DDL `idempotency_keys`, атомарная фиксация ключа и Outbox.
+* [08-pagination-and-n-plus-one.md](references/08-pagination-and-n-plus-one.md) — Полный модуль: эталонный SQL keyset-пагинации, курсор Base64, DataLoader.
+* [09-error-contracts-and-rfc7807.md](references/09-error-contracts-and-rfc7807.md) — Полный модуль: поля `application/problem+json`, ответ 422, маппинг в 6 состояний UI.
+* [10-optimistic-concurrency.md](references/10-optimistic-concurrency.md) — Полный модуль: версионирование записей, `409 Conflict` и Optimistic UI.
 
 ---
 

@@ -1,0 +1,8 @@
+type(scope)!: краткое описание в настоящем времени
+
+# Почему это изменение нужно (контекст, альтернативы, ссылки).
+# Не «что» — диф виден. Пустое тело — только для chore/docs.
+#
+# type: feat|fix|docs|refactor|perf|test|build|ci|chore|revert
+# BREAKING CHANGE: <что ломается и как мигрировать>   # если есть !
+# Refs: TICKET-123

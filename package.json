@@ -1,13 +1,22 @@
 {
   "name": "agent-skills",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "private": true,
   "type": "module",
-  "description": "Коллекция профессиональных скиллов для AI-кодинг-агентов. Двенадцать профессий и шестнадцать подразделений. Сквозной протокол служебного состояния, передачи сессии и карты контекста.",
+  "description": "Коллекция профессиональных скиллов для AI-кодинг-агентов. Двенадцать профессий и тридцать одно подразделение. Сквозной протокол состояния, передачи сессии, карты контекста и MCP-сервер.",
   "license": "MIT",
   "engines": {
     "node": ">=18"
   },
+  "bin": {
+    "agent-skills": "scripts/skills-cli.mjs"
+  },
+  "files": [
+    "scripts/",
+    "skills/",
+    "README.md",
+    "AGENTS.md"
+  ],
   "scripts": {
     "validate": "node skills/pipeline/forge/scripts/validate.mjs",
     "state": "node skills/pipeline/intent/scripts/state-check.mjs",
@@ -23,12 +32,14 @@
     "verify": "node skills/pipeline/forge/scripts/verify.mjs",
     "test:scripts": "node scripts/test-fixtures.mjs",
     "test:state": "node scripts/test-state.mjs",
-    "ci": "npm run validate && npm run state && npm run context:check && npm run state:drift && npm run evals && npm run test:scripts && npm run test:state",
+    "test:golden": "node evals/golden.mjs",
+    "ci": "npm run validate && npm run state && npm run context:check && npm run state:drift && npm run evals && npm run test:golden && npm run test:scripts && npm run test:state",
     "release": "node skills/pipeline/builder/scripts/budget-check.mjs starters/static-starter --release --strict && npm run verify",
     "test": "node skills/pipeline/builder/scripts/test-skill.mjs",
     "budget": "node skills/pipeline/builder/scripts/budget-check.mjs skills/pipeline/builder/examples",
     "security": "node skills/engineer/security/scripts/check.mjs",
     "gate": "node skills/pipeline/intent/scripts/gate.mjs",
+    "passport": "node skills/pipeline/intent/scripts/passport.mjs .",
     "eval": "node skills/pipeline/forge/scripts/eval-skill.mjs",
     "evals": "node evals/run.mjs",
     "prose": "node skills/pipeline/forge/scripts/prose-check.mjs",
@@ -38,6 +49,13 @@
     "contrast": "node scripts/contrast.mjs",
     "search": "node skills/designer/ui/scripts/search.mjs",
     "new-skill": "node skills/pipeline/forge/scripts/new-skill.mjs",
-    "sync-data": "node skills/pipeline/forge/scripts/sync-data.mjs"
+    "sync-data": "node skills/pipeline/forge/scripts/sync-data.mjs",
+    "test:scan": "node skills/qa-engineer/testing/scripts/test-scan.mjs .",
+    "drift": "node skills/tech-writer/doc-sync/scripts/doc-drift.mjs .",
+    "release:check": "node skills/devops/release/scripts/release-check.mjs .",
+    "dep:audit": "node skills/devops/dependencies/scripts/dep-audit.mjs .",
+    "janitor": "node skills/engineer/cleanup/scripts/dead-scan.mjs",
+    "lint-prompt": "node skills/pipeline/prompt/scripts/lint-prompt.mjs",
+    "mcp": "node mcp/agent-skills-mcp/src/server.mjs"
   }
 }

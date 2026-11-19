@@ -28,10 +28,15 @@ skills/engineer/backend/
 │   ├── backend-patterns.csv # Каталог архитектурных паттернов бэкенда
 │   └── backend-antipatterns.csv # Реестр антипаттернов
 ├── references/
-│   ├── 01-idempotency-and-transactions.md  # Идемпотентность и транзакции
-│   ├── 02-pagination-and-n-plus-one.md     # Пагинация и ликвидация N+1
-│   ├── 03-error-contracts-and-rfc7807.md   # RFC 7807 и состояния UI
-│   └── 04-optimistic-concurrency.md        # Оптимистичные блокировки
+│   ├── 02-transactions-races.md            # Транзакции, FOR UPDATE, CHECK-ограничения
+│   ├── 03-idempotency.md                   # Идемпотентность и вебхуки (processed_events)
+│   ├── 04-authz-idor.md                    # Авторизация, IDOR, мультитенантность
+│   ├── 05-queries.md                       # Keyset-пагинация и защита от N+1
+│   ├── 06-jobs-timeouts.md                 # Фоновые воркеры и Transactional Outbox
+│   ├── 07-idempotency-and-transactions.md  # Полный модуль: idempotency_keys и Outbox
+│   ├── 08-pagination-and-n-plus-one.md     # Полный модуль: keyset-пагинация, DataLoader
+│   ├── 09-error-contracts-and-rfc7807.md   # Полный модуль: RFC 7807 и 6 состояний UI
+│   └── 10-optimistic-concurrency.md        # Полный модуль: версии записей и 409 Conflict
 └── scripts/
     └── search.mjs           # Поисковый движок по каталогам
 ```

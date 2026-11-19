@@ -16,6 +16,7 @@
 
 | Подразделение | Версия | Описание | Директория |
 | :--- | :---: | :--- | :--- |
+| **`designer`** | `2.1.0` | Профессия дизайнера: визуальная система, интерфейсы, исследования, текст, движение и медиа. | [`skills/designer/`](skills/designer/) |
 | **`ui`** | `1.0.0` | Стиль, архетипы, палитры OKLCH с контрастом WCAG AA, типографика с флагом кириллицы, иконки и 1934 Google Fonts. | [`skills/designer/ui/`](skills/designer/ui/) |
 | **`ux`** | `1.0.1` | SaaS, дашборды и CRM: плотные таблицы, моноширинные числа, `Cmd+K`, состояния UI и горячие клавиши. | [`skills/designer/ux/`](skills/designer/ux/) |
 | **`research`** | `1.0.0` | UX-исследования: интервью, юзабилити-тесты, таблица доказательств и синтез выводов. | [`skills/designer/research/`](skills/designer/research/) |
@@ -24,35 +25,45 @@
 | **`communication`** | `1.2.0` | Лендинги и текст: 34 паттерна структуры, формулы офферов, микротексты кнопок, SEO-мета и запрет фейковых отзывов. | [`skills/designer/communication/`](skills/designer/communication/) |
 | **`assets`** | `1.0.0` | Медиа: адаптивные AVIF и WebP, три разрешения, манифест лицензий и бюджеты веса под LCP. | [`skills/designer/assets/`](skills/designer/assets/) |
 
-### 🛠️ `engineer` — `2.0.0`
+### 🛠️ `engineer` — `2.1.0`
 
 Инженер отвечает за работающий код, надежный API и безопасность. Общий промпт: [`skills/engineer/SKILL.md`](skills/engineer/SKILL.md).
 
 | Подразделение | Версия | Описание | Директория |
 | :--- | :---: | :--- | :--- |
+| **`engineer`** | `2.1.0` | Профессия инженера: код, API, безопасность, ревью, уборка и MCP-серверы. | [`skills/engineer/`](skills/engineer/) |
 | **`frontend`** | `1.0.0` | Планка качества кода: формы, состояния UI, доступность, бюджеты Core Web Vitals, устранение CLS и цикл самопроверки. | [`skills/engineer/frontend/`](skills/engineer/frontend/) |
 | **`backend`** | `2.0.0` | Надежный API: идемпотентность, курсорная пагинация, RFC 7807, транзакции и защита от N+1. | [`skills/engineer/backend/`](skills/engineer/backend/) |
 | **`security`** | `1.1.0` | Предрелизный аудит: 34 проверяемых правила, консольный сканер с exit 1 и отчет Before/After. | [`skills/engineer/security/`](skills/engineer/security/) |
+| **`review`** | `1.0.0` | Код-ревью: риск-зоны первыми, шкала Critical и Nit, вердикты approve и request changes, скан диффа по зонам риска. | [`skills/engineer/review/`](skills/engineer/review/) |
+| **`cleanup`** | `1.1.0` | Уборка кода: сиротские файлы, неиспользуемые экспорты и зависимости, упрощение логики и протокол безопасного удаления. | [`skills/engineer/cleanup/`](skills/engineer/cleanup/) |
+| **`mcp`** | `1.1.0` | MCP-серверы: транспорты stdio и HTTP, примитивы tools, resources и prompts, безопасность и упаковка. | [`skills/engineer/mcp/`](skills/engineer/mcp/) |
 
-### ⚙️ `pipeline` — `2.2.0`
+### ⚙️ `pipeline` — `2.3.0`
 
 Процесс отвечает за порядок работы, когда задача выходит за рамки одной профессии. Общий промпт: [`skills/pipeline/SKILL.md`](skills/pipeline/SKILL.md).
 
 | Подразделение | Версия | Описание | Директория |
 | :--- | :---: | :--- | :--- |
+| **`pipeline`** | `2.3.0` | Процесс коллекции: знакомство, интервью, пайплайн, сборка, мета-инструменты, контекст и промпты. | [`skills/pipeline/`](skills/pipeline/) |
 | **`intake`** | `1.0.0` | Знакомство с проектом: сканер файлов и Git, черновик `PROJECT-STATE.md`, карта контекста и передача в `intent`. | [`skills/pipeline/intake/`](skills/pipeline/intake/) |
 | **`interview`** | `1.1.0` | Жесткое интервью: раунды вопросов, профиль `--quick`, раздел допущений и сбор доказательств. | [`skills/pipeline/interview/`](skills/pipeline/interview/) |
-| **`intent`** | `1.4.0` | Сквозной процесс: 7 стадий, 3 профиля, ворота `gate.mjs`, состояние `PROJECT-STATE.md`, передача `HANDOFF.md` и защита от устаревания. | [`skills/pipeline/intent/`](skills/pipeline/intent/) |
-| **`builder`** | `2.3.0` | Мастер-сборка: полный цикл веб-продукта, 19 модулей знаний, примеры, бюджет-контроль и обновление состояния. | [`skills/pipeline/builder/`](skills/pipeline/builder/) |
+| **`intent`** | `1.10.0` | Сквозной процесс: 7 стадий, паспорт проекта, 4 профиля, ворота `gate.mjs`, состояние, передача и защита от устаревания. | [`skills/pipeline/intent/`](skills/pipeline/intent/) |
+| **`builder`** | `2.3.1` | Мастер-сборка: полный цикл веб-продукта, 19 модулей знаний, примеры, бюджет-контроль и загрузка по фазам. | [`skills/pipeline/builder/`](skills/pipeline/builder/) |
 | **`forge`** | `2.0.0` | Станок коллекции: генератор каркасов профессий и подразделений, валидатор, синхронизатор данных и оценщик триггеров. | [`skills/pipeline/forge/`](skills/pipeline/forge/) |
+| **`context`** | `1.0.0` | Инжиниринг контекста: прогрессивное раскрытие, бюджет каталога, навигатор по фазам и eval-дисциплина. | [`skills/pipeline/context/`](skills/pipeline/context/) |
+| **`prompt`** | `1.0.0` | Компилятор промпта: разворачивает сырой запрос в роль, контекст, требования и критерии приемки. | [`skills/pipeline/prompt/`](skills/pipeline/prompt/) |
 
 ### 📋 Продуктовые и управленческие профессии
 
 | Профессия | Версия | Описание | Директория |
 | :--- | :---: | :--- | :--- |
-| **`product-manager`** | `1.0.0` | Видение продукта, аудитория, ценность, приоритизация, roadmap, метрики роста, PRD и проверка гипотез. | [`skills/product-manager/`](skills/product-manager/) |
+| **`product-manager`** | `1.1.0` | Видение продукта, аудитория, ценность, приоритизация, roadmap, метрики роста, PRD и проверка гипотез. | [`skills/product-manager/`](skills/product-manager/) |
+| **`discovery`** | `1.0.0` | Discovery до интервью: карточка исследования, сигналы жизнеспособности идеи и выход «не делаем». | [`skills/product-manager/discovery/`](skills/product-manager/discovery/) |
+| **`hypothesis`** | `1.0.0` | Гипотезы и спрос до кода: JTBD-интервью, карточка ценности, fake door и MVP-эксперимент. | [`skills/product-manager/hypothesis/`](skills/product-manager/hypothesis/) |
 | **`project-manager`** | `1.0.0` | План проекта, владельцы задач, критический путь, ресурсы, журнал рисков и статус из фактов. | [`skills/project-manager/`](skills/project-manager/) |
-| **`business-analyst`** | `1.0.0` | Рынок и конкуренты, `TAM/SAM/SOM`, юнит-экономика, финансовая модель, цена и окупаемость. | [`skills/business-analyst/`](skills/business-analyst/) |
+| **`business-analyst`** | `1.1.0` | Рынок и конкуренты, `TAM/SAM/SOM`, юнит-экономика, финансовая модель, цена и окупаемость. | [`skills/business-analyst/`](skills/business-analyst/) |
+| **`requirements`** | `1.1.0` | Требования и метрики: MoSCoW, протокол противоречий, трассировка, ТЗ и roadmap. | [`skills/business-analyst/requirements/`](skills/business-analyst/requirements/) |
 
 ### 🧩 Аналитика и данные
 
@@ -65,11 +76,18 @@
 
 | Профессия или подразделение | Версия | Описание | Директория |
 | :--- | :---: | :--- | :--- |
-| **`architect`** | `1.0.0` | Границы системы, компоненты, потоки данных, стиль интеграций, отказоустойчивость и `ADR`. | [`skills/architect/`](skills/architect/) |
-| **`devops`** | `1.1.0` | Инфраструктура кодом, CI/CD, секреты, релизы, откаты, наблюдаемость и восстановление из копий. | [`skills/devops/`](skills/devops/) |
+| **`architect`** | `1.1.0` | Границы системы, компоненты, потоки данных, стиль интеграций, отказоустойчивость и `ADR`. | [`skills/architect/`](skills/architect/) |
+| **`diagrams`** | `1.0.0` | Диаграммы как код: выбор типа, Mermaid-паттерны, стиль, качество и генератор скелета. | [`skills/architect/diagrams/`](skills/architect/diagrams/) |
+| **`devops`** | `1.2.0` | Инфраструктура кодом, CI/CD, секреты, релизы, откаты, наблюдаемость и восстановление из копий. | [`skills/devops/`](skills/devops/) |
 | **`devops/sre`** | `1.0.0` | Надежность: SLI/SLO, бюджет ошибок, алерты, дежурство, инциденты и постмортемы. | [`skills/devops/sre/`](skills/devops/sre/) |
-| **`qa-engineer`** | `1.0.0` | Стратегия тестов, тест-план, автотесты, дефекты, регрессия и живой QA-проход перед релизом. | [`skills/qa-engineer/`](skills/qa-engineer/) |
-| **`tech-writer`** | `1.0.0` | Документация API, руководства, внутренние регламенты, справки и проверяемые примеры. | [`skills/tech-writer/`](skills/tech-writer/) |
+| **`devops/dependencies`** | `1.0.0` | Гигиена зависимостей: инвентарь, exact-пины, уязвимости, лицензии, lockfile и дисциплина добавления. | [`skills/devops/dependencies/`](skills/devops/dependencies/) |
+| **`devops/release`** | `1.1.0` | Релизы и CI/CD: ворота semver, превью-окружения, expand-contract миграции, release notes и откат. | [`skills/devops/release/`](skills/devops/release/) |
+| **`devops/git`** | `1.0.0` | Git-дисциплина: conventional commits, короткие ветки, PR-гигиена, revert и reflog, хуки. | [`skills/devops/git/`](skills/devops/git/) |
+| **`qa-engineer`** | `1.1.0` | Стратегия тестов, тест-план, автотесты, дефекты, регрессия и живой QA-проход перед релизом. | [`skills/qa-engineer/`](skills/qa-engineer/) |
+| **`qa-engineer/testing`** | `1.3.0` | Матрица рисков, пирамида тестов, качество тестов, CI-гейты, регрессия и TDD-цикл. | [`skills/qa-engineer/testing/`](skills/qa-engineer/testing/) |
+| **`tech-writer`** | `1.1.0` | Документация API, руководства, внутренние регламенты, справки и проверяемые примеры. | [`skills/tech-writer/`](skills/tech-writer/) |
+| **`tech-writer/documents`** | `1.0.0` | Документы без зависимостей: xlsx из CSV, docx, pptx 16:9 и текстовый pdf с самопроверкой. | [`skills/tech-writer/documents/`](skills/tech-writer/documents/) |
+| **`tech-writer/doc-sync`** | `1.0.1` | Актуальность документации: дрейф версий, счетчиков и ссылок, отчет и exit 1 при расхождении. | [`skills/tech-writer/doc-sync/`](skills/tech-writer/doc-sync/) |
 
 ---
 
@@ -88,11 +106,12 @@ agent-skills/
 │   ├── KNOWN-ISSUES.md           # Реестр известных сбоев
 │   ├── CONTEXT-MAP.md            # Карта контекста коллекции
 │   └── plans/                    # Брифы, спеки и планы срезов
-├── .github/workflows/ci.yml      # CI: тест, валидация, состояние, дрейф и карта
+├── .github/workflows/ci.yml      # CI: валидация, состояние, дрейф, карта и evals
+├── mcp/agent-skills-mcp/         # MCP-сервер коллекции (stdio, JSON-RPC)
 ├── package.json                  # Команды: npm test, npm run validate, npm run state
 ├── starters/                     # Готовые стартеры проектов
 ├── benchmarks/                   # Бенчмарки, эталонные брифы и замер токенов
-└── skills/                       # 12 профессий и 16 подразделений
+└── skills/                       # 12 профессий и 31 подразделение
     ├── designer/                 # 7 подразделений
     │   ├── SKILL.md              # Общий промпт профессии
     │   ├── README.md
@@ -103,32 +122,57 @@ agent-skills/
     │   ├── motion/PROMPT.md      # Подразделение движения
     │   ├── communication/        # Подразделение текста и лендинга
     │   └── assets/               # Подразделение медиа
-    ├── engineer/                 # 3 подразделения
+    ├── engineer/                 # 6 подразделений
     │   ├── SKILL.md              # Общий промпт профессии
     │   ├── README.md
     │   ├── frontend/PROMPT.md    # Подразделение интерфейса
     │   ├── backend/PROMPT.md     # Подразделение API и транзакций
-    │   └── security/PROMPT.md    # Подразделение аудита
-    ├── pipeline/                 # 5 подразделений
+    │   ├── security/PROMPT.md    # Подразделение аудита
+    │   ├── review/PROMPT.md      # Подразделение код-ревью
+    │   ├── cleanup/PROMPT.md     # Подразделение уборки кода
+    │   └── mcp/PROMPT.md         # Подразделение MCP-серверов
+    ├── pipeline/                 # 7 подразделений
     │   ├── SKILL.md              # Общий промпт процесса
     │   ├── README.md
     │   ├── intake/PROMPT.md      # Подразделение знакомства
     │   ├── interview/PROMPT.md   # Подразделение интервью
     │   ├── intent/PROMPT.md      # Подразделение процесса
     │   ├── builder/PROMPT.md     # Подразделение сборки
-    │   └── forge/PROMPT.md       # Подразделение мета-инструментов
-    ├── product-manager/          # Один SKILL.md без подразделений
+    │   ├── forge/PROMPT.md       # Подразделение мета-инструментов
+    │   ├── context/PROMPT.md     # Подразделение контекста
+    │   └── prompt/PROMPT.md      # Подразделение промптов
+    ├── product-manager/          # 2 подразделения
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   ├── discovery/PROMPT.md   # Проверка спроса до интервью
+    │   └── hypothesis/PROMPT.md  # Гипотезы и эксперименты
     ├── project-manager/          # Один SKILL.md без подразделений
-    ├── business-analyst/         # Один SKILL.md без подразделений
+    ├── business-analyst/         # 1 подразделение
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   └── requirements/PROMPT.md # Требования и метрики
     ├── system-analyst/           # Один SKILL.md без подразделений
-    ├── architect/                # Один SKILL.md без подразделений
+    ├── architect/                # 1 подразделение
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   └── diagrams/PROMPT.md    # Диаграммы как код
     ├── database/                 # Один SKILL.md, references/, data/, scripts/
-    ├── devops/                   # 1 подразделение
+    ├── devops/                   # 4 подразделения
     │   ├── SKILL.md              # Общий промпт профессии
     │   ├── README.md
-    │   └── sre/PROMPT.md         # Подразделение надежности
-    ├── qa-engineer/              # Один SKILL.md без подразделений
-    └── tech-writer/              # Один SKILL.md без подразделений
+    │   ├── sre/PROMPT.md         # Подразделение надежности
+    │   ├── dependencies/PROMPT.md # Подразделение зависимостей
+    │   ├── release/PROMPT.md     # Подразделение релизов
+    │   └── git/PROMPT.md         # Подразделение Git-дисциплины
+    ├── qa-engineer/              # 1 подразделение
+    │   ├── SKILL.md
+    │   ├── README.md
+    │   └── testing/PROMPT.md     # Подразделение тестирования
+    └── tech-writer/              # 2 подразделения
+        ├── SKILL.md
+        ├── README.md
+        ├── documents/PROMPT.md   # Генераторы документов
+        └── doc-sync/PROMPT.md    # Актуальность документации
 ```
 
 Каждое подразделение держит одинаковый скелет:

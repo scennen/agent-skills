@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 if (args.length < 2) {
@@ -14,6 +16,7 @@ if (args.length < 2) {
   node gate.mjs habit-tracker 3
   node gate.mjs habit-tracker 4
   node gate.mjs habit-tracker slice
+  node gate.mjs habit-tracker 0      # паспорт проекта: анализ репозитория и блокирующие ворота
 `);
   process.exit(2);
 }
@@ -34,6 +37,17 @@ const fail = [];
 const need = (ok, msg) => { if (!ok) fail.push(msg); };
 
 const gates = {
+  '0'() {
+    // Паспорт проекта: анализ репозитория, адаптация профиля, блокирующие ворота авто-режима
+    const passportPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'passport.mjs');
+    const result = spawnSync(process.execPath, [passportPath, '.', '--write', planDir], { encoding: 'utf8' });
+    if (result.stdout) process.stdout.write(result.stdout);
+    if (result.status !== 0) {
+      fail.push('паспорт проекта заблокировал авто-режим: см. вывод passport.mjs выше; сначала решите указанные проблемы');
+    } else {
+      need(existsSync(path.join(planDir, 'PASSPORT.md')), 'паспорт не записан в PASSPORT.md');
+    }
+  },
   '1'() {
     const t = read('BRIEF.md');
     need(t, 'нет BRIEF.md');
@@ -51,6 +65,7 @@ const gates = {
     const t = read('SPEC.md');
     need(t, 'нет SPEC.md');
     if (!t) return;
+    if (!/^##\s*MVP/im.test(t)) console.log('⚠ SPEC.md без раздела «## MVP» — MVP-контур не зафиксирован (мягкое предупреждение, не блокирует)');
     const stories = t.split(/^###\s+(?=US-)/m).slice(1);
     need(stories.length > 0, 'нет историй (### US-1 …)');
     stories.forEach((s, i) => need(/- \[[ x]\]/.test(s), `US-${i + 1}: нет критериев приёмки (- [ ])`));
