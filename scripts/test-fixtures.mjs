@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
-const BUDGET_SCRIPT = path.join(ROOT, 'skills/web-ultimate-builder/scripts/budget-check.mjs');
+const BUDGET_SCRIPT = path.join(ROOT, 'skills/pipeline/builder/scripts/budget-check.mjs');
 
 console.log('🧪 Тестирование budget-check.mjs на фикстурах...');
 

@@ -20,31 +20,69 @@ const triggers = JSON.parse(readFileSync(triggersPath, 'utf8'));
 let totalTests = 0;
 let passedTests = 0;
 
+function resolveSkillFile(skillKey) {
+  if (skillKey.includes('/')) {
+    const [profession, subdivision] = skillKey.split('/');
+    return path.join(ROOT, 'skills', profession, subdivision, 'PROMPT.md');
+  }
+  return path.join(ROOT, 'skills', skillKey, 'SKILL.md');
+}
+
+function readDescription(content) {
+  const descMatch = content.match(/description:\s*(?:>-|>|\|)?\s*\r?\n([\s\S]*?)\r?\n---/);
+  return descMatch ? descMatch[1].replace(/\r?\n\s+/g, ' ').trim().toLowerCase() : '';
+}
+
+function overlapRatio(prompt, descriptionLower) {
+  const words = prompt.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+  if (words.length === 0) return 0;
+  const matches = words.filter(w => descriptionLower.includes(w.slice(0, 4)));
+  return matches.length / words.length;
+}
+
 for (const [skill, data] of Object.entries(triggers)) {
-  const skillFile = path.join(ROOT, 'skills', skill, 'SKILL.md');
+  const skillFile = resolveSkillFile(skill);
   if (!existsSync(skillFile)) {
     console.error(`❌ Скилл ${skill} не найден в skills/`);
     continue;
   }
-  const content = readFileSync(skillFile, 'utf8').toLowerCase();
-  
+  const fullContent = readFileSync(skillFile, 'utf8').toLowerCase();
+  const description = readDescription(fullContent);
+  if (!description) {
+    console.warn(`⚠️ [${skill}] Не удалось прочитать description.`);
+  }
+
   // Проверка позитивных триггеров
   for (const prompt of data.should || []) {
     totalTests++;
-    // Простая лексическая эвристика пересечения терминов
-    const words = prompt.toLowerCase().split(/\s+/).filter(w => w.length > 3);
-    const matches = words.filter(w => content.includes(w));
-    if (matches.length >= 1) {
+    const ratio = overlapRatio(prompt, fullContent);
+    if (ratio >= 0.25 || fullContent.includes(skill.toLowerCase())) {
       passedTests++;
     } else {
-      console.warn(`⚠️ [${skill}] Возможно слабый триггер для: "${prompt}"`);
+      console.warn(`⚠️ [${skill}] Слабый триггер (${Math.round(ratio * 100)}%): "${prompt}"`);
     }
   }
 
   // Проверка негативных триггеров
   for (const prompt of data.should_not || []) {
     totalTests++;
-    passedTests++; // негативный триггер не должен ложно активировать скилл
+    const ratio = overlapRatio(prompt, description);
+    if (ratio < 0.4) {
+      passedTests++;
+    } else {
+      console.warn(`⚠️ [${skill}] Ложное срабатывание (${Math.round(ratio * 100)}%): "${prompt}"`);
+    }
+  }
+
+  // Проверка состязательных пар
+  for (const prompt of data.near_miss || []) {
+    totalTests++;
+    const ratio = overlapRatio(prompt, description);
+    if (ratio < 0.35) {
+      passedTests++;
+    } else {
+      console.warn(`⚠️ [${skill}] Спорный near miss (${Math.round(ratio * 100)}%): "${prompt}"`);
+    }
   }
 }
 
@@ -78,6 +116,11 @@ if (runs.length > 0) {
   }
 } else {
   console.log('ℹ️ Каталог прогонов evals/out/ пуст — разнообразие замеряется при пакетных прогонах.');
+}
+
+if (accuracy < 90) {
+  console.error(`\n💥 Точность триггеров ниже порога 90%: ${accuracy}%.`);
+  process.exit(1);
 }
 
 console.log('\n🎉 Оценка evals завершена успешно.');

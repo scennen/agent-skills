@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Skills Collection — Продающий лендинг (Persuade)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Физика движения: только transform и opacity */
+    :root {
+      --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-tactile {
+      transition: transform 120ms var(--ease-snappy), background-color 150ms ease-out, color 150ms ease-out;
+    }
+    .btn-tactile:active {
+      transform: scale(0.97);
+    }
+
+    /* Появление результата очистки штампа: старт 0.95 из точки триггера */
+    .result-enter {
+      animation: result-in 220ms var(--ease-snappy);
+    }
+    @keyframes result-in {
+      from { opacity: 0; transform: scale(0.95) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Счетчик целится в snapshot, а не в анимацию числа */
+    .counter {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Оптический трекинг */
+    .headline-optical { letter-spacing: -0.035em; }
+    .badge-optical { letter-spacing: 0.06em; }
+
+    /* Формула вложенных скруглений */
+    .tool-card { border-radius: 20px; }
+    .tool-card .tool-inner { border-radius: 12px; }
+
+    /* Кольца фокуса с клавиатуры (модуль 06) */
+    :focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .result-enter { animation: none; }
+      .btn-tactile { transition: none; }
+      .btn-tactile:active { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-[#0B0D14] text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Шапка -->
+  <header class="border-b border-white/10 bg-[#0B0D14]/90 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand-500/10 border border-brand-500/40 flex items-center justify-center text-brand-400 font-mono font-bold text-sm">AS</div>
+        <span class="font-bold text-sm tracking-tight">Agent Skills Collection</span>
+      </div>
+      <a href="index.html" class="btn-tactile text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 flex items-center gap-2">
+        ← Галерея примеров
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6">
+
+    <!-- Hero: обещание + доказательство + следующий шаг -->
+    <section class="pt-20 pb-16 max-w-3xl">
+      <span class="text-[10px] uppercase font-mono px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 badge-optical">
+        Мастер-скилл pipeline/builder
+      </span>
+      <h1 class="mt-5 text-4xl md:text-5xl font-bold headline-optical leading-[1.08]">
+        Собери интерфейс по регламенту. Проверь его валидатором.
+      </h1>
+      <p class="mt-5 text-base md:text-lg text-slate-400 leading-relaxed">
+        12 профессий и 15 подразделений в одной коллекции: дизайн, инженерия,
+        аналитика и процессы. Каждый шаг читает локальный каталог и отдает готовые решения.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="index.html" class="btn-tactile px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold">
+          Открыть галерею примеров
+        </a>
+        <a href="#tool" class="btn-tactile px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-slate-200">
+          Попробовать движок текста
+        </a>
+      </div>
+      <p class="mt-5 font-mono text-xs text-slate-500">Ноль зависимостей · Node 18+ · офлайн-каталоги</p>
+    </section>
+
+    <!-- Доказательство: числа с источником -->
+    <section class="mb-20 border border-white/10 rounded-[20px] bg-white/[0.03] p-6">
+      <h2 class="text-lg font-bold headline-optical">Что лежит в каталогах</h2>
+      <dl class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <dt class="text-xs text-slate-400">Стилей интерфейса</dt>
+          <dd class="counter text-2xl font-bold mt-1 font-mono">89</dd>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <dt class="text-xs text-slate-400">Цветовых палитр</dt>
+          <dd class="counter text-2xl font-bold mt-1 font-mono">192</dd>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <dt class="text-xs text-slate-400">Шрифтовых пар</dt>
+          <dd class="counter text-2xl font-bold mt-1 font-mono">74</dd>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+          <dt class="text-xs text-slate-400">Правил безопасности</dt>
+          <dd class="counter text-2xl font-bold mt-1 font-mono">27</dd>
+        </div>
+      </dl>
+      <p class="mt-4 text-xs text-slate-500">
+        Источник: мастер-скилл <span class="font-mono">data/</span> · проверка: <span class="font-mono">pipeline/forge/scripts/validate.mjs</span>
+      </p>
+    </section>
+
+    <!-- Живой интерактив: движок зачистки штампов -->
+    <section id="tool" class="mb-20">
+      <h2 class="text-2xl font-bold headline-optical">Движок текста: убей штамп одной кнопкой</h2>
+      <p class="mt-3 text-slate-400 max-w-2xl">
+        Средний AI-текст набит штампами. Нажми на штамп: движок по стандарту
+        ASD-STE100 отвечает конкретной формулировкой. Три пары ниже —
+        реальные пары из регламента.
+      </p>
+
+      <div class="tool-card mt-8 border border-white/10 bg-white/[0.03] p-5">
+        <div class="tool-inner border border-white/10 bg-[#0e121c] divide-y divide-white/5">
+
+          <div class="p-4 flex items-center justify-between gap-4" data-pair="1">
+            <div class="min-w-0">
+              <p class="text-xs font-mono uppercase text-red-300/80 badge-optical">Before</p>
+              <p class="text-sm text-red-200/70 line-through mt-1 truncate">Инновационная платформа для трансформации вашего бизнеса</p>
+              <p class="text-sm text-emerald-300 result-enter hidden mt-1" data-result="1">«Собирайте палитры из 192 проверенных схем в одной команде»</p>
+            </div>
+            <button class="btn-tactile shrink-0 px-3.5 py-2 rounded-lg bg-brand-500/10 border border-brand-500/30 text-brand-400 hover:bg-brand-500/20 text-xs font-semibold" onclick="cleanStamp(1)">
+              Очистить
+            </button>
+          </div>
+
+          <div class="p-4 flex items-center justify-between gap-4" data-pair="2">
+            <div class="min-w-0">
+              <p class="text-xs font-mono uppercase text-red-300/80 badge-optical">Before</p>
+              <p class="text-sm text-red-200/70 line-through mt-1 truncate">Бесшовный и ультрасовременный пользовательский опыт</p>
+              <p class="text-sm text-emerald-300 result-enter hidden mt-1" data-result="2">«Кнопка открывает панель за 200 мс без перезагрузки»</p>
+            </div>
+            <button class="btn-tactile shrink-0 px-3.5 py-2 rounded-lg bg-brand-500/10 border border-brand-500/30 text-brand-400 hover:bg-brand-500/20 text-xs font-semibold" onclick="cleanStamp(2)">
+              Очистить
+            </button>
+          </div>
+
+          <div class="p-4 flex items-center justify-between gap-4" data-pair="3">
+            <div class="min-w-0">
+              <p class="text-xs font-mono uppercase text-red-300/80 badge-optical">Before</p>
+              <p class="text-sm text-red-200/70 line-through mt-1 truncate">Уникальное решение в начале тысячи возможностей</p>
+              <p class="text-sm text-emerald-300 result-enter hidden mt-1" data-result="3">«Поисковик отдаёт 3 релевантные строки по вашему запросу»</p>
+            </div>
+            <button class="btn-tactile shrink-0 px-3.5 py-2 rounded-lg bg-brand-500/10 border border-brand-500/30 text-brand-400 hover:bg-brand-500/20 text-xs font-semibold" onclick="cleanStamp(3)">
+              Очистить
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="result-summary" class="mt-4 font-mono text-xs text-slate-500" aria-live="polite">
+        Очищено 0 из 3 штампов.
+      </div>
+    </section>
+
+    <!-- Возражения: закрываем головные сомнения -->
+    <section class="mb-20 grid md:grid-cols-3 gap-5">
+      <div class="border border-white/10 rounded-[20px] bg-white/[0.03] p-5">
+        <h3 class="font-semibold text-sm">«Локальные каталоги? Зачем?»</h3>
+        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+          Поисковик отдаёт 3 релевантные строки вместо тысячи CSV. Агент не
+          платит токенами за выгрузку всего каталога.
+        </p>
+      </div>
+      <div class="border border-white/10 rounded-[20px] bg-white/[0.03] p-5">
+        <h3 class="font-semibold text-sm">«Это же ещё один скилл-файл»</h3>
+        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+          У коллекции CI: тест целостности мастера и валидатор коллекции на
+          каждый push. Скилл без тестов не выпускается.
+        </p>
+      </div>
+      <div class="border border-white/10 rounded-[20px] bg-white/[0.03] p-5">
+        <h3 class="font-semibold text-sm">«А если я хочу только дизайн?»</h3>
+        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+          Фокусные скиллы живут отдельно. Возьмите designer/ui или
+          designer/motion без мастера и работайте.
+        </p>
+      </div>
+    </section>
+
+    <!-- Финальный CTA -->
+    <section class="mb-24 text-center border border-white/10 rounded-[20px] bg-gradient-to-b from-brand-900/40 to-white/[0.02] p-10">
+      <h2 class="text-2xl md:text-3xl font-bold headline-optical">Откройте галерею и начните работу</h2>
+      <p class="mt-3 text-slate-400 max-w-xl mx-auto">
+        Четыре живых примера уже собраны по регламенту. Скопируйте скилл,
+        откройте галерею и начните свою работу.
+      </p>
+      <a href="index.html" class="btn-tactile inline-block mt-6 px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold">
+        Открыть галерею примеров
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between text-xs text-slate-500">
+      <span>Agent Skills Collection · живой пример режима Persuade</span>
+      <span class="font-mono">ASD-STE100 · reduced-motion поддержан</span>
+    </div>
+  </footer>
+
+  <script>
+    // Движок зачистки штампов: реальные пары Before/After из регламента,
+    // результат появляется в точке триггера, reduced-motion отключает анимацию.
+    const processed = new Set();
+
+    function cleanStamp(pairId) {
+      const result = document.querySelector(`[data-result="${pairId}"]`);
+      const before = result ? result.previousElementSibling : null;
+
+      if (!result.classList.contains('hidden')) return;
+
+      before.classList.add('opacity-40');
+      result.classList.remove('hidden');
+      // Повторный запуск анимации: старт из точки триггера
+      result.classList.remove('result-enter');
+      void result.offsetWidth;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        result.classList.add('result-enter');
+      }
+
+      processed.add(pairId);
+      const summary = document.getElementById('result-summary');
+      summary.textContent = `Очищено ${processed.size} из 3 штампов.`;
+    }
+  </script>
+
+</body>
+</html>

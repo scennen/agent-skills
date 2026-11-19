@@ -26,7 +26,7 @@
    - Инлайн-поле ввода промокода в компоненте корзины с кнопкой «Применить».
    - 4 состояния: ожидание ввода, валидация (скелетон/спиннер), успешное применение, ошибка (недействителен).
 4. **Layer 4: Verification**
-   - Проверка ворот среза через `node skills/intent-pipeline/scripts/gate.mjs slice docs/plans/<slug>`.
+   - Проверка ворот среза через `node skills/pipeline/intent/scripts/gate.mjs slice docs/plans/<slug>`.
    - Прогон `budget-check.mjs` и `live-dom-audit.mjs`.
 
 ---

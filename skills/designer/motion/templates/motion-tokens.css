@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Motion: токены движения (v1.1)
+   Готовые CSS-переменные кинематики: длительности, кривые, тактильный отклик.
+   Правила: анимируются только transform и opacity; выход быстрее входа (~0.8х).
+   ========================================================================== */
+
+:root {
+  /* Длительности — законы №2 и №15 */
+  --duration-instant: 0ms;      /* клавиатурные действия: без анимации */
+  --duration-micro: 120ms;      /* микро-отклик: ховеры, фокусы */
+  --duration-fast: 180ms;       /* выход из состояния (~0.8 входа 250ms) */
+  --duration-base: 250ms;       /* стандартный вход: модалки, поповеры */
+  --duration-story: 400ms;      /* сюжетные акценты: онбординг, конфетти */
+
+  /* Кривые — закон №1, №9 */
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);   /* вход: резкий старт, плавный тормоз */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);  /* внутри-экранные перемещения */
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);   /* выход: движение разгружается */
+
+  /* Тактильность — закон №4 */
+  --press-scale: 0.97;
+
+  /* Каскад — закон №3 */
+  --stagger-step: 30ms;
+
+  /* Композитный набор переходов — замена запрещенному transition: all */
+  --transition-composite:
+    transform var(--duration-base) var(--ease-snappy),
+    opacity var(--duration-base) var(--ease-snappy);
+
+  /* Пружины (для JS-аниматоров: Framer Motion / GSAP) */
+  --spring-stiffness: 400;
+  --spring-damping: 32;
+  --spring-mass: 0.8;
+
+  /* Появление — закон №10: не из нуля */
+  --enter-scale-from: 0.95;
+  --enter-offset-from: 8px;
+
+  /* Пружинящая кривая линейного сглаживания CSS linear() */
+  --ease-spring-button: linear(
+    0,
+    0.55 10%,
+    1.12 30%,
+    0.98 55%,
+    1.01 75%,
+    1
+  );
+}
+
+/* Плавный скролл с защитой доступности */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Кастомный скроллбар 16px */
+::-webkit-scrollbar {
+  width: 16px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-width: 2px;
+}
+
+/* Тактильный отклик на основных кнопках — закон №4 */
+.btn-primary:not(:disabled),
+button.btn-primary:not(:disabled),
+[role="button"].btn-primary:not([aria-disabled="true"]) {
+  transition: transform var(--duration-micro) var(--ease-snappy);
+}
+
+.btn-primary:not(:disabled):active,
+button.btn-primary:not(:disabled):active,
+[role="button"].btn-primary:active {
+  transform: scale(var(--press-scale));
+}
+
+/* Каскад строк списка — закон №3 */
+.stagger-list > * { animation-delay: calc(var(--stagger-step) * var(--i, 0)); }
+
+/* Уважение системных настроек движения (обязательный блок) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

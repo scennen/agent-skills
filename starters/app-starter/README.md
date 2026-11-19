@@ -3,7 +3,7 @@
 Эталонный стартер SaaS-интерфейса на базе React 18, TypeScript, Tailwind CSS и дизайн-системы OKLCH.
 
 ## 🚀 Возможности
-- **Эргономика Operate App:** плотные таблицы данных, `font-mono tabular-nums`, выравнивание чисел по правому краю.
+- **Эргономика UX:** плотные таблицы данных, `font-mono tabular-nums`, выравнивание чисел по правому краю.
 - **Кросс-платформенные хоткеи:** поддержка `Cmd+K` / `Ctrl+K` для палитры команд и `Cmd+B` / `Ctrl+B` для сворачивания сайдбара.
 - **Обязательные состояния экрана:** готовая реализация 4 состояний (Success, Loading скелетон, Empty с CTA, Error с повтором).
 - **Пакетные действия и курсор:** чекбоксы строк, тулбар действий и интерфейс курсорной пагинации.
@@ -19,5 +19,5 @@ npm install
 npm run dev
 
 # Проверка инженерного бюджета утилитой budget-check
-node ../../skills/web-ultimate-builder/scripts/budget-check.mjs src/App.tsx
+node ../../skills/pipeline/builder/scripts/budget-check.mjs src/App.tsx
 ```

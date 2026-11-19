@@ -22,7 +22,7 @@ export default function App() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Закон Operate App: синхронизация поискового запроса и фильтров с URLSearchParams
+  // Закон UX: синхронизация поискового запроса и фильтров с URLSearchParams
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get('q');

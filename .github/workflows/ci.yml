@@ -23,3 +23,21 @@ jobs:
 
       - name: Валидация всей коллекции
         run: npm run validate
+
+      - name: Проверка служебного состояния
+        run: npm run state
+
+      - name: Проверка отставания состояния от кода
+        run: npm run state:drift:strict
+
+      - name: Проверка карты контекста
+        run: npm run context:check
+
+      - name: Оценка триггеров
+        run: npm run evals
+
+      - name: Тесты вспомогательных скриптов
+        run: npm run test:scripts
+
+      - name: Тест проверки состояния
+        run: npm run test:state

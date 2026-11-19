@@ -18,5 +18,5 @@ npm install
 npm run dev
 
 # Проверка инженерного бюджета утилитой budget-check
-node ../../skills/web-ultimate-builder/scripts/budget-check.mjs index.html
+node ../../skills/pipeline/builder/scripts/budget-check.mjs index.html
 ```
