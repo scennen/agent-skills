@@ -27,8 +27,8 @@
 
 ## 🔄 Что в работе
 
-1. Полный набор проверок `npm run ci`.
-2. Коммит и push ветки `release/2.4.0`.
+1. Pull request из `release/2.4.0` в `main`.
+2. Ревью переноса remote `v1.22.0`.
 
 ## 🚫 Что заблокировано
 
@@ -37,9 +37,9 @@
 
 ## ▶️ Следующий шаг
 
-1. Прогнать `npm run ci` на Node.js 26.
-2. Закоммитить и запушить ветку `release/2.4.0`.
-3. Открыть pull request по ссылке `https://github.com/scennen/agent-skills/pull/new/release/2.4.0`.
+1. Открыть pull request по ссылке `https://github.com/scennen/agent-skills/compare/main...release/2.4.0?expand=1`.
+2. Провести ревью и слить ветку в `main`.
+3. После слияния обновить `PROJECT-STATE.md` и удалить ветку.
 
 ## 🗂️ Файлы в работе
 
