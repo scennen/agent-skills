@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Good Fixture Test</title>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    .good-trans {
+      transition: transform 150ms ease-out, opacity 150ms ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="transition-transform duration-150">Правильный переход</div>
+
+  <button class="outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+    Доступная кнопка
+  </button>
+
+  <img src="avatar.png" width="48" height="48" alt="Аватар пользователя">
+
+  <a href="/dashboard">Перейти в дашборд</a>
+
+  <!-- Правильная формула: R_outer (16px) = R_inner (8px) + Padding (8px) -->
+  <div class="rounded-2xl p-2">
+    <div class="rounded-lg">Корректное вложенное скругление</div>
+  </div>
+
+  <p>Редактор форматирует текст за две секунды.</p>
+
+  <button>Собрать палитру</button>
+</body>
+</html>

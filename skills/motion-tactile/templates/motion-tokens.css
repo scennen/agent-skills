@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Motion Tactile: Motion Tokens (v1.1)
+   Ready CSS kinematic variables: durations, curves, tactile press feedback.
+   Rules: animate only transform and opacity; exit faster than enter (~0.8x).
+   ========================================================================== */
+
+:root {
+  /* Durations — Axioms #2 and #15 */
+  --duration-instant: 0ms;      /* keyboard actions: zero animation */
+  --duration-micro: 120ms;      /* micro feedback: hover and focus states */
+  --duration-fast: 180ms;       /* exit duration (~0.8x of 250ms entrance) */
+  --duration-base: 250ms;       /* standard entrance: modals and popovers */
+  --duration-story: 400ms;      /* story accents: onboarding and celebration */
+
+  /* Easing curves — Axioms #1 and #9 */
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);   /* enter: fast start, smooth settle */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);  /* in-viewport repositioning */
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);   /* exit: accelerates out cleanly */
+
+  /* Tactile feedback — Axiom #4 */
+  --press-scale: 0.97;
+
+  /* Cascade stagger — Axiom #3 */
+  --stagger-step: 30ms;
+
+  /* Composite transition helper — replaces banned transition: all */
+  --transition-composite:
+    transform var(--duration-base) var(--ease-snappy),
+    opacity var(--duration-base) var(--ease-snappy);
+
+  /* Springs (for JS animation engines: Framer Motion / GSAP) */
+  --spring-stiffness: 400;
+  --spring-damping: 32;
+  --spring-mass: 0.8;
+
+  /* Popover entrance — Axiom #10: never scale from zero */
+  --enter-scale-from: 0.95;
+  --enter-offset-from: 8px;
+
+  /* Spring curve via CSS linear() interpolation */
+  --ease-spring-button: linear(
+    0,
+    0.55 10%,
+    1.12 30%,
+    0.98 55%,
+    1.01 75%,
+    1
+  );
+}
+
+/* Smooth anchor scrolling gated by user motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom 16px scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-width: 2px;
+}
+
+/* Tactile press feedback on primary buttons — Axiom #4 */
+.btn-primary:not(:disabled),
+button.btn-primary:not(:disabled),
+[role="button"].btn-primary:not([aria-disabled="true"]) {
+  transition: transform var(--duration-micro) var(--ease-snappy);
+}
+
+.btn-primary:not(:disabled):active,
+button.btn-primary:not(:disabled):active,
+[role="button"].btn-primary:active {
+  transform: scale(var(--press-scale));
+}
+
+/* List row stagger — Axiom #3 */
+.stagger-list > * { animation-delay: calc(var(--stagger-step) * var(--i, 0)); }
+
+/* Respect OS reduced-motion accessibility preference (mandatory) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

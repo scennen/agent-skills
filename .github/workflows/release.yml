@@ -1,0 +1,45 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Сборка релиза (тарболлы скиллов + коллекция)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Полная проверка перед релизом
+        run: npm run ci
+
+      - name: Сборка тарболлов
+        run: |
+          mkdir -p dist
+          for d in skills/*/; do
+            name=$(basename "$d")
+            tar -czf "dist/${name}.tar.gz" -C skills "$name"
+          done
+          tar -czf dist/agent-skills-all.tar.gz skills starters scripts README.md CHANGELOG.md LICENSE AGENTS.md package.json
+          (cd dist && sha256sum *.tar.gz > SHA256SUMS.txt)
+          ls -la dist
+
+      - name: Создание GitHub Release из тега
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          NOTES=$(python3 - <<PY
+          import re, sys
+          c = open('CHANGELOG.md', encoding='utf-8').read()
+          m = re.search(r'## \[([^\]]+)\][^\n]*\n(.*?)(?=\n## \[|\Z)', c, re.S)
+          print(m.group(0) if m else 'См. CHANGELOG.md')
+          PY
+          )
+          gh release create "$TAG" dist/*.tar.gz dist/SHA256SUMS.txt --title "$TAG" --notes "$NOTES"

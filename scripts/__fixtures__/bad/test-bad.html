@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Bad Fixture Test</title>
+  <style>
+    .bad-trans {
+      transition: height 200ms ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- bad: transition-all class -->
+  <div class="transition-all">All transition</div>
+
+  <!-- bad: focus-removed without ring -->
+  <button class="outline-none">Outline removed</button>
+
+  <!-- bad: img-size missing -->
+  <img src="avatar.png" alt="User avatar">
+
+  <!-- bad: img-size-fake (1x1 bypass) -->
+  <img src="spacer.png" width="1" height="1" alt="Spacer">
+
+  <!-- bad: img-alt missing -->
+  <img src="banner.png" width="800" height="400">
+
+  <!-- bad: empty-link -->
+  <a href="#">Пустая ссылка</a>
+
+  <!-- bad: placeholder -->
+  <p>TODO: добавить реальное описание</p>
+  <p>Item 1</p>
+
+  <!-- bad: empty-handler -->
+  <button onClick={() => {}}>Пустой клик</button>
+
+  <!-- bad: blur-blob -->
+  <div class="blur-3xl">Цветное размытое пятно</div>
+
+  <!-- bad: animate-unapproved -->
+  <div class="animate-bounce">Бесконечная прыгающая кнопка</div>
+
+  <!-- bad: nested-radii violation (R_inner >= R_outer) -->
+  <div class="rounded-sm p-4">
+    <div class="rounded-2xl">Неверное вложенное скругление</div>
+  </div>
+
+  <!-- bad: prose-slop -->
+  <p>Мы революционизируем бизнес под ключ в современном мире.</p>
+
+  <!-- bad: banned-cta -->
+  <button>Начать</button>
+</body>
+</html>

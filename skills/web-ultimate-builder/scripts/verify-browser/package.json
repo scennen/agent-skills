@@ -1,0 +1,14 @@
+{
+  "name": "verify-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated live DOM verification and accessibility audit via Playwright and Axe Core",
+  "scripts": {
+    "audit": "node verify-browser.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "playwright": "^1.49.1"
+  }
+}

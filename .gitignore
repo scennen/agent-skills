@@ -1,0 +1,16 @@
+node_modules/
+.env*
+temp-*/
+*.log
+*.tgz
+
+# OS system files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Generated verification, design memory, and eval outputs
+.verify/
+.design/
+evals/out/
+

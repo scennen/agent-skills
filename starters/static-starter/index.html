@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftStatic — OKLCH Landing Page Starter</title>
+  <meta name="description" content="Production landing page starter built with HTML5 and Tailwind CSS. Enforces WCAG AA contrast, 375px responsiveness, and tactile controls." />
+  <link rel="stylesheet" href="/src/design-tokens.css" />
+  <style>
+    h1, h2, h3 { text-wrap: balance; }
+  </style>
+</head>
+<body class="bg-bg text-text-main antialiased selection:bg-accent selection:text-accent-contrast min-h-screen flex flex-col">
+  <!-- Site header -->
+  <header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2 font-semibold tracking-tight text-text-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner p-1">
+        <span class="w-7 h-7 rounded-inner bg-accent flex items-center justify-center text-accent-contrast font-bold text-sm">C</span>
+        <span>CraftStatic</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-text-muted" aria-label="Primary navigation">
+        <a href="#features" class="hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner px-2 py-1">Architecture</a>
+        <a href="#pricing" class="hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner px-2 py-1">Pricing</a>
+        <a href="#faq" class="hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-inner px-2 py-1">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="search-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-text-muted bg-surface-subtle border border-border rounded-inner hover:text-text-main transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span>Search</span>
+          <kbd id="search-kbd" class="px-1.5 py-0.5 text-[10px] bg-surface rounded border border-border">Ctrl K</kbd>
+        </button>
+
+        <a href="#pricing" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-4 py-2 text-sm font-medium rounded-inner bg-accent text-accent-contrast hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+          View Plan
+        </a>
+
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center min-h-[44px] min-w-[44px] rounded-inner border border-border text-text-main hover:bg-surface-subtle active:scale-[0.97] transition-[transform,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-4 space-y-3">
+      <a href="#features" class="block min-h-[44px] py-2 text-sm font-medium text-text-main hover:text-accent">Architecture</a>
+      <a href="#pricing" class="block min-h-[44px] py-2 text-sm font-medium text-text-main hover:text-accent">Pricing</a>
+      <a href="#faq" class="block min-h-[44px] py-2 text-sm font-medium text-text-main hover:text-accent">FAQ</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section id="hero" class="max-w-6xl mx-auto px-4 pt-16 pb-20 md:pt-24 md:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-mono uppercase tracking-wider rounded-full bg-surface-subtle border border-border text-text-muted">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            Static Starter v1.0
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-text-main leading-tight">
+            Launch a verified OKLCH landing page in five minutes
+          </h1>
+
+          <p class="text-base sm:text-lg text-text-muted max-w-xl leading-relaxed">
+            Checks WCAG AA contrast, locks 16px input sizing on iOS, and enforces 44px touch targets.
+          </p>
+
+          <form id="lead-form" class="flex flex-col sm:flex-row gap-3 pt-2 max-w-md">
+            <input
+              id="lead-email"
+              type="email"
+              placeholder="Enter your work email"
+              required
+              aria-label="Work email to request starter access"
+              class="flex-grow min-h-[44px] px-3.5 py-2 text-base rounded-inner border border-border bg-surface text-text-main placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            />
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-5 py-2 text-sm font-medium rounded-inner bg-accent text-accent-contrast hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Request Access
+            </button>
+          </form>
+          <p id="form-status" class="hidden text-xs font-medium text-accent" role="status"></p>
+        </div>
+
+        <!-- Live HTML UI preview instead of static mockup -->
+        <div class="lg:col-span-5">
+          <div class="p-5 rounded-outer border border-border bg-surface shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-border pb-3">
+              <span class="text-xs font-mono uppercase text-text-muted">Live UI Module</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-accent/10 text-accent font-medium">Active</span>
+            </div>
+            <div class="space-y-3">
+              <div class="p-3 rounded-inner bg-surface-subtle border border-border flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-medium">Code Budget Gate</div>
+                  <div class="text-xs text-text-muted">Checked across 14 static rules</div>
+                </div>
+                <span class="text-sm font-mono font-medium text-accent">0 errors</span>
+              </div>
+              <div class="p-3 rounded-inner bg-surface-subtle border border-border flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-medium">Mobile Touch Targets</div>
+                  <div class="text-xs text-text-muted">Coarse pointer accessibility</div>
+                </div>
+                <span class="text-sm font-mono font-medium text-accent">44x44px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento Grid -->
+    <section id="features" class="max-w-6xl mx-auto px-4 py-16 border-t border-border">
+      <div class="space-y-3 mb-10 max-w-xl">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text-main">Engineered precision across every component</h2>
+        <p class="text-sm sm:text-base text-text-muted">Every interface rule runs through static checks with zero guesswork.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 p-6 rounded-outer border border-border bg-surface flex flex-col justify-between gap-6">
+          <div class="space-y-2">
+            <span class="text-xs font-mono uppercase text-accent">Optical Geometry</span>
+            <h3 class="text-xl font-semibold text-text-main">Concentric radii: R_outer = R_inner + Padding</h3>
+            <p class="text-sm text-text-muted leading-relaxed">
+              The outer shell uses a 16px radius, 8px inner padding, and an 8px nested card corner.
+            </p>
+          </div>
+          <div class="p-4 rounded-inner bg-surface-subtle border border-border font-mono text-xs flex items-center justify-between">
+            <span>--radius-outer: calc(8px + 8px)</span>
+            <span class="text-accent font-semibold">16px</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 grid grid-cols-1 gap-6">
+          <div class="p-5 rounded-outer border border-border bg-surface space-y-2">
+            <h3 class="text-base font-semibold text-text-main">Compositor CSS without layout shifts</h3>
+            <p class="text-sm text-text-muted leading-relaxed">Forbidding <code class="text-xs bg-surface-subtle px-1 py-0.5 rounded">transition: all</code> keeps animations at smooth frame rates.</p>
+          </div>
+          <div class="p-5 rounded-outer border border-border bg-surface space-y-2">
+            <h3 class="text-base font-semibold text-text-main">Protection against iOS Safari zoom</h3>
+            <p class="text-sm text-text-muted leading-relaxed">All text inputs stay at 16px or above so Safari preserves viewport zoom.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Plan -->
+    <section id="pricing" class="max-w-6xl mx-auto px-4 py-16 border-t border-border">
+      <div class="space-y-3 mb-10 max-w-xl">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text-main">Transparent open pricing</h2>
+        <p class="text-sm sm:text-base text-text-muted">Currency totals format deterministically via standard Intl.NumberFormat.</p>
+      </div>
+
+      <div class="max-w-md p-6 rounded-outer border border-accent bg-surface shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-semibold">Core Kit</span>
+          <span class="px-2.5 py-0.5 text-xs rounded-full bg-accent text-accent-contrast font-medium">MIT License</span>
+        </div>
+        <div class="text-3xl font-bold tracking-tight tabular-nums">
+          <span id="starter-price">$0</span> <span class="text-sm font-normal text-text-muted">/ open source</span>
+        </div>
+        <ul class="space-y-3 text-sm text-text-muted">
+          <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> OKLCH tokens with sRGB fallbacks</li>
+          <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Semantic HTML5 landmarks</li>
+          <li class="flex items-center gap-2"><span class="text-accent font-bold">✓</span> Passes budget-check with exit 0</li>
+        </ul>
+        <a href="#hero" class="block text-center min-h-[44px] min-w-[44px] py-2.5 text-sm font-medium rounded-inner bg-accent text-accent-contrast hover:bg-accent-hover active:scale-[0.97] transition-[transform,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          Go to Access Form
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-6xl mx-auto px-4 py-16 border-t border-border">
+      <h2 class="text-2xl font-semibold tracking-tight text-text-main mb-6">Frequently Asked Questions</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-5 rounded-outer border border-border bg-surface space-y-2">
+          <h3 class="text-base font-semibold text-text-main">Does the build require external CDNs?</h3>
+          <p class="text-sm text-text-muted">No. Vite and Tailwind CSS compile styles locally.</p>
+        </div>
+        <div class="p-5 rounded-outer border border-border bg-surface space-y-2">
+          <h3 class="text-base font-semibold text-text-main">How does quick search handle layouts?</h3>
+          <p class="text-sm text-text-muted">The listener reads event.code for KeyK across every keyboard layout.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border bg-surface py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
+      <span>© 2026 CraftStatic. MIT License.</span>
+      <div class="flex gap-4">
+        <a href="#faq" class="hover:text-text-main transition-colors">Privacy &amp; FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Dialog -->
+  <dialog id="search-dialog" aria-label="Quick page search" class="rounded-outer border border-border bg-surface text-text-main p-0 w-full max-w-md shadow-xl backdrop:bg-black/40">
+    <div class="p-4 border-b border-border flex items-center justify-between gap-2">
+      <input id="search-input" type="search" aria-label="Search query" placeholder="Jump to section..." class="w-full text-base bg-transparent focus-visible:outline-none text-text-main" />
+      <button id="search-close" type="button" class="min-h-[44px] min-w-[44px] px-2 text-xs font-mono text-text-muted rounded-inner hover:bg-surface-subtle">ESC</button>
+    </div>
+    <div class="p-2 flex flex-col text-sm">
+      <a href="#features" onclick="document.getElementById('search-dialog').close()" class="min-h-[44px] flex items-center px-3 rounded-inner hover:bg-surface-subtle">Architecture &amp; Bento Grid</a>
+      <a href="#pricing" onclick="document.getElementById('search-dialog').close()" class="min-h-[44px] flex items-center px-3 rounded-inner hover:bg-surface-subtle">Pricing &amp; License</a>
+      <a href="#faq" onclick="document.getElementById('search-dialog').close()" class="min-h-[44px] flex items-center px-3 rounded-inner hover:bg-surface-subtle">Frequently Asked Questions</a>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/**
+ * design-tokens.css
+ * Design system tokens in the modern OKLCH color space.
+ * Supports adaptive density and touch target sizing via @media (pointer: coarse).
+ */
+
+@layer base {
+  :root {
+    --row-h: 32px;   /* desktop: dense tables */
+    --hit:   32px;
+    /* Palette: Neutral + Accent */
+    --color-bg: oklch(0.985 0.002 247.5);
+    --color-surface: oklch(1 0 0);
+    --color-surface-subtle: oklch(0.96 0.005 247.5);
+    --color-border: oklch(0.91 0.01 247.5);
+    --color-text-main: oklch(0.18 0.02 247.5);
+    --color-text-muted: oklch(0.48 0.02 247.5);
+
+    /* Accent color (Brand Action) */
+    --color-accent: oklch(0.50 0.18 152);
+    --color-accent-hover: oklch(0.48 0.18 152);
+    --color-accent-contrast: oklch(0.99 0 0);
+
+    /* Optical border radius geometry */
+    --radius-inner: 8px;
+    --radius-outer: calc(var(--radius-inner) + 8px); /* 16px */
+
+    /* Default interactive zones (mouse / fine pointer) */
+    --touch-target-min: 36px;
+    --touch-padding-y: 8px;
+  }
+
+  /* Dark mode via prefers-color-scheme */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: oklch(0.14 0.02 247.5);
+      --color-surface: oklch(0.18 0.02 247.5);
+      --color-surface-subtle: oklch(0.22 0.02 247.5);
+      --color-border: oklch(0.28 0.02 247.5);
+      --color-text-main: oklch(0.98 0.005 247.5);
+      --color-text-muted: oklch(0.68 0.02 247.5);
+
+      --color-accent: oklch(0.65 0.18 152);
+      --color-accent-hover: oklch(0.72 0.18 152);
+      --color-accent-contrast: oklch(0.12 0.02 247.5);
+    }
+  }
+
+  /* Adaptive density for touch screens: minimum 44x44px hit areas */
+  @media (pointer: coarse) {
+    :root {
+      --row-h: 48px;
+      --hit:   44px;  /* frontend-craft touch floor */
+      --touch-target-min: 44px;
+      --touch-padding-y: 12px;
+    }
+  }
+
+  /* sRGB fallback for browsers without OKLCH support */
+  @supports not (color: oklch(0 0 0)) {
+    :root {
+      --color-bg: #f8fafc;
+      --color-surface: #ffffff;
+      --color-surface-subtle: #f1f5f9;
+      --color-border: #e2e8f0;
+      --color-text-main: #0f172a;
+      --color-text-muted: #64748b;
+      --color-accent: #059669;
+      --color-accent-hover: #047857;
+      --color-accent-contrast: #ffffff;
+    }
+  }
+}
+
+
+/* Interactive target and row sizing driven by density tokens */
+.btn, .row-action { min-block-size: var(--hit); }
+tr { block-size: var(--row-h); }
+
+/* Respect system reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

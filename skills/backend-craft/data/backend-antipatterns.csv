@@ -1,0 +1,13 @@
+id,area,severity,bad,good,why,detect,stacks
+BE-001,db,blocker,"OFFSET 50000 LIMIT 50","WHERE (created_at, id) < (:time, :id)","OFFSET scans and discards all preceding rows, degrading query latency from 2ms to 2000ms","regex","*"
+BE-002,db,blocker,"public table without RLS","ALTER TABLE ... ENABLE ROW LEVEL SECURITY + access policy","Public tables without RLS expose rows to direct reads and writes from any API client","sql","supabase,postgres"
+BE-003,concurrency,blocker,"UPDATE balance = balance - 100 without transaction","SELECT ... FOR UPDATE or atomic CHECK (balance >= 0)","A race condition on rapid double clicks overdraws the balance below zero","regex","*"
+BE-004,authz,blocker,"findUnique({where:{id}})","findFirst({where:{id,userId:session.userId}})","IDOR vulnerability lets any signed-in user read or modify another user's record by ID","regex+test","*"
+BE-005,idempotency,blocker,"payment mutation without Idempotency-Key","verify key inside processed_events table","Mobile network timeouts and retries cause duplicate charges","regex","*"
+BE-006,queries,blocker,"query inside loop for (const x of list) await db...","batch fetch WHERE id = ANY(:ids) or DataLoader","An N+1 burst of database roundtrips exhausts the connection pool","regex","*"
+BE-007,pricing,blocker,"price taken from request body req.body.price","calculate order price strictly on server from DB catalog","Attackers tamper with payloads to buy expensive items for 1 cent","test","*"
+BE-008,types,blocker,"FLOAT or REAL for currency amounts","NUMERIC(15,2) or integer BIGINT minor units (cents/kopecks)","Floating-point representation errors accumulate balance discrepancies over time","regex","*"
+BE-009,errors,warn,"res.status(400).send('Error')","RFC 7807 application/problem+json","Unstructured error strings break client parsers and UI state mapping","regex","*"
+BE-010,jobs,warn,"long background tasks inside HTTP request","async job queue or Transactional Outbox pattern","Triggers 504 Gateway Timeout errors and drops jobs on server restart","regex","*"
+BE-011,db,warn,"foreign key without supporting index","CREATE INDEX ON child_table(fk_column)","Causes slow JOIN queries and full table locks on parent row deletion","sql","postgres"
+BE-012,concurrency,warn,"direct UPDATE without entity version check","WHERE id = :id AND version = :client_version","Lost Update: the last writer silently overwrites concurrent edits from teammates","regex","*"

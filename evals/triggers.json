@@ -1,0 +1,372 @@
+{
+  "asset-pipeline": {
+    "should": [
+      "Optimize heavy images into responsive AVIF and WebP",
+      "Verify media licenses and sources in assets/manifest.json",
+      "Control image weight within LCP budgets"
+    ],
+    "should_not": [
+      "Write PostgreSQL billing transaction with SELECT FOR UPDATE",
+      "Add Cmd+K quick search to SaaS dashboard",
+      "Run strict product idea interview with grill-me"
+    ]
+  },
+  "backend-craft": {
+    "should": [
+      "Design PostgreSQL database schema for billing",
+      "Fix N+1 slow queries with cursor pagination",
+      "Configure RFC 7807 errors and mutation idempotency"
+    ],
+    "should_not": [
+      "Animate modal popover spring transition",
+      "Write landing page offer for coffee shop",
+      "Fix mobile touch targets and CLS layout shift"
+    ]
+  },
+  "code-janitor": {
+    "should": [
+      "clean up the codebase and remove unused dead code",
+      "simplify complex logic and reduce duplication",
+      "find unused dependencies and dead files"
+    ],
+    "should_not": [
+      "design PostgreSQL schema with RLS",
+      "build a landing page hero section"
+    ]
+  },
+  "code-quality-review": {
+    "should": [
+      "Review pull request diff across quality axes",
+      "Refactor complex module into deep module architecture",
+      "Verify test quality and discrimination using TDD RED-GREEN"
+    ],
+    "should_not": [
+      "Build conversion landing page with SEO meta tags",
+      "Optimize images into responsive AVIF and WebP",
+      "Draw Mermaid flowchart and tabular ERD"
+    ]
+  },
+  "code-review-craft": {
+    "should": [
+      "review this pull request before merging",
+      "check the diff changes for issues and risks",
+      "which priority zones should we check in code review"
+    ],
+    "should_not": [
+      "generate a docx report",
+      "run OKLCH contrast check"
+    ]
+  },
+  "context-craft": {
+    "should": [
+      "check the skill catalog description token budget",
+      "how to shorten agent instructions without losing rules",
+      "design progressive disclosure context layers"
+    ],
+    "should_not": [
+      "create a git commit message",
+      "configure Prometheus alerts"
+    ]
+  },
+  "debug-triage": {
+    "should": [
+      "Find bug root cause and failing test",
+      "Diagnose build failure or flaky error",
+      "Isolate regression and write RED-GREEN regression test"
+    ],
+    "should_not": [
+      "Select OKLCH color palette and Google Fonts",
+      "Draw Mermaid architecture diagram and ERD",
+      "Generate Word docx report or Excel xlsx"
+    ]
+  },
+  "dep-hygiene": {
+    "should": [
+      "audit dependency licenses and supply-chain risks",
+      "check for outdated or vulnerable npm packages",
+      "check dependencies and lockfile integrity"
+    ],
+    "should_not": [
+      "draw an architecture sequence diagram",
+      "write a product requirements spec"
+    ]
+  },
+  "design-intelligence": {
+    "should": [
+      "Pick OKLCH color palette for fintech",
+      "Choose Google Fonts typography pair with Cyrillic",
+      "Find product design archetype and icon style"
+    ],
+    "should_not": [
+      "Write PostgreSQL database migration with foreign keys",
+      "Audit cookie security headers and RLS policies",
+      "Implement payment webhook signature and idempotency"
+    ]
+  },
+  "diagram-architecture": {
+    "should": [
+      "Draw service architecture diagram in Mermaid or SVG",
+      "Build tabular ERD diagram for data model",
+      "Visualize request flow, queues, and lifecycle"
+    ],
+    "should_not": [
+      "Implement transactional outbox in PostgreSQL",
+      "Fix active:scale tactile button animation",
+      "Generate Excel xlsx spreadsheet with formula recalculation"
+    ]
+  },
+  "diagram-craft": {
+    "should": [
+      "draw a service architecture diagram",
+      "generate an erDiagram for the subscription schema",
+      "create a sequence diagram for checkout"
+    ],
+    "should_not": [
+      "audit SQL migrations for RLS",
+      "write unit tests for billing"
+    ]
+  },
+  "discovery-scout": {
+    "should": [
+      "research the idea and analyze competitors",
+      "should we build a new product, run market discovery",
+      "evaluate product viability signals before coding"
+    ],
+    "should_not": [
+      "fix a failing unit test",
+      "drive the task from idea to build by process"
+    ]
+  },
+  "doc-sync": {
+    "should": [
+      "проверь дрейф документации и ссылки в README",
+      "актуализируй README и синхронизируй версии",
+      "doc drift: package.json против CHANGELOG"
+    ],
+    "should_not": [
+      "убери мёртвый код и дубликаты",
+      "протестируй API",
+      "оформи release notes"
+    ]
+  },
+  "docs-and-mcp": {
+    "should": [
+      "Build MCP server tools with Zod schemas",
+      "Generate PDF or Word docx office report",
+      "Create Excel xlsx spreadsheet with LibreOffice formula recalculation"
+    ],
+    "should_not": [
+      "Animate modal popover with spring transition",
+      "Grill me on product idea with decision tree",
+      "Fix page layout shift and CLS spikes"
+    ]
+  },
+  "document-craft": {
+    "should": [
+      "generate a docx report for the quarterly summary",
+      "build a print-ready pdf document from this text",
+      "create an xlsx spreadsheet with financial formulas"
+    ],
+    "should_not": [
+      "review a TypeScript pull request",
+      "check CSS animations"
+    ]
+  },
+  "frontend-craft": {
+    "should": [
+      "Fix CLS layout shift and Core Web Vitals",
+      "Build WCAG accessible form with 6 UI states",
+      "Configure mobile 44x44px touch targets and ergonomics"
+    ],
+    "should_not": [
+      "Create PostgreSQL billing schema with RLS",
+      "Write conversion landing page offer and meta tags",
+      "Audit leaked API keys and security headers"
+    ]
+  },
+  "git-craft": {
+    "should": [
+      "clean up git history before release",
+      "how to safely revert a commit from main",
+      "split uncommitted changes into conventional commits"
+    ],
+    "should_not": [
+      "generate an xlsx spreadsheet",
+      "run accessibility audit"
+    ]
+  },
+  "grill-me": {
+    "should": [
+      "Grill me with product idea interview",
+      "Grill me with hard decision tree questions",
+      "Check my plan with decision tree questions"
+    ],
+    "should_not": [
+      "Write CSS motion tokens and tactile button animation",
+      "Build conversion landing page with SEO meta tags",
+      "Implement transactional outbox and PostgreSQL schema"
+    ]
+  },
+  "hypothesis-forge": {
+    "should": [
+      "validate demand hypothesis before writing code",
+      "design a smoke test and waitlist experiment",
+      "define continue pivot kill criteria for an idea"
+    ],
+    "should_not": [
+      "write persuasive landing page copy",
+      "configure Docker CI pipeline"
+    ]
+  },
+  "intent-pipeline": {
+    "should": [
+      "Run full pipeline from idea to build",
+      "Split spec into vertical slices and TICKETS.md",
+      "Verify pipeline stages with BRIEF.md and SPEC.md"
+    ],
+    "should_not": [
+      "Pick Google Fonts typography pair",
+      "Check OKLCH color palette contrast",
+      "Optimize hero images into AVIF and WebP"
+    ]
+  },
+  "mcp-builder": {
+    "should": [
+      "напиши MCP-сервер с инструментом для агента",
+      "добавь tools в MCP-сервер по JSON-RPC",
+      "как устроить stdio-транспорт для MCP"
+    ],
+    "should_not": [
+      "спроектируй схему базы данных для биллинга",
+      "проверь безопасность API перед релизом",
+      "напиши обработку вебхука оплаты"
+    ]
+  },
+  "motion-tactile": {
+    "should": [
+      "Add tactile active:scale feedback to buttons",
+      "Fix janky animations using composite transform opacity",
+      "Configure motion tokens, springs, and reduced-motion"
+    ],
+    "should_not": [
+      "Design PostgreSQL database table with indexes",
+      "Write SEO meta tags and Open Graph copy",
+      "Run product idea interview with decision tree"
+    ]
+  },
+  "observe-ops": {
+    "should": [
+      "set up monitoring and alerts for the service",
+      "write a runbook and postmortem template",
+      "define SLOs and structured logging"
+    ],
+    "should_not": [
+      "write a product brief",
+      "generate a Mermaid ERD"
+    ]
+  },
+  "operate-app": {
+    "should": [
+      "Build dense SaaS dashboard table with tabular numbers",
+      "Add Cmd+K quick search and keyboard navigation",
+      "Sync table filters with URL parameters and batch actions"
+    ],
+    "should_not": [
+      "Write landing page marketing offer and SEO tags",
+      "Create spring popover GSAP scroll animation",
+      "Convert PNG images into AVIF and WebP"
+    ]
+  },
+  "persuade-landing": {
+    "should": [
+      "Build conversion landing page for mobile product",
+      "Create conversion landing page offer for course",
+      "Write landing page offer and button copy"
+    ],
+    "should_not": [
+      "Add URL filter sync to SaaS orders table",
+      "Fix header touch target size to 44x44px",
+      "Configure PostgreSQL database transaction and idempotency"
+    ]
+  },
+  "product-analyst": {
+    "should": [
+      "write product requirements and user stories",
+      "define product requirements, KPIs, and analytics",
+      "define user stories and acceptance criteria"
+    ],
+    "should_not": [
+      "check npm audit vulnerabilities",
+      "build a React data table"
+    ]
+  },
+  "prompt-compiler": {
+    "should": [
+      "expand my short prompt into a detailed agent spec",
+      "turn this rough idea into a production prompt",
+      "clarify the task and compile a structured prompt"
+    ],
+    "should_not": [
+      "generate a PDF invoice",
+      "check OKLCH color contrast"
+    ]
+  },
+  "release-conductor": {
+    "should": [
+      "how to safely roll back a deployment and migration",
+      "prepare a pre-release CI/CD gate and checklist",
+      "plan a release rollout, smoke check, and rollback"
+    ],
+    "should_not": [
+      "design a landing page hero",
+      "draw a flowchart diagram"
+    ]
+  },
+  "security-audit": {
+    "should": [
+      "Audit codebase for leaked keys and vulnerabilities",
+      "Audit database RLS policies and admin authorization",
+      "Verify security headers and input validation before release"
+    ],
+    "should_not": [
+      "Choose Google Fonts typography pair for headings",
+      "Add tactile spring hover animation to cards",
+      "Write landing page offer and button copy"
+    ]
+  },
+  "skill-forge": {
+    "should": [
+      "Create new skill using collection anatomy and new-skill.mjs",
+      "Validate frontmatter, local links, and RFC4180 CSV",
+      "Run collection verification pipeline via verify.mjs"
+    ],
+    "should_not": [
+      "Fix mobile header layout shift and CLS",
+      "Write PostgreSQL billing query with cursor pagination",
+      "Compress hero photos into AVIF and WebP"
+    ]
+  },
+  "test-craft": {
+    "should": [
+      "test the service before release",
+      "why are tests missing bugs, audit test quality",
+      "build a regression test pack for billing"
+    ],
+    "should_not": [
+      "write a changelog entry",
+      "pick a color palette"
+    ]
+  },
+  "web-ultimate-builder": {
+    "should": [
+      "Build responsive landing or SaaS app using Craft Floor",
+      "Synthesize design, ergonomics, and micro-interactions for SaaS",
+      "Audit web quality and accessibility with budget-check.mjs"
+    ],
+    "should_not": [
+      "Write C microcontroller firmware over serial port",
+      "Configure Kubernetes cluster ingress manifests",
+      "Build CLI utility for RS-232 COM port"
+    ]
+  }
+}

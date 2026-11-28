@@ -1,0 +1,12 @@
+{
+  "name": "verb_noun",
+  "description": "What the tool does. When to use it. What it does NOT do / when not to call it.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "param": { "type": "string", "description": "Purpose, format, constraints", "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+    },
+    "required": ["param"],
+    "additionalProperties": false
+  }
+}

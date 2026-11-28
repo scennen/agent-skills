@@ -1,0 +1,53 @@
+{
+  "name": "agent-skills",
+  "version": "1.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular skills collection for AI coding agents covering design, code, motion, landing pages, backend, audit, and meta-tools.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scennen/agent-skills.git"
+  },
+  "homepage": "https://github.com/scennen/agent-skills#readme",
+  "bugs": {
+    "url": "https://github.com/scennen/agent-skills/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "claude-code",
+    "antigravity",
+    "codex",
+    "cursor",
+    "design-system",
+    "oklch",
+    "security-audit"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "validate": "node skills/skill-forge/scripts/validate.mjs",
+    "verify:static": "node skills/web-ultimate-builder/scripts/budget-check.mjs starters/static-starter",
+    "verify:browser": "node skills/web-ultimate-builder/scripts/verify-browser/verify-browser.mjs",
+    "verify": "node skills/skill-forge/scripts/verify.mjs",
+    "test:scripts": "node scripts/test-fixtures.mjs && node --test scripts/tests/*.test.mjs",
+    "test:unit": "node --test scripts/tests/*.test.mjs",
+    "ci": "npm run validate && npm run test:scripts && npm run contrast && npm run verify:static && node evals/run.mjs",
+    "release": "node skills/web-ultimate-builder/scripts/budget-check.mjs starters/static-starter --release --strict && npm run verify",
+    "test": "node skills/web-ultimate-builder/scripts/test-skill.mjs",
+    "budget": "node skills/web-ultimate-builder/scripts/budget-check.mjs skills/web-ultimate-builder/examples",
+    "security": "node skills/security-audit/scripts/check.mjs",
+    "gate": "node skills/intent-pipeline/scripts/gate.mjs",
+    "eval": "node skills/skill-forge/scripts/eval-skill.mjs",
+    "prose": "node skills/skill-forge/scripts/prose-check.mjs",
+    "live-dom": "node skills/skill-forge/scripts/live-dom-audit.mjs",
+    "tokens": "node benchmarks/measure-tokens.mjs",
+    "backend-check": "node skills/backend-craft/scripts/backend-check.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "search": "node skills/design-intelligence/scripts/search.mjs",
+    "new-skill": "node skills/skill-forge/scripts/new-skill.mjs",
+    "sync-data": "node skills/skill-forge/scripts/sync-data.mjs"
+  }
+}

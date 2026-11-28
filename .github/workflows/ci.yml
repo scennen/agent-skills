@@ -1,0 +1,28 @@
+name: skills-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    name: Full collection verification and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Master skill integrity test
+        run: npm test
+
+      - name: CI pipeline (validation, unit tests, contrast, starter, evals)
+        run: npm run ci
+
+      - name: Full 13-step verification pipeline
+        run: npm run verify

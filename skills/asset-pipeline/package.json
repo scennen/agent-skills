@@ -1,0 +1,14 @@
+{
+  "name": "asset-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Media optimization pipeline (AVIF, WebP, responsive sizes, and asset license manifest)",
+  "scripts": {
+    "process": "node scripts/assets.mjs",
+    "check": "node scripts/assets.mjs --check"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}
