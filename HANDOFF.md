@@ -6,7 +6,7 @@
 
 | Поле | Значение |
 | :--- | :--- |
-| Дата | 2026-11-19 |
+| Дата | 2026-12-02 |
 | Ветка | `release/2.4.0` |
 | Последний коммит | смотрите `git log -1` |
 | База | remote `v1.22.0` (`114f75e`) слит в ветку |
@@ -23,7 +23,11 @@
 5. Перенесены MCP-сервер, CLI, golden-тесты и release workflow.
 6. `doc-drift.mjs`, `skills-cli.mjs` и MCP-сервер адаптированы к модели юнитов.
 7. `evals/golden/cases.mjs` и `copy-out.mjs` переведены на новые пути.
-8. Версия коллекции поднята до `2.5.0`. Каталог описывает 12 профессий и 31 подразделение.
+8. Bumped collection version to `2.5.0`. Catalog covers 12 professions, 31 units, and 7 EGM subagents.
+9. Created the root `agents/` directory (`intake-scout`, `doubt-critic`, `code-reviewer`, `security-auditor`, `qa-verifier`, `cleanup-scout`, `slice-worker`) using the Elephant–Goldfish Model (EGM).
+10. Added the EGM protocol `skills/pipeline/intent/references/06-egm-and-subagents.md`; updated `04-doubt-gate.md`, `02-stages-detail.md`, `AGENTS.md`, orchestrators, and role skills.
+11. Updated `validate.mjs`, `context-map.mjs`, `state-drift.mjs`, `skills-cli.mjs`, and `agent-skills-mcp` for subagent validation, context mapping, installation, and plugin export.
+12. Added `THIRD-PARTY-NOTICES.md` for third-party MIT notices and updated plugin and npm packaging.
 
 ## 🔄 Что в работе
 
@@ -51,19 +55,23 @@
 | `skills/tech-writer/doc-sync/scripts/doc-drift.mjs` | Дрейф документации по модели юнитов. | готово |
 | `evals/golden/` | Golden-тесты на новых путях. | готово |
 | `mcp/agent-skills-mcp/` | MCP-сервер коллекции. | готово |
-| `scripts/skills-cli.mjs` | CLI установки по профессиям. | готово |
-| `CHANGELOG.md` | Секция `2.5.0`. | готово |
+| `scripts/skills-cli.mjs` | Installer CLI, subagents, and Antigravity plugin export. | ready |
+| `agents/` | 7 subagent profiles using the Elephant–Goldfish Model (EGM). | ready |
+| `skills/pipeline/intent/references/06-egm-and-subagents.md` | Complete EGM (Elephant–Goldfish) and subagent delegation protocol. | ready |
+| `THIRD-PARTY-NOTICES.md` | Third-party MIT notices and methodology attributions. | ready |
+| `CHANGELOG.md` | Section `2.5.0`. | ready |
 
 ## 🧪 Проверки
 
 | Проверка | Команда | Статус |
 | :--- | :--- | :--- |
-| Валидация коллекции | `npm run validate` | пройдено: 12 профессий, 31 подразделение |
+| Валидация коллекции | `npm run validate` | passed: 12 professions, 31 units, 7 subagents |
 | Дрейф документации | `npm run drift` | пройдено |
-| Golden-тесты | `npm run test:golden` | пройдено: 17 из 17 |
-| Оценка триггеров | `npm run evals` | пройдено: 96% |
-| MCP-сервер | `npm run mcp -- --selftest` | пройдено: 7 из 7 |
-| CLI | `node scripts/skills-cli.mjs --selftest` | пройдено: 43 юнита |
+| Golden-тесты | `npm run test:golden` | passed: 19 of 19 |
+| Оценка триггеров | `npm run evals` | passed: 98% (382/390) |
+| MCP-сервер | `npm run mcp -- --selftest` | passed: 10 of 10 |
+| CLI | `node scripts/skills-cli.mjs --selftest` | passed: 43 skills, 7 subagents, plugin |
+| Full verification | `npm run verify` | passed: 11 of 11 |
 
 ## 📝 Правила передачи
 

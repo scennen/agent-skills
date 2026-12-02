@@ -31,3 +31,5 @@
 | Р-14 | 2026-11-19 | Переносить новые скиллы remote `v1.22.0` в существующие профессии. | Пользователь исключил новые профессии из коллекции. | Создать новые профессии под каждый скилл remote. | действует |
 | Р-15 | 2026-11-19 | Сливать remote стратегией `ours`, затем переносить файлы по карте. | 34 конфликта дешевле перенести по явной карте соответствий. | Разрешать конфликты вручную в дереве скиллов. | действует |
 | Р-16 | 2026-11-19 | Проверять дрейф по модели юнитов. | Профессия и подразделение имеют разные файлы frontmatter. | Проверять только плоские каталоги `skills/<name>`. | действует |
+| Р-17 | 2026-12-02 | Store EGM subagent profiles in the root `agents/` directory. | Preserves profession structure, `SKILL.md` description budgets, and standalone per-skill installs. | Place `agents/` inside each `skills/` subdirectory. | active |
+| Р-18 | 2026-12-02 | Maintain third-party MIT notices and methodology attributions in `THIRD-PARTY-NOTICES.md`. | Complies with MIT license terms for CSV catalogs and documents external workflow references. | Keep only the root `LICENSE` file without listing third-party notices. | active |

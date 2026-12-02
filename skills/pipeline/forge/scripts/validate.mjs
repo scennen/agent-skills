@@ -30,6 +30,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../../../..');
 const SKILLS_DIR = path.join(ROOT_DIR, 'skills');
+const AGENTS_DIR = path.join(ROOT_DIR, 'agents');
 const CANONICAL_SEARCH = path.join(SKILLS_DIR, 'pipeline/forge/scripts/lib/search.mjs');
 const TRIGGERS_FILE = path.join(ROOT_DIR, 'evals/triggers.json');
 
@@ -94,6 +95,79 @@ function parseFrontmatter(content) {
   if (currentKey) frontmatter[currentKey] = buffer.join(' ').trim();
 
   return frontmatter;
+}
+
+/**
+ * Parses YAML frontmatter for subagent profiles, including lists and nested maps.
+ */
+function parseAgentFrontmatter(content) {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return null;
+
+  const data = {};
+  const lines = match[1].split(/\r?\n/);
+  let currentKey = null;
+  let mode = null; // 'scalar' | 'list' | 'map'
+  let scalarBuf = [];
+
+  const flushScalar = () => {
+    if (currentKey && mode === 'scalar') {
+      data[currentKey] = scalarBuf.join(' ').trim();
+    }
+    scalarBuf = [];
+  };
+
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const listItem = line.match(/^\s+-\s+(.+)$/);
+    if (currentKey && listItem) {
+      if (mode !== 'list') {
+        data[currentKey] = [];
+        mode = 'list';
+      }
+      data[currentKey].push(listItem[1].trim());
+      continue;
+    }
+
+    const mapEntry = line.match(/^\s+([a-zA-Z_-]+):\s*(.*)$/);
+    if (currentKey && mapEntry) {
+      if (mode !== 'map') {
+        data[currentKey] = {};
+        mode = 'map';
+      }
+      const rawVal = mapEntry[2].trim();
+      data[currentKey][mapEntry[1]] = rawVal === 'true' ? true : rawVal === 'false' ? false : rawVal;
+      continue;
+    }
+
+    const folded = line.match(/^\s+(.+)$/);
+    if (currentKey && mode === 'scalar' && folded) {
+      scalarBuf.push(folded[1].trim());
+      continue;
+    }
+
+    const pair = line.match(/^([a-zA-Z_-]+):\s*(.*)$/);
+    if (pair) {
+      flushScalar();
+      currentKey = pair[1];
+      const val = pair[2].trim();
+      if (val === '>-' || val === '|' || val === '>') {
+        mode = 'scalar';
+        scalarBuf = [];
+      } else if (val.startsWith('[') && val.endsWith(']')) {
+        mode = 'list';
+        data[currentKey] = val.slice(1, -1).split(',').map(s => s.trim()).filter(Boolean);
+      } else if (val === '') {
+        mode = 'scalar';
+        scalarBuf = [];
+      } else {
+        mode = 'scalar';
+        scalarBuf = [val];
+      }
+    }
+  }
+  flushScalar();
+  return data;
 }
 
 /** Собирает локальные ссылки на файлы из markdown-текста. */
@@ -424,6 +498,105 @@ function scanStubs(rootDir, unitLabel) {
   }
 }
 
+const VALID_EGM_ROLES = new Set(['elephant', 'goldfish', 'worker']);
+const VALID_AGENT_MODES = new Set(['read-only', 'write-isolated']);
+const VALID_WORKSPACES = new Set(['inherit', 'share', 'branch']);
+const VALID_MODELS = new Set(['flash', 'flash_lite', 'pro', 'inherit']);
+
+function validateAgents(validUnits) {
+  if (!fs.existsSync(AGENTS_DIR)) {
+    warn('agents', 'Directory agents/ not found; skipping subagent profiles.');
+    return 0;
+  }
+
+  console.log('\n🤖 agents/');
+  validateReadme('agents', path.join(AGENTS_DIR, 'README.md'));
+  validateLinks('agents', [path.join(AGENTS_DIR, 'README.md')], AGENTS_DIR);
+
+  const files = fs.readdirSync(AGENTS_DIR)
+    .filter(f => f.endsWith('.md') && f !== 'README.md')
+    .sort();
+
+  if (files.length === 0) {
+    fail('agents', 'Directory agents/ contains no subagent profiles.');
+    return 0;
+  }
+
+  for (const file of files) {
+    const slug = file.replace(/\.md$/, '');
+    const unit = `agents/${slug}`;
+    const fullPath = path.join(AGENTS_DIR, file);
+    const content = fs.readFileSync(fullPath, 'utf-8');
+    const fm = parseAgentFrontmatter(content);
+
+    if (!fm) {
+      fail(unit, 'Missing YAML frontmatter block (--- ... ---).');
+      continue;
+    }
+
+    if (!fm.name || fm.name !== slug) {
+      fail(unit, `frontmatter: name="${fm.name || ''}" must match "${slug}".`);
+    } else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fm.name) || fm.name.length > 64) {
+      fail(unit, `frontmatter: invalid slug "${fm.name}".`);
+    } else {
+      ok(unit, `frontmatter: name="${fm.name}"`);
+    }
+
+    if (!fm.role || typeof fm.role !== 'string' || fm.role.trim().length < 3) {
+      fail(unit, 'frontmatter: missing role field.');
+    }
+
+    if (!VALID_EGM_ROLES.has(fm.egm_role)) {
+      fail(unit, `frontmatter: egm_role="${fm.egm_role || ''}" must be elephant|goldfish|worker.`);
+    }
+
+    if (!VALID_AGENT_MODES.has(fm.mode)) {
+      fail(unit, `frontmatter: mode="${fm.mode || ''}" must be read-only|write-isolated.`);
+    }
+
+    if (!VALID_WORKSPACES.has(fm.workspace)) {
+      fail(unit, `frontmatter: workspace="${fm.workspace || ''}" must be inherit|share|branch.`);
+    }
+
+    if (fm.model && !VALID_MODELS.has(fm.model)) {
+      fail(unit, `frontmatter: model="${fm.model}" must be flash|flash_lite|pro|inherit.`);
+    }
+
+    if (!fm.description || fm.description.length < 40 || fm.description.length > 1024) {
+      fail(unit, 'frontmatter: description must be 40 to 1024 characters.');
+    }
+
+    if (!Array.isArray(fm.skills) || fm.skills.length === 0) {
+      fail(unit, 'frontmatter: specify a non-empty skills list.');
+    } else {
+      for (const s of fm.skills) {
+        if (!validUnits.has(s)) {
+          fail(unit, `frontmatter skills: unknown skill unit "${s}".`);
+        }
+      }
+      ok(unit, `EGM(${fm.egm_role}, ${fm.mode}) · skills: ${fm.skills.join(', ')}`);
+    }
+
+    if (!fm.tools || typeof fm.tools !== 'object') {
+      fail(unit, 'frontmatter: missing tools map (read, write, exec).');
+    } else {
+      for (const flag of ['read', 'write', 'exec']) {
+        if (typeof fm.tools[flag] !== 'boolean') {
+          fail(unit, `frontmatter tools.${flag}: expected boolean true or false.`);
+        }
+      }
+      if (fm.mode === 'read-only' && fm.tools.write !== false) {
+        fail(unit, 'mode="read-only" requires tools.write: false.');
+      }
+    }
+
+    validateLinks(unit, [fullPath], AGENTS_DIR);
+  }
+
+  scanStubs(AGENTS_DIR, 'agents');
+  return files.length;
+}
+
 function main() {
   console.log('🛠️  Pipeline Forge: валидация коллекции скиллов\n');
   console.log(`Корневая папка: ${ROOT_DIR}\n`);
@@ -449,6 +622,7 @@ function main() {
 
   const csvCopies = new Map();
   const professionDescriptions = new Map();
+  const validUnits = new Set();
   let subdivisionCount = 0;
 
   for (const profession of professions) {
@@ -461,6 +635,7 @@ function main() {
       continue;
     }
 
+    validUnits.add(profession);
     const professionMd = fs.readFileSync(professionManifest, 'utf-8');
     const professionFm = parseFrontmatter(professionMd);
     validateFrontmatter(profession, professionFm, profession, null);
@@ -488,6 +663,7 @@ function main() {
       subdivisionCount++;
       const subdivisionDir = path.join(professionDir, subdivision);
       const unit = `${profession}/${subdivision}`;
+      validUnits.add(unit);
       console.log(`\n  🧩 ${unit}/`);
 
       const promptPath = path.join(subdivisionDir, 'PROMPT.md');
@@ -534,8 +710,10 @@ function main() {
     }
   }
 
+  const agentCount = validateAgents(validUnits);
+
   console.log('\n======================================================');
-  console.log(`Профессий: ${professions.length}. Подразделений: ${subdivisionCount}.`);
+  console.log(`Профессий: ${professions.length}. Подразделений: ${subdivisionCount}. Agents: ${agentCount}.`);
   if (errors === 0 && warnings === 0) {
     console.log('🎉 Коллекция валидна: все проверки пройдены.');
   } else if (errors === 0) {

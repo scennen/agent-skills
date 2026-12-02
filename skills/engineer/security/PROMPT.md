@@ -1,7 +1,7 @@
 ---
 name: security
 profession: engineer
-version: 1.1.0
+version: 1.1.1
 description: >-
   Скилл предрелизного аудита безопасности. Ведет 34 правила по каталогу
   data/security-checklist.csv: ключи и база (RLS), авторизация и админка,
@@ -108,3 +108,4 @@ node skills/engineer/security/scripts/check.mjs . --stack=nextjs
 * `engineer/frontend` — серверная валидация форм.
 * `pipeline/forge` — генератор и валидатор коллекции.
 * Мастер `pipeline/builder` — модуль `09-security-and-prelaunch.md` держит те же правила в пайплайне мастера.
+* Subagent `agents/security-auditor.md` — `read-only` EGM audit mode without build chat history. Verifies applicability, runs `check.mjs`, and returns a Before/After fix plan.

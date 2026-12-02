@@ -1,7 +1,7 @@
 ---
 name: intake
 profession: pipeline
-version: 1.0.0
+version: 1.0.1
 description: >-
   Подразделение знакомства с проектом. Сканирует файлы, стек, команды,
   историю Git и планы. Создает черновик PROJECT-STATE.md. Находит пробелы
@@ -102,6 +102,10 @@ description: >-
 | [`architect`](../../architect/SKILL.md) | Следы архитектуры | Решение о границах |
 
 Подразделение не пишет код и не выбирает приоритет. Оно собирает факты и передает их дальше.
+
+### 🤖 Subagent Mode (`agents/intake-scout.md`)
+
+When invoked as an EGM scout, work strictly in `read-only` mode. Do not overwrite `PROJECT-STATE.md` directly: return a structured summary and draft fields to the orchestrator.
 
 ---
 

@@ -12,10 +12,13 @@
     "agent-skills": "scripts/skills-cli.mjs"
   },
   "files": [
+    "agents/",
     "scripts/",
     "skills/",
     "README.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
     "validate": "node skills/pipeline/forge/scripts/validate.mjs",

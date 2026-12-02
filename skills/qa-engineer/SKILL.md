@@ -1,6 +1,6 @@
 ---
 name: qa-engineer
-version: 1.1.0
+version: 1.1.1
 description: >-
   Профессия QA-инженера. Проверяет продукт до релиза: строит стратегию
   тестирования, пишет тест-план и автотесты, ищет дефекты и ведет регрессию.
@@ -109,6 +109,10 @@ description: >-
 | [`tech-writer`](../tech-writer/SKILL.md) | Документацию | Проверку примеров и шагов |
 
 Профессия не чинит код вместо разработчика. Она фиксирует факт и условие сдачи.
+
+### 🤖 Subagent Mode (`agents/qa-verifier.md`)
+
+For independent EGM acceptance verification, invoke `qa-verifier` without development history. The subagent verifies `SPEC.md` criteria and runs `test-scan.mjs` and test suites in `read-only` mode.
 
 ---
 

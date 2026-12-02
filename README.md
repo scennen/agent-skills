@@ -34,22 +34,22 @@
 | **`engineer`** | `2.1.0` | Профессия инженера: код, API, безопасность, ревью, уборка и MCP-серверы. | [`skills/engineer/`](skills/engineer/) |
 | **`frontend`** | `1.0.0` | Планка качества кода: формы, состояния UI, доступность, бюджеты Core Web Vitals, устранение CLS и цикл самопроверки. | [`skills/engineer/frontend/`](skills/engineer/frontend/) |
 | **`backend`** | `2.0.0` | Надежный API: идемпотентность, курсорная пагинация, RFC 7807, транзакции и защита от N+1. | [`skills/engineer/backend/`](skills/engineer/backend/) |
-| **`security`** | `1.1.0` | Предрелизный аудит: 34 проверяемых правила, консольный сканер с exit 1 и отчет Before/After. | [`skills/engineer/security/`](skills/engineer/security/) |
-| **`review`** | `1.0.0` | Код-ревью: риск-зоны первыми, шкала Critical и Nit, вердикты approve и request changes, скан диффа по зонам риска. | [`skills/engineer/review/`](skills/engineer/review/) |
-| **`cleanup`** | `1.1.0` | Уборка кода: сиротские файлы, неиспользуемые экспорты и зависимости, упрощение логики и протокол безопасного удаления. | [`skills/engineer/cleanup/`](skills/engineer/cleanup/) |
+| **`security`** | `1.1.1` | Предрелизный аудит: 34 проверяемых правила, консольный сканер с exit 1 и отчет Before/After. | [`skills/engineer/security/`](skills/engineer/security/) |
+| **`review`** | `1.0.1` | Код-ревью: риск-зоны первыми, шкала Critical и Nit, вердикты approve и request changes, скан диффа по зонам риска. | [`skills/engineer/review/`](skills/engineer/review/) |
+| **`cleanup`** | `1.1.1` | Уборка кода: сиротские файлы, неиспользуемые экспорты и зависимости, упрощение логики и протокол безопасного удаления. | [`skills/engineer/cleanup/`](skills/engineer/cleanup/) |
 | **`mcp`** | `1.1.0` | MCP-серверы: транспорты stdio и HTTP, примитивы tools, resources и prompts, безопасность и упаковка. | [`skills/engineer/mcp/`](skills/engineer/mcp/) |
 
-### ⚙️ `pipeline` — `2.3.0`
+### ⚙️ `pipeline` — `2.4.0`
 
 Процесс отвечает за порядок работы, когда задача выходит за рамки одной профессии. Общий промпт: [`skills/pipeline/SKILL.md`](skills/pipeline/SKILL.md).
 
 | Подразделение | Версия | Описание | Директория |
 | :--- | :---: | :--- | :--- |
-| **`pipeline`** | `2.3.0` | Процесс коллекции: знакомство, интервью, пайплайн, сборка, мета-инструменты, контекст и промпты. | [`skills/pipeline/`](skills/pipeline/) |
-| **`intake`** | `1.0.0` | Знакомство с проектом: сканер файлов и Git, черновик `PROJECT-STATE.md`, карта контекста и передача в `intent`. | [`skills/pipeline/intake/`](skills/pipeline/intake/) |
+| **`pipeline`** | `2.4.0` | Процесс коллекции: знакомство, интервью, пайплайн, сборка, мета-инструменты, контекст и промпты. | [`skills/pipeline/`](skills/pipeline/) |
+| **`intake`** | `1.0.1` | Знакомство с проектом: сканер файлов и Git, черновик `PROJECT-STATE.md`, карта контекста и передача в `intent`. | [`skills/pipeline/intake/`](skills/pipeline/intake/) |
 | **`interview`** | `1.1.0` | Жесткое интервью: раунды вопросов, профиль `--quick`, раздел допущений и сбор доказательств. | [`skills/pipeline/interview/`](skills/pipeline/interview/) |
-| **`intent`** | `1.10.0` | Сквозной процесс: 7 стадий, паспорт проекта, 4 профиля, ворота `gate.mjs`, состояние, передача и защита от устаревания. | [`skills/pipeline/intent/`](skills/pipeline/intent/) |
-| **`builder`** | `2.3.1` | Мастер-сборка: полный цикл веб-продукта, 19 модулей знаний, примеры, бюджет-контроль и загрузка по фазам. | [`skills/pipeline/builder/`](skills/pipeline/builder/) |
+| **`intent`** | `1.11.0` | Сквозной процесс: 7 стадий, паспорт проекта, 4 профиля, ворота `gate.mjs`, состояние, передача и защита от устаревания. | [`skills/pipeline/intent/`](skills/pipeline/intent/) |
+| **`builder`** | `2.4.0` | Мастер-сборка: полный цикл веб-продукта, 19 модулей знаний, примеры, бюджет-контроль и загрузка по фазам. | [`skills/pipeline/builder/`](skills/pipeline/builder/) |
 | **`forge`** | `2.0.0` | Станок коллекции: генератор каркасов профессий и подразделений, валидатор, синхронизатор данных и оценщик триггеров. | [`skills/pipeline/forge/`](skills/pipeline/forge/) |
 | **`context`** | `1.0.0` | Инжиниринг контекста: прогрессивное раскрытие, бюджет каталога, навигатор по фазам и eval-дисциплина. | [`skills/pipeline/context/`](skills/pipeline/context/) |
 | **`prompt`** | `1.0.0` | Компилятор промпта: разворачивает сырой запрос в роль, контекст, требования и критерии приемки. | [`skills/pipeline/prompt/`](skills/pipeline/prompt/) |
@@ -83,7 +83,7 @@
 | **`devops/dependencies`** | `1.0.0` | Гигиена зависимостей: инвентарь, exact-пины, уязвимости, лицензии, lockfile и дисциплина добавления. | [`skills/devops/dependencies/`](skills/devops/dependencies/) |
 | **`devops/release`** | `1.1.0` | Релизы и CI/CD: ворота semver, превью-окружения, expand-contract миграции, release notes и откат. | [`skills/devops/release/`](skills/devops/release/) |
 | **`devops/git`** | `1.0.0` | Git-дисциплина: conventional commits, короткие ветки, PR-гигиена, revert и reflog, хуки. | [`skills/devops/git/`](skills/devops/git/) |
-| **`qa-engineer`** | `1.1.0` | Стратегия тестов, тест-план, автотесты, дефекты, регрессия и живой QA-проход перед релизом. | [`skills/qa-engineer/`](skills/qa-engineer/) |
+| **`qa-engineer`** | `1.1.1` | Стратегия тестов, тест-план, автотесты, дефекты, регрессия и живой QA-проход перед релизом. | [`skills/qa-engineer/`](skills/qa-engineer/) |
 | **`qa-engineer/testing`** | `1.3.0` | Матрица рисков, пирамида тестов, качество тестов, CI-гейты, регрессия и TDD-цикл. | [`skills/qa-engineer/testing/`](skills/qa-engineer/testing/) |
 | **`tech-writer`** | `1.1.0` | Документация API, руководства, внутренние регламенты, справки и проверяемые примеры. | [`skills/tech-writer/`](skills/tech-writer/) |
 | **`tech-writer/documents`** | `1.0.0` | Документы без зависимостей: xlsx из CSV, docx, pptx 16:9 и текстовый pdf с самопроверкой. | [`skills/tech-writer/documents/`](skills/tech-writer/documents/) |
@@ -107,6 +107,7 @@ agent-skills/
 │   ├── CONTEXT-MAP.md            # Карта контекста коллекции
 │   └── plans/                    # Брифы, спеки и планы срезов
 ├── .github/workflows/ci.yml      # CI: валидация, состояние, дрейф, карта и evals
+├── agents/                       # 7 subagents using the EGM (Elephant–Goldfish) model
 ├── mcp/agent-skills-mcp/         # MCP-сервер коллекции (stdio, JSON-RPC)
 ├── package.json                  # Команды: npm test, npm run validate, npm run state
 ├── starters/                     # Готовые стартеры проектов
@@ -263,6 +264,26 @@ xcopy /E /I skills\designer %USERPROFILE%\.gemini\config\skills\designer
 
 Агент сначала читает `SKILL.md` профессии. Затем агент открывает только нужный `PROMPT.md` подразделения.
 
+### 🤖 Subagents & EGM Model (`agents/`)
+
+This collection applies the **EGM (Elephant–Goldfish Model)**: the main orchestrator ("Elephant") designs specifications and owns project state, while isolated subagents without chat history ("Goldfish") review specs across 4 lenses, review code, audit security, and verify quality.
+
+```bash
+# List subagents
+node scripts/skills-cli.mjs agents
+
+# Install skills and subagents together
+node scripts/skills-cli.mjs install --all --with-agents
+
+# Install subagents separately (gemini | claude | cursor | windsurf | codex | local)
+node scripts/skills-cli.mjs install-agents --all --ide claude
+
+# Export a ready-to-use Antigravity plugin (skills + agents + rules)
+node scripts/skills-cli.mjs export-plugin --target .agent/plugins/agent-skills
+```
+
+Details: [`agents/README.md`](agents/README.md) and [`06-egm-and-subagents.md`](skills/pipeline/intent/references/06-egm-and-subagents.md).
+
 ### 3. Проверка целостности
 
 ```bash
@@ -315,4 +336,4 @@ node skills/pipeline/forge/scripts/new-skill.mjs designer/branding \
 
 ## ⚖️ Лицензия
 
-MIT License. Свободно для личного и коммерческого использования.
+MIT License (see [`LICENSE`](LICENSE)). Third-party MIT notices and attributions: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). Free for personal and commercial use.

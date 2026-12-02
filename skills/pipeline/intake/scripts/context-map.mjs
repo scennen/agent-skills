@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../../../..');
 const SKILLS_DIR = path.join(ROOT, 'skills');
+const AGENTS_DIR = path.join(ROOT, 'agents');
 const TARGET = path.join(ROOT, 'docs/CONTEXT-MAP.md');
 const IGNORES = new Set(['node_modules', '.git', 'out', 'coverage', '.cache']);
 
@@ -114,6 +115,37 @@ function professionRows() {
   return rows;
 }
 
+function parseAgentMeta(filePath) {
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const fm = match ? match[1] : '';
+  const egmRole = (fm.match(/^egm_role:\s*([^\s]+)/m) || [])[1] || '—';
+  const mode = (fm.match(/^mode:\s*([^\s]+)/m) || [])[1] || '—';
+  const workspace = (fm.match(/^workspace:\s*([^\s]+)/m) || [])[1] || '—';
+  const skills = [];
+  const skillsBlock = fm.match(/^skills:\s*\r?\n((?:\s+-\s+.+\r?\n?)+)/m);
+  if (skillsBlock) {
+    for (const line of skillsBlock[1].split(/\r?\n/)) {
+      const m = line.match(/^\s+-\s+(.+)$/);
+      if (m) skills.push(m[1].trim());
+    }
+  }
+  return { egmRole, mode, workspace, skills };
+}
+
+function agentRows() {
+  if (!exists(AGENTS_DIR)) return [];
+  return listEntries(AGENTS_DIR)
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.md') && entry.name !== 'README.md')
+    .map((entry) => entry.name)
+    .sort()
+    .map((name) => {
+      const slug = name.replace(/\.md$/, '');
+      const meta = parseAgentMeta(path.join(AGENTS_DIR, name));
+      return `| \`${slug}\` | \`${meta.egmRole}\` | \`${meta.mode}\` | \`${meta.workspace}\` | ${displayNames(meta.skills)} | \`agents/${name}\` |`;
+    });
+}
+
 const entryPoints = [
   ['Правила агента', 'AGENTS.md'],
   ['Состояние проекта', 'PROJECT-STATE.md'],
@@ -121,12 +153,19 @@ const entryPoints = [
   ['Устойчивые решения', 'docs/DECISIONS.md'],
   ['Известные сбои', 'docs/KNOWN-ISSUES.md'],
   ['Карта контекста', 'docs/CONTEXT-MAP.md'],
+  ['Subagents & EGM', 'agents/README.md'],
+  ['EGM Protocol', 'skills/pipeline/intent/references/06-egm-and-subagents.md'],
   ['Триггеры скиллов', 'evals/triggers.json'],
   ['Валидатор коллекции', 'skills/pipeline/forge/scripts/validate.mjs'],
   ['Проверка состояния', 'skills/pipeline/intent/scripts/state-check.mjs'],
   ['Проверка дрейфа', 'skills/pipeline/intent/scripts/state-drift.mjs'],
   ['Сканер проекта', 'skills/pipeline/intake/scripts/scan.mjs']
 ].filter(([, file]) => file === 'docs/CONTEXT-MAP.md' || exists(path.join(ROOT, file)));
+
+const agentRowsList = agentRows();
+const agentsSection = agentRowsList.length > 0
+  ? `\n## 🤖 Subagents (EGM)\n\n| Key | EGM Role | Mode | Workspace | Skills | File |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n${agentRowsList.join('\n')}\n`
+  : '';
 
 const map = `# Карта контекста
 
@@ -144,7 +183,7 @@ const map = `# Карта контекста
 | Ключ | Тип | Промпт | README | Справочники | Скрипты | Шаблоны | Данные | Примеры |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :---: |
 ${professionRows().join('\n')}
-
+${agentsSection}
 ## 🚪 Точки входа
 
 | Задача | Файл |

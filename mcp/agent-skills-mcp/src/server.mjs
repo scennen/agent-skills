@@ -5,13 +5,16 @@
  * Инструменты:
  *   list_skills  {}                                     — каталог скиллов (имя, версия, описание)
  *   load_skill   { name, include_references? }          — SKILL.md (+ references inline)
+ *   list_agents  {}                                     — EGM subagent catalog
+ *   load_agent   { name, include_skills? }              — agents/<name>.md (+ linked skills inline)
  *   run_gate     { gate, root?, args? }                 — allowlist zero-dep гейтов коллекции
  *
- * Ресурсы: skill://<name>/SKILL.md, skill://<name>/README.md, skill://<name>/references/<file>
+ * Ресурсы: skill://<name>/SKILL.md, skill://<name>/README.md, skill://<name>/references/<file>, agent://<name>.md
  *
  * Безопасность: run_gate исполняет ТОЛЬКО скрипты из allowlist (по имени gate),
  * аргументы валидируются regex-ом, root — абсолютный каталог; никакого shell.
  * Каталог скиллов: ../skills относительно репозитория (или AGENT_SKILLS_DIR).
+ * Subagents directory: ../agents relative to repo root (or AGENT_SKILLS_AGENTS_DIR).
  * Запуск: node server.mjs   |   Проверка: node server.mjs --selftest
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -25,6 +28,9 @@ const SRC_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILLS = process.env.AGENT_SKILLS_DIR
   ? path.resolve(process.env.AGENT_SKILLS_DIR)
   : path.resolve(SRC_DIR, '../../../skills');
+const AGENTS = process.env.AGENT_SKILLS_AGENTS_DIR
+  ? path.resolve(process.env.AGENT_SKILLS_AGENTS_DIR)
+  : path.resolve(SRC_DIR, '../../../agents');
 
 const SAFE_NAME = /^[a-z0-9-]{1,60}$/;
 const SAFE_ARG = /^[\w./@=+-]{1,120}$/;            // без пробелов и кавычек
@@ -35,7 +41,10 @@ const GATE_ALLOWLIST = {
   'test-scan':       { script: 'qa-engineer/testing/scripts/test-scan.mjs',       hint: 'node test-scan.mjs <path> [--strict]' },
   'diff-risk-scan':  { script: 'engineer/review/scripts/diff-risk-scan.mjs',      hint: '--files < список > | --base <rev> | --json | --selftest' },
   'budget-check':    { script: 'pipeline/context/scripts/budget-check.mjs',       hint: 'node budget-check.mjs <dir> [--json]' },
-  'dep-audit':       { script: 'devops/dependencies/scripts/dep-audit.mjs',       hint: 'node dep-audit.mjs <root>' }
+  'dep-audit':       { script: 'devops/dependencies/scripts/dep-audit.mjs',       hint: 'node dep-audit.mjs <root>' },
+  'security-check':  { script: 'engineer/security/scripts/check.mjs',             hint: 'node check.mjs <root> [--stack=nextjs|supabase|node|static]' },
+  'doc-drift':       { script: 'tech-writer/doc-sync/scripts/doc-drift.mjs',      hint: 'node doc-drift.mjs <root> [--json]' },
+  'dead-scan':       { script: 'engineer/cleanup/scripts/dead-scan.mjs',          hint: 'node dead-scan.mjs <root> [--json] [--strict]' }
 };
 
 const RESERVED = new Set(['references', 'scripts', 'templates', 'examples', 'data']);
@@ -75,11 +84,52 @@ const frontmatter = (dir) => {
 
 const errOut = (code, message, hint) => ({ content: [{ type: 'text', text: JSON.stringify({ code, message, hint }) }], isError: true });
 
+const listAgents = () => {
+  if (!fs.existsSync(AGENTS)) return [];
+  return fs.readdirSync(AGENTS, { withFileTypes: true })
+    .filter(d => d.isFile() && d.name.endsWith('.md') && d.name !== 'README.md')
+    .map(d => d.name.replace(/\.md$/, ''))
+    .sort();
+};
+
+const agentMeta = (name) => {
+  const raw = fs.readFileSync(path.join(AGENTS, `${name}.md`), 'utf-8');
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const fm = m ? m[1] : '';
+  const role = (fm.match(/^role:\s*(.+)$/m) || [])[1]?.trim() || '?';
+  const egmRole = (fm.match(/^egm_role:\s*([^\s]+)/m) || [])[1] || '?';
+  const mode = (fm.match(/^mode:\s*([^\s]+)/m) || [])[1] || '?';
+  const workspace = (fm.match(/^workspace:\s*([^\s]+)/m) || [])[1] || '?';
+  const skills = [];
+  const block = fm.match(/^skills:\s*\r?\n((?:\s+-\s+.+\r?\n?)+)/m);
+  if (block) for (const l of block[1].split(/\r?\n/)) { const sm = l.match(/^\s+-\s+(.+)$/); if (sm) skills.push(sm[1].trim()); }
+  const desc = (fm.match(/description:\s*>-?\s*\n([\s\S]*?)(?:\n[a-z_-]+:|$)/) || [])[1] || '';
+  return { name, role, egm_role: egmRole, mode, workspace, skills, description: desc.split('\n').map(s => s.trim()).filter(Boolean).join(' ').slice(0, 300) };
+};
+
 const TOOLS = [
   { name: 'list_skills', description: 'Отдаёт каталог скиллов коллекции (имя, версия, краткое описание). Вызывайте перед load_skill.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'load_skill', description: 'Возвращает SKILL.md скилла по имени; include_references=true добавляет тексты references/*.md inline. Уместен для «подключи скилл в контекст» без MCP-ресурсов.', inputSchema: { type: 'object', properties: { name: { type: 'string', description: 'Имя скилла, например «qa-engineer/testing»' }, include_references: { type: 'boolean', description: 'Дописать references inline (по умолчанию false)' } }, required: ['name'] } },
-  { name: 'run_gate', description: 'Запускает zero-dep гейт коллекции из allowlist. gate: plan-watch | test-scan | diff-risk-scan | budget-check | dep-audit. root — абсолютный путь проекта (по умолчанию cwd сервера). args — массив строк без пробелов (например ["--json"], ["--staged"], ["--base","main"]). Возвращает stdout и exit-код.', inputSchema: { type: 'object', properties: { gate: { type: 'string', enum: Object.keys(GATE_ALLOWLIST) }, root: { type: 'string', description: 'Абсолютный путь проекта' }, args: { type: 'array', items: { type: 'string', maxLength: 120 }, maxItems: 8 } }, required: ['gate'] } }
+  { name: 'list_agents', description: 'Returns the EGM subagent catalog (name, egm_role, mode, workspace, skills, description). Call before load_agent.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
+  { name: 'load_agent', description: 'Returns agents/<name>.md; include_skills=true appends linked SKILL.md/PROMPT.md texts inline.', inputSchema: { type: 'object', properties: { name: { type: 'string', description: 'Subagent name, e.g. "doubt-critic"' }, include_skills: { type: 'boolean', description: 'Append linked skill prompts inline (default false)' } }, required: ['name'] } },
+  { name: 'run_gate', description: 'Запускает zero-dep гейт коллекции из allowlist. gate: plan-watch | test-scan | diff-risk-scan | budget-check | dep-audit | security-check | doc-drift | dead-scan. root — абсолютный путь проекта (по умолчанию cwd сервера). args — массив строк без пробелов (например ["--json"], ["--staged"], ["--base","main"]). Возвращает stdout и exit-код.', inputSchema: { type: 'object', properties: { gate: { type: 'string', enum: Object.keys(GATE_ALLOWLIST) }, root: { type: 'string', description: 'Абсолютный путь проекта' }, args: { type: 'array', items: { type: 'string', maxLength: 120 }, maxItems: 8 } }, required: ['gate'] } }
 ];
+
+const loadAgent = (name, includeSkills) => {
+  if (typeof name !== 'string' || !SAFE_NAME.test(name)) return errOut('NOT_FOUND', `subagent "${name}" not found`, 'call list_agents to inspect the catalog');
+  const filePath = path.join(AGENTS, `${name}.md`);
+  if (!fs.existsSync(filePath)) return errOut('NOT_FOUND', `subagent "${name}" not found`, 'call list_agents to inspect the catalog');
+  let out = fs.readFileSync(filePath, 'utf-8');
+  if (includeSkills) {
+    const meta = agentMeta(name);
+    for (const unit of meta.skills) {
+      const dir = unitDir(unit);
+      if (!dir) continue;
+      out += `\n\n===== skills/${unit}/${unitFile(dir)} =====\n\n` + fs.readFileSync(path.join(dir, unitFile(dir)), 'utf-8');
+    }
+  }
+  return { content: [{ type: 'text', text: out.slice(0, 60000) }] };
+};
 
 const skillDir = (name) => unitDir(name);
 
@@ -122,10 +172,20 @@ const resourceList = () => {
     const refs = path.join(dir, 'references');
     if (fs.existsSync(refs)) for (const f of fs.readdirSync(refs).filter(f => f.endsWith('.md')).sort()) out.push({ uri: `skill://${name}/references/${f}`, name: `${name}: references/${f}`, mimeType: 'text/markdown' });
   }
+  for (const name of listAgents()) {
+    out.push({ uri: `agent://${name}.md`, name: `agent: ${name}`, mimeType: 'text/markdown' });
+  }
   return { resources: out };
 };
 
 const resourceRead = (uri) => {
+  const agentMatch = /^agent:\/\/([a-z0-9-]+)\.md$/.exec(uri || '');
+  if (agentMatch) {
+    const filePath = path.join(AGENTS, `${agentMatch[1]}.md`);
+    if (!path.resolve(filePath).startsWith(AGENTS + path.sep)) throw Object.assign(new Error('path traversal'), { code: -32602 });
+    if (!fs.existsSync(filePath)) throw Object.assign(new Error(`resource not found: ${uri}`), { code: -32602 });
+    return { contents: [{ uri, mimeType: 'text/markdown', text: fs.readFileSync(filePath, 'utf-8') }] };
+  }
   const m = /^skill:\/\/([a-z0-9-]+(?:\/[a-z0-9-]+)?)\/(SKILL\.md|PROMPT\.md|README\.md|references\/[a-z0-9._-]+\.md)$/.exec(uri || '');
   if (!m) throw Object.assign(new Error(`resource not found: ${uri}`), { code: -32602 });
   const dir = skillDir(m[1]);
@@ -147,6 +207,10 @@ function handle(method, params) {
       return { content: [{ type: 'text', text: JSON.stringify(skills, null, 2) }] };
     }
     if (name === 'load_skill') return loadSkill(a.name, !!a.include_references);
+    if (name === 'list_agents') {
+      return { content: [{ type: 'text', text: JSON.stringify(listAgents().map(agentMeta), null, 2) }] };
+    }
+    if (name === 'load_agent') return loadAgent(a.name, !!a.include_skills);
     if (name === 'run_gate') return runGate(a.gate, a.root, a.args);
     return errOut('NOT_FOUND', `неизвестный инструмент: ${name}`, 'tools/list покажет доступные');
   }
@@ -184,6 +248,9 @@ async function selftest() {
   send({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'run_gate', arguments: { gate: 'diff-risk-scan', args: ['--selftest'] } } });
   send({ jsonrpc: '2.0', id: 6, method: 'resources/list', params: {} });
   send({ jsonrpc: '2.0', id: 7, method: 'resources/read', params: { uri: 'skill://qa-engineer/testing/PROMPT.md' } });
+  send({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'list_agents', arguments: {} } });
+  send({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'load_agent', arguments: { name: 'doubt-critic', include_skills: true } } });
+  send({ jsonrpc: '2.0', id: 10, method: 'resources/read', params: { uri: 'agent://doubt-critic.md' } });
   await new Promise(r => setTimeout(r, 1500));
   child.stdin.end();
   await new Promise(r => child.on('exit', r));
@@ -191,12 +258,15 @@ async function selftest() {
   const gateOut = byId[5]?.result?.content?.[0]?.text || '';
   const checks = [
     ['initialize', byId[1]?.result?.serverInfo?.name === 'agent-skills-mcp'],
-    ['tools/list=3 инструмента', (byId[2]?.result?.tools || []).length === 3],
+    ['tools/list=5 tools', (byId[2]?.result?.tools || []).length === 5],
     ['list_skills содержит qa-engineer/testing', (byId[3]?.result?.content?.[0]?.text || '').includes('qa-engineer/testing')],
     ['load_skill отдаёт frontmatter', (byId[4]?.result?.content?.[0]?.text || '').includes('name: testing')],
     ['run_gate diff-risk-scan --selftest exit 0', gateOut.includes('"exit":0')],
     ['resources/list непуст', (byId[6]?.result?.resources || []).length > 10],
-    ['resources/read PROMPT.md', (byId[7]?.result?.contents?.[0]?.text || '').includes('name: testing')]
+    ['resources/read PROMPT.md', (byId[7]?.result?.contents?.[0]?.text || '').includes('name: testing')],
+    ['list_agents includes doubt-critic', (byId[8]?.result?.content?.[0]?.text || '').includes('doubt-critic')],
+    ['load_agent returns doubt-critic and pipeline/intent', (byId[9]?.result?.content?.[0]?.text || '').includes('egm_role: goldfish') && (byId[9]?.result?.content?.[0]?.text || '').includes('skills/pipeline/intent/PROMPT.md')],
+    ['resources/read agent://doubt-critic.md', (byId[10]?.result?.contents?.[0]?.text || '').includes('name: doubt-critic')]
   ];
   const failed = checks.filter(([, ok]) => !ok);
   for (const [name, ok] of checks) console.log(`${ok ? '✅' : '❌'} ${name}`);

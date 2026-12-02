@@ -1,7 +1,7 @@
 ---
 name: intent
 profession: pipeline
-version: 1.10.0
+version: 1.11.0
 description: >-
   Пайплайн сборки «сначала вопросы, потом работа». Семь стадий (0–6): паспорт
   проекта с автоанализом репозитория (зрелость, охват, режим, R2-риски), интервью
@@ -31,8 +31,8 @@ PROMPT.md держит сводку. Детали лежат в `references/`. �
 | :--- | :--- |
 | 0 Паспорт и знакомство | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 0) · [03-gates.md](references/03-gates.md) · `scripts/passport.mjs`, `scripts/gate.mjs`, `pipeline/intake` |
 | 1–2 Интервью и прототип | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 1–2) · скилл `pipeline/interview` |
-| 3–4 Спека и план | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 3–4) · [01-rhythm.md](references/01-rhythm.md) (MVP-правила) · [04-doubt-gate.md](references/04-doubt-gate.md) |
-| 5 Сборка | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 5) · [01-rhythm.md](references/01-rhythm.md) («День 2», LEDGER) |
+| 3–4 Спека и план | [02-stages-detail.md](references/02-stages-detail.md) (Стадии 3–4) · [01-rhythm.md](references/01-rhythm.md) (MVP-правила) · [04-doubt-gate.md](references/04-doubt-gate.md) · [06-egm-and-subagents.md](references/06-egm-and-subagents.md) |
+| 5 Сборка | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 5) · [01-rhythm.md](references/01-rhythm.md) («День 2», LEDGER) · [06-egm-and-subagents.md](references/06-egm-and-subagents.md) |
 | 6 Измерение | [02-stages-detail.md](references/02-stages-detail.md) (Стадия 6) · [01-rhythm.md](references/01-rhythm.md) · [object-action.md](references/object-action.md) |
 
 Анти-манифест, карта стадий и сводка лежат в этом файле всегда. Остальное грузится по требованию.
@@ -135,13 +135,29 @@ PROMPT.md держит сводку. Детали лежат в `references/`. �
 
 ---
 
+## 🐘🐟 EGM Model & Subagents
+
+The pipeline separates the **Elephant** (long-context orchestrator) from the **Goldfish** (zero-history subagent). In stages 0–4, the Elephant produces decisions and specs without writing code. Before stage 5, Goldfish reviewers audit artifacts with a clean context.
+
+| Phase | Subagent | Input Passed |
+| :--- | :--- | :--- |
+| Stage 0 (intake) | `agents/intake-scout.md` | Repo root and `passport.mjs` |
+| Stages 3–4 (spec review) | `agents/doubt-critic.md` | Only `SPEC.md`, `BRIEF.md`, and code (no chat) |
+| Stage 5 (parallel slice) | `agents/slice-worker.md` | Single `TICKETS.md` slice in a separate branch |
+| Stages 5–6 (release gates) | `agents/code-reviewer.md`, `agents/security-auditor.md`, `agents/qa-verifier.md` | Diff, spec, and acceptance criteria |
+
+Rules: (1) only the Elephant edits `PROJECT-STATE.md`, `HANDOFF.md`, and `LEDGER.md`; (2) skip subagents for `quick` profile and user interviews; (3) if subagents are unavailable, follow [06-egm-and-subagents.md](references/06-egm-and-subagents.md) in the current session.
+
+---
+
 ## 📚 Справочники скилла
 
 * [01-rhythm.md](references/01-rhythm.md) — ритм работы: «День 2», MVP-контур, `LEDGER.md`, режимы исполнения.
 * [02-stages-detail.md](references/02-stages-detail.md) — полные тексты стадий 0–6 с шаблонами BRIEF, SPEC и TICKETS.
 * [03-gates.md](references/03-gates.md) — исполняемые ворота: команды `passport.mjs` и `gate.mjs` для каждой стадии.
-* [04-doubt-gate.md](references/04-doubt-gate.md) — сомнение перед решением: опровержение допущений на стадиях 3 и 5.
+* [04-doubt-gate.md](references/04-doubt-gate.md) — doubt before decision (EGM Goldfish): challenging assumptions in stages 3 and 5.
 * [05-session-handoff.md](references/05-session-handoff.md) — порядок передачи работы между сессиями.
+* [06-egm-and-subagents.md](references/06-egm-and-subagents.md) — EGM (Elephant–Goldfish) model, 4 Goldfish lenses, and subagent delegation protocol.
 
 ---
 

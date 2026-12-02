@@ -43,7 +43,7 @@
 | `pipeline/context` | Подразделение | `skills/pipeline/context/PROMPT.md` | есть | 4 | `budget-check.mjs` | `context-budget.md` | — | 1 |
 | `pipeline/forge` | Подразделение | `skills/pipeline/forge/PROMPT.md` | есть | — | `eval-skill.mjs`, `live-dom-audit.mjs`, `new-skill.mjs`, `prose-check.mjs`, `sync-data.mjs`, `validate.mjs`, `verify.mjs` | — | — | — |
 | `pipeline/intake` | Подразделение | `skills/pipeline/intake/PROMPT.md` | есть | 1 | `context-map.mjs`, `scan.mjs` | — | — | — |
-| `pipeline/intent` | Подразделение | `skills/pipeline/intent/PROMPT.md` | есть | 6 | `gate.mjs`, `passport.mjs`, `state-check.mjs`, `state-drift.mjs` | `DECISIONS.md`, `HANDOFF.md`, `KNOWN-ISSUES.md`, `PROJECT-STATE.md` | — | — |
+| `pipeline/intent` | Подразделение | `skills/pipeline/intent/PROMPT.md` | есть | 7 | `gate.mjs`, `passport.mjs`, `state-check.mjs`, `state-drift.mjs` | `DECISIONS.md`, `HANDOFF.md`, `KNOWN-ISSUES.md`, `PROJECT-STATE.md` | — | — |
 | `pipeline/interview` | Подразделение | `skills/pipeline/interview/PROMPT.md` | есть | — | — | — | — | — |
 | `pipeline/prompt` | Подразделение | `skills/pipeline/prompt/PROMPT.md` | есть | 3 | `lint-prompt.mjs` | `compiled-prompt.md` | — | 1 |
 | `product-manager` | Профессия | `skills/product-manager/SKILL.md` | есть | — | — | — | — | — |
@@ -57,6 +57,18 @@
 | `tech-writer/doc-sync` | Подразделение | `skills/tech-writer/doc-sync/PROMPT.md` | есть | 2 | `doc-drift.mjs` | `drift-report.md` | — | — |
 | `tech-writer/documents` | Подразделение | `skills/tech-writer/documents/PROMPT.md` | есть | 4 | `build-docx.mjs`, `build-pdf.mjs`, `build-pptx.mjs`, `build-xlsx.mjs` | `report-structure.md` | — | 1 |
 
+## 🤖 Subagents (EGM)
+
+| Key | EGM Role | Mode | Workspace | Skills | File |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `cleanup-scout` | `goldfish` | `read-only` | `inherit` | `engineer/cleanup` | `agents/cleanup-scout.md` |
+| `code-reviewer` | `goldfish` | `read-only` | `inherit` | `engineer/review` | `agents/code-reviewer.md` |
+| `doubt-critic` | `goldfish` | `read-only` | `inherit` | `pipeline/intent` | `agents/doubt-critic.md` |
+| `intake-scout` | `goldfish` | `read-only` | `inherit` | `pipeline/intake`, `pipeline/intent` | `agents/intake-scout.md` |
+| `qa-verifier` | `goldfish` | `read-only` | `inherit` | `qa-engineer`, `qa-engineer/testing` | `agents/qa-verifier.md` |
+| `security-auditor` | `goldfish` | `read-only` | `inherit` | `engineer/security` | `agents/security-auditor.md` |
+| `slice-worker` | `worker` | `write-isolated` | `share` | `pipeline/builder`, `engineer/frontend`, `engineer/backend`, `database` | `agents/slice-worker.md` |
+
 ## 🚪 Точки входа
 
 | Задача | Файл |
@@ -67,6 +79,8 @@
 | Устойчивые решения | `docs/DECISIONS.md` |
 | Известные сбои | `docs/KNOWN-ISSUES.md` |
 | Карта контекста | `docs/CONTEXT-MAP.md` |
+| Subagents & EGM | `agents/README.md` |
+| EGM Protocol | `skills/pipeline/intent/references/06-egm-and-subagents.md` |
 | Триггеры скиллов | `evals/triggers.json` |
 | Валидатор коллекции | `skills/pipeline/forge/scripts/validate.mjs` |
 | Проверка состояния | `skills/pipeline/intent/scripts/state-check.mjs` |

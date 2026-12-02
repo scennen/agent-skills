@@ -2,7 +2,7 @@
 project: "agent-skills"
 stage: "maintenance"
 status: "active"
-updated: "2026-11-19"
+updated: "2026-12-02"
 owner: "Arseniy Obukhov"
 plan: "none"
 ---
@@ -24,7 +24,7 @@ plan: "none"
 | Ворота | релиз `2.5.0` |
 | Активный план | `none` |
 
-Текущая работа: слияние remote `v1.22.0` с релизом `2.5.0`. Пятнадцать подразделений вошли в существующие профессии. MCP-сервер, CLI, golden-тесты и release workflow перенесены.
+Current work: merged remote `v1.22.0` into release `2.5.0`, implemented subagents under the Elephant–Goldfish Model (EGM), and documented third-party license notices. Integrated 15 units into professions. Added 7 subagents in `agents/`, the EGM protocol, `THIRD-PARTY-NOTICES.md`, and support in CLI, MCP, and the validator.
 
 ## 🧱 Стек
 
@@ -70,6 +70,8 @@ plan: "none"
 | `CHANGELOG.md` | История версий. | человек |
 | `package.json` | Версия, команды и границы Node.js. | человек |
 | `skills/` | Промпты 12 профессий и 31 подразделение. | коллекция |
+| `agents/` | 7 subagent profiles using the Elephant–Goldfish Model (EGM). | collection |
+| `THIRD-PARTY-NOTICES.md` | Third-party MIT notices and methodology attributions. | maintainer |
 | `docs/DECISIONS.md` | Журнал устойчивых решений. | коллекция |
 | `docs/KNOWN-ISSUES.md` | Реестр известных сбоев. | коллекция |
 | `docs/CONTEXT-MAP.md` | Карта контекста коллекции. | коллекция |
@@ -93,7 +95,9 @@ plan: "none"
 | Проверка дрейфа | `skills/pipeline/intent/scripts/state-drift.mjs` | готово |
 | Сканер проекта | `skills/pipeline/intake/scripts/scan.mjs` | готово |
 | Карта контекста | `skills/pipeline/intake/scripts/context-map.mjs` | готово |
-| Журнал решений | `docs/DECISIONS.md` | 12 решений |
+| EGM protocol | `skills/pipeline/intent/references/06-egm-and-subagents.md` | ready |
+| Subagent catalog | `agents/README.md` | ready |
+| Decision log | `docs/DECISIONS.md` | 18 decisions |
 | Известные сбои | `docs/KNOWN-ISSUES.md` | 6 записей |
 | Карта контекста | `docs/CONTEXT-MAP.md` | актуальна |
 
@@ -116,6 +120,8 @@ plan: "none"
 | Р-13 | 2026-11-19 | Отправлять релиз `2.5.0` через ветку `release/2.4.0`. | Remote `main` ушел вперед, force push уничтожил бы работу. | действует |
 | Р-14 | 2026-11-19 | Переносить скиллы remote в существующие профессии. | Пользователь исключил новые профессии. | действует |
 | Р-15 | 2026-11-19 | Сливать remote стратегией `ours`, затем переносить файлы. | Конфликты 34 файлов дешевле перенести по карте. | действует |
+| Р-17 | 2026-12-02 | Store EGM subagents in the root `agents/` directory. | Preserves profession structure and `SKILL.md` description budgets. | active |
+| Р-18 | 2026-12-02 | Maintain third-party MIT notices in `THIRD-PARTY-NOTICES.md`. | Complies with MIT license terms for data catalogs and process references. | active |
 
 Полный журнал: `docs/DECISIONS.md`.
 
@@ -145,3 +151,4 @@ plan: "none"
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-11-19 | AI-агент | Добавить `pipeline/intake`, решения, передачу, сбои, карту и `near_miss`. | Протоколы и проверки готовы, коммит `2.4.0` создан. | Открыть PR из `release/2.4.0` в `main`. |
 | 2026-11-19 | AI-агент | Слить remote `v1.22.0` с релизом и перенести содержимое. | 15 подразделений, MCP, CLI и golden-тесты перенесены. Версия `2.5.0`. | Прогнать CI и открыть PR. |
+| 2026-12-02 | AI Agent | Add subagents, EGM protocol, and third-party license notices. | Created `agents/` (7 profiles), `06-egm-and-subagents.md`, `THIRD-PARTY-NOTICES.md`, and CLI, MCP, validator, and map support. | Run CI/verify checks and open PR. |

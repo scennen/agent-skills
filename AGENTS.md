@@ -71,3 +71,14 @@
 8. Выключай режим отладки и подробные стектрейсы в продакшене.
 9. Проверяй историю Git через gitleaks на утечки ключей и обновляй уязвимые зависимости через npm audit.
 10. Проводи финальный тест безопасности и составляй отчет перед публикацией.
+
+---
+
+## 🤖 6. Subagents and the EGM Model (Elephant–Goldfish)
+
+1. **Elephant designs before code.** The primary agent gathers the brief, spec, and slice plan. It writes no product code in stages 0–4.
+2. **Goldfish reviews without chat memory.** Pass only artifacts and source paths to any subagent in `agents/`. Hide chat logs and session debates.
+3. **Single state owner.** Only the primary agent updates `PROJECT-STATE.md`, `HANDOFF.md`, and `LEDGER.md`. Subagents return only structured reports.
+4. **Four spec lenses.** Audit `SPEC.md` via `agents/doubt-critic.md` using `zoom-out`, `comprehension`, `codebase-details`, and `implementation-readiness`.
+5. **Write permission isolation.** Scouts, critics, reviewers, and auditors run in `read-only` mode. Slice workers edit files only in a separate branch.
+6. **Runtime fallback.** If the runtime cannot launch subagents, run the same check in a clean chat or follow `skills/pipeline/intent/references/06-egm-and-subagents.md`.

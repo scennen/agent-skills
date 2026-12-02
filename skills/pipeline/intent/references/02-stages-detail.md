@@ -8,7 +8,7 @@
 
 Стадия отвечает на два вопроса: **как устроен репозиторий и на какой он стадии**, **куда и в каком режиме двигаться дальше**.
 
-1. Прогоните паспорт репозитория:
+1. Прогоните паспорт репозитория (in large brownfield repos, delegate scouting to `agents/intake-scout.md` per [06-egm-and-subagents.md](06-egm-and-subagents.md)):
 
    ```bash
    node skills/intent-pipeline/scripts/passport.mjs .
@@ -116,7 +116,7 @@
 
 **Правило согласования:** числа спеки сходятся с числами брифа. Каждая граница из брифа покрыта историей или явным исключением.
 
-**Doubt Gate (стадия 3):** прежде чем спека фиксируется, каждое архитектурное решение и каждый выбор с необратимыми последствиями проходит «Сомнение» — **[04-doubt-gate.md](04-doubt-gate.md)**: свежая голова пытается опровергнуть решение, а не одобрить. `wounded`/`dead` → ветка `grill-me` до подписи спеки.
+**Doubt Gate / EGM Goldfish (Stage 3):** before locking the spec and starting code, pass `SPEC.md` (with zero chat history) to `agents/doubt-critic.md` across 4 lenses — **[04-doubt-gate.md](04-doubt-gate.md)** and **[06-egm-and-subagents.md](06-egm-and-subagents.md)**. `wounded`/`dead` → ветка `grill-me` до подписи спеки.
 
 ## ⚙️ Стадия 4: План срезов
 
@@ -154,7 +154,7 @@
 1. Перед первым срезом подключите коллег: `frontend-craft` держит планку кода, `motion-tactile` — движение, `design-intelligence` — стиль, `persuade-landing` — тексты, `security-audit` — предрелизная проверка (сначала её 3-вопросный фильтр применимости: auth/PII/секреты? деньги/ключи/миграции/загрузка? публичный вход? — при всех «нет» достаточно чеклиста «применимость: PASS» вместо полного прогона 34 правил).
 2. Один срез — одна сессия сборки. После среза: run проверок проекта (npm test, валидаторы, build), отметьте критерии в TICKETS.md, допишите запись в LEDGER.md (что сделано, проверки, что дальше) и остановитесь: в greenfield ждите «ок».
 3. Проваленный критерий → починка в той же сессии. Не тащите сломанный срез дальше.
-4. Финал: все срезы закрыты → самопроверка целого и отчет по плану.
+4. Final gate: once all slices pass, run Goldfish reviewers in parallel (`agents/code-reviewer.md`, `agents/security-auditor.md`, `agents/qa-verifier.md`, or in-session per [06-egm-and-subagents.md](06-egm-and-subagents.md)). Disjoint slices may use `agents/slice-worker.md` in an isolated branch.
 
 **Doubt Gate (стадия 5):** перед необратимым шагом среза (миграция, публичный контракт, выбор зависимости) — короткое «Сомнение» ([04-doubt-gate.md](04-doubt-gate.md)).
 

@@ -34,7 +34,7 @@ if (args.includes('--help') || args.includes('-h')) {
 
 const root = process.cwd();
 const stateFile = 'PROJECT-STATE.md';
-const codePaths = ['skills', 'scripts', 'benchmarks', 'starters', 'evals', 'package.json', '.github'];
+const codePaths = ['skills', 'agents', 'mcp', 'scripts', 'benchmarks', 'starters', 'evals', 'package.json', '.github'];
 
 if (!existsSync(path.join(root, stateFile))) {
   console.error(`✗ Не найден ${stateFile} в корне проекта.`);

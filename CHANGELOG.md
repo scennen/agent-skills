@@ -4,7 +4,7 @@
 
 ---
 
-## [2.5.0] — 2026-11-19
+## [2.5.0] — 2026-12-02
 
 ### Добавлено
 
@@ -18,17 +18,20 @@
 * **CLI установки.** `scripts/skills-cli.mjs` ставит профессию целиком в Gemini, Claude, Cursor, Windsurf, Codex или локальный каталог.
 * **Golden-тесты.** `evals/golden.mjs` проверяет поведение линтеров и сканеров на плохих и хороших фикстурах.
 * **Release workflow.** `.github/workflows/release.yml` собирает пакет и проверяет коллекцию.
+* **Subagents & EGM model.** Added the `agents/` directory (7 profiles: `intake-scout`, `doubt-critic`, `code-reviewer`, `security-auditor`, `qa-verifier`, `cleanup-scout`, `slice-worker`), the Elephant–Goldfish protocol (`skills/pipeline/intent/references/06-egm-and-subagents.md`), and the third-party notices registry (`THIRD-PARTY-NOTICES.md`).
 * **Команды.** Добавлены `npm run test:golden`, `npm run passport`, `npm run test:scan`, `npm run drift`, `npm run release:check`, `npm run dep:audit`, `npm run janitor`, `npm run lint-prompt` и `npm run mcp`.
 
 ### Изменено
 
-* **Каталог вырос до 43 юнитов.** Коллекция держит 12 профессий и 31 подразделение.
-* **`engineer` вырос до версии `2.1.0`.** Профессия ведет шесть подразделений.
+* **Catalog expanded with EGM subagents.** The collection maintains 12 professions, 31 units, and 7 EGM subagents.
+* **`engineer` (`2.1.0`) subagent support.** Manages six units; `review` (`1.0.1`), `security` (`1.1.1`), and `cleanup` (`1.1.1`) added subagent mode.
 * **`devops` вырос до версии `1.2.0`.** Профессия ведет четыре подразделения.
-* **`pipeline` вырос до версии `2.3.0`.** Профессия ведет семь подразделений.
-* **`pipeline/intent` вырос до версии `1.10.0`.** Пайплайн получил паспорт проекта, четыре профиля и ворота стадии 0.
-* **`pipeline/builder` вырос до версии `2.3.1`.** Добавлена таблица загрузки модулей по фазам.
-* **`qa-engineer`, `tech-writer`, `architect`, `product-manager`, `business-analyst` выросли до версии `1.1.0`.** Каждая профессия получила таблицу подразделений.
+* **`pipeline` bumped to `2.4.0`.** Manages seven units and defines EGM role separation.
+* **`pipeline/intent` bumped to `1.11.0`.** Added the project passport, four profiles, Stage 0 gate, and the EGM module with 4 review lenses (`doubt-critic`).
+* **`pipeline/builder` bumped to `2.4.0`.** Added the phase module loading table and subagent delegation.
+* **`qa-engineer` (`1.1.1`), `tech-writer`, `architect`, `product-manager`, `business-analyst` (`1.1.0`)** received unit tables; `pipeline/intake` (`1.0.1`) and `qa-engineer` (`1.1.1`) added read-only subagent modes.
+* **`skills-cli.mjs` and `agent-skills-mcp`** added subagent support (`agents`, `install-agents`, `export-plugin`, `list_agents`, `load_agent`, resource `agent://<name>.md`, and validation gates).
+* **`validate.mjs`, `context-map.mjs`, `state-drift.mjs`, and `AGENTS.md`** added `agents/` checks and EGM directives.
 * **`pipeline/intent` обновил справочники.** Добавлены ритм, детали стадий, ворота и doubt-gate. Протокол передачи стал `05-session-handoff.md`.
 * **`engineer/backend` обновил модули.** Сжатые законы 02–06 дополнены полными модулями 07–10 с SQL и DDL.
 * **`designer/communication` получил humanizer-чеклист.** Каталог AI-отпечатков лежит в `references/01-humanizer-checklist.md`.

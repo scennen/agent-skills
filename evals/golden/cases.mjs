@@ -105,5 +105,17 @@ export const GOLDEN_CASES = [
     args: ['skills/devops/dependencies/scripts/dep-audit.mjs', '.'],
     expectExit: 0,
     expectStdout: ['Замечаний нет']
+  },
+  {
+    name: 'pipeline/forge: validator verifies professions, subdivisions, and 7 EGM subagents',
+    args: ['skills/pipeline/forge/scripts/validate.mjs'],
+    expectExit: 0,
+    expectStdout: ['Agents: 7', 'Коллекция валидна']
+  },
+  {
+    name: 'skills-cli: agents command lists EGM subagents',
+    args: ['scripts/skills-cli.mjs', 'agents'],
+    expectExit: 0,
+    expectStdout: ['doubt-critic', 'goldfish', 'slice-worker']
   }
 ];

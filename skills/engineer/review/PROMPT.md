@@ -1,7 +1,7 @@
 ---
 name: review
 profession: engineer
-version: 1.0.0
+version: 1.0.1
 description: >-
   Код-ревью командного уровня: риск-зоны первыми (данные, контракты,
   конкурентность, ошибки — не стиль), шкала Critical/Required/Optional/Nit,
@@ -62,6 +62,10 @@ description: >-
 ## 🤝 Связь с другими скиллами
 
 `test-craft` — тесты до ревью; `security-audit` — отдельный контур до релиза; `code-janitor` — уборка после вердикта; `frontend-craft`/`backend-craft` — планки, на которых стоят суждения ревьюера.
+
+### 🤖 Subagent Mode (`agents/code-reviewer.md`)
+
+Under EGM, this role acts as a **Goldfish**: launch the reviewer without build chat history. Pass only the diff, `SPEC.md`, and source files. The subagent never edits files and returns a severity-ranked verdict.
 
 ## Справочники
 

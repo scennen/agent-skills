@@ -1,7 +1,7 @@
 ---
 name: builder
 profession: pipeline
-version: 2.3.1
+version: 2.4.0
 description: >-
   Ультимативный скилл для осознанного создания премиальных лендингов, веб-сервисов,
   SaaS-интерфейсов и интерактивных веб-приложений. Ведет полный цикл веб-разработки
@@ -78,6 +78,16 @@ PROMPT.md держит сводку и анти-манифест. Модули �
 | 6 Измерение | pipeline/intent | Фаза 5 (проверка), `verify` |
 
 Правило: не запускать самостоятельно, если в проекте есть `docs/plans/<slug>/`: запуск только через `pipeline/intent`.
+
+### 🤖 Subagent Delegation (EGM)
+
+| Build Phase | Subagent | Mode | Scope & Boundary |
+| :--- | :--- | :--- | :--- |
+| Phase 0 (intake) | `agents/intake-scout.md` | `read-only` | Scans stack, commands, and `PASSPORT.md` before building |
+| Phases 2–3 (slices) | `agents/slice-worker.md` | `write-isolated` | Optional: builds one disjoint slice in a separate branch |
+| Phase 4 (audit) | `agents/code-reviewer.md`, `agents/security-auditor.md`, `agents/qa-verifier.md` | `read-only` | Parallel diff, security, and acceptance audit without build history |
+
+If the runtime lacks subagent tools, execute the audit in the current session per `skills/pipeline/intent/references/06-egm-and-subagents.md`. Only the primary orchestrator writes `PROJECT-STATE.md`, `HANDOFF.md`, and `LEDGER.md`.
 
 ---
 
